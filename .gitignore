@@ -1,0 +1,16 @@
+node_modules/
+*.tmp
+.ai-theater/
+.DS_Store
+*.log
+.media-gateway.json
+.shot-qa.json
+coverage/
+.theater-outputs/
+.env
+.env.*
+!.env.example
+films/
+.archify/
+dist/
+build/

@@ -1,0 +1,120 @@
+{
+  "kind": "theater-skill-pack",
+  "version": 1,
+  "id": "coding-workflow",
+  "title": "Coding Workflow Pack",
+  "description": "Declarative node types, edge types, agent roles, and check-suite runner for software delivery workflows.",
+  "nodeTypes": [
+    {
+      "id": "spec-doc",
+      "group": "text",
+      "title": "Spec Document",
+      "autoRun": false,
+      "appearance": { "accent": "#2563EB", "mark": "SPEC" },
+      "configFields": [
+        { "key": "phase", "label": "Phase", "kind": "enum", "values": ["draft", "approved"] }
+      ],
+      "card": {
+        "version": 1,
+        "layout": "stack",
+        "fields": [
+          { "label": "Phase", "path": ["data", "phase"], "display": "badge" },
+          { "label": "Specification", "path": ["body"], "display": "markdown" }
+        ]
+      }
+    },
+    {
+      "id": "code-change",
+      "group": "text",
+      "title": "Code Change",
+      "autoRun": false,
+      "appearance": { "accent": "#0EA5E9", "mark": "CODE" },
+      "configFields": [
+        { "key": "targetFiles", "label": "Target Files", "kind": "list", "items": { "kind": "string", "maxLength": 240 }, "maxItems": 32 }
+      ],
+      "card": {
+        "version": 1,
+        "layout": "stack",
+        "fields": [
+          { "label": "Target Files", "path": ["data", "targetFiles"], "display": "list" },
+          { "label": "Summary", "path": ["body"], "display": "markdown" }
+        ]
+      }
+    },
+    {
+      "id": "check-suite",
+      "group": "text",
+      "title": "Check Suite",
+      "autoRun": true,
+      "executor": "skill-script",
+      "script": {
+        "skill": "coding-workflow",
+        "name": "run_checks.mjs",
+        "timeoutSec": 60
+      },
+      "appearance": { "accent": "#059669", "mark": "CHK" },
+      "configFields": [
+        { "key": "suiteMode", "label": "Mode", "kind": "enum", "values": ["verify", "syntax"] },
+        { "key": "verdict", "label": "Verdict", "kind": "enum", "values": ["pending", "pass", "fail"] },
+        { "key": "passedCount", "label": "Passed", "kind": "number", "min": 0, "max": 999 }
+      ],
+      "card": {
+        "version": 1,
+        "layout": "grid",
+        "fields": [
+          { "label": "Verdict", "path": ["data", "verdict"], "display": "badge" },
+          { "label": "Passed", "path": ["data", "passedCount"], "display": "text" },
+          { "label": "Checks", "path": ["output", "checks"], "display": "table" },
+          { "label": "Report", "path": ["body"], "display": "markdown" }
+        ]
+      }
+    },
+    {
+      "id": "review-report",
+      "group": "text",
+      "title": "Review Report",
+      "autoRun": false,
+      "appearance": { "accent": "#D97706", "mark": "REV" },
+      "configFields": [
+        { "key": "verdict", "label": "Verdict", "kind": "enum", "values": ["pending", "pass", "revise"] }
+      ],
+      "card": {
+        "version": 1,
+        "layout": "stack",
+        "fields": [
+          { "label": "Verdict", "path": ["data", "verdict"], "display": "badge" },
+          { "label": "Findings", "path": ["body"], "display": "markdown" }
+        ]
+      }
+    }
+  ],
+  "edgeTypes": [
+    { "id": "implements", "label": "Implements", "role": "source", "accent": "#2563EB", "pattern": "solid" },
+    { "id": "verifies", "label": "Verifies", "role": "source", "accent": "#059669", "pattern": "dashed" },
+    { "id": "audits", "label": "Audits", "role": "source", "accent": "#D97706", "pattern": "dotted" }
+  ],
+  "agentRoles": [
+    {
+      "id": "code-architect",
+      "label": "Code Architect",
+      "base": "planner",
+      "tools": ["edit_node", "glob", "read_file"],
+      "instructions": "Inspect workspace files and produce a concrete, minimal implementation plan with explicit verification criteria."
+    },
+    {
+      "id": "code-auditor",
+      "label": "Code Auditor",
+      "base": "reviewer",
+      "tools": ["edit_node", "git_read", "glob", "read_file"],
+      "instructions": "Verify actual workspace files and check-suite outputs independently. Report concrete defects or confirm pass with evidence."
+    }
+  ],
+  "templates": [
+    {
+      "id": "feature-delivery",
+      "title": "Feature Delivery Pipeline",
+      "description": "Spec, implementation, automated skill-script check suite, and independent audit with bounded feedback loop.",
+      "file": "templates/feature-delivery.gd.md"
+    }
+  ]
+}

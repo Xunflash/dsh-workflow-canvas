@@ -1,0 +1,68 @@
+{
+  "kind": "theater-orchestration",
+  "version": 1,
+  "title": "HTML 作品交付",
+  "workflow": { "enabled": true, "mode": "loop", "maxRounds": 2 },
+  "skillAssignments": { "group:text": [], "group:agent": [] },
+  "nodeTypes": [
+    {
+      "id": "delivery-brief", "title": "交付目标", "group": "config", "autoRun": false,
+      "appearance": { "accent": "#8197E5", "mark": "BRIEF" },
+      "configFields": [
+        { "key": "goal", "label": "目标", "kind": "string", "maxLength": 4000 },
+        { "key": "file", "label": "交付文件", "kind": "string", "maxLength": 160 }
+      ],
+      "defaults": { "data": { "goal": "创建一个打开即播放的鹈鹕骑自行车 Three.js 动画，交付单个 HTML 文件。", "file": "pelican-bike.html" } },
+      "card": { "version": 1, "layout": "stack", "fields": [
+        { "label": "用户目标", "path": ["data", "goal"], "display": "text" },
+        { "label": "交付文件", "path": ["data", "file"], "display": "badge" }
+      ] }
+    },
+    {
+      "id": "design-board", "title": "设计方案", "group": "text", "autoRun": false,
+      "appearance": { "accent": "#D4A767", "mark": "PLAN" },
+      "card": { "version": 1, "layout": "stack", "fields": [ { "label": "方案结构", "path": ["body"], "display": "mindmap" } ] }
+    },
+    {
+      "id": "html-artifact", "title": "HTML 交付物", "group": "text", "autoRun": false,
+      "appearance": { "accent": "#55C8BC", "mark": "HTML" },
+      "card": { "version": 1, "layout": "stack", "fields": [ { "label": "文件与使用方式", "path": ["body"], "display": "code" } ] }
+    },
+    {
+      "id": "acceptance-report", "title": "体验验收", "group": "text", "autoRun": false,
+      "appearance": { "accent": "#AA8BC5", "mark": "QA" },
+      "card": { "version": 1, "layout": "stack", "fields": [ { "label": "真实结果与问题", "path": ["body"], "display": "text" } ] }
+    }
+  ],
+  "edgeTypes": [
+    { "id": "design-input", "label": "设计依据", "role": "source", "accent": "#D4A767", "pattern": "solid" },
+    { "id": "deliver", "label": "写回产物", "role": "target", "accent": "#55C8BC", "pattern": "dashed" },
+    { "id": "improve", "label": "下一轮改进", "role": "feedback", "accent": "#AA8BC5", "pattern": "dotted" }
+  ],
+  "agentRoles": [
+    { "id": "visual-planner", "label": "视觉策划", "base": "planner", "instructions": "先解决主体辨识、动作和默认打开体验的风险。不要规定未经验证的依赖地址。用简短层级列表交接具体方案。" },
+    { "id": "html-builder", "label": "HTML 开发", "base": "developer", "instructions": "制作交付目标声明的文件。验证真实默认体验；可用时通过 node:test 浏览器验收并查看真实截图。结果节点只交接文件路径、已验证行为、证据和未决问题。" },
+    { "id": "experience-auditor", "label": "体验验收", "base": "reviewer", "instructions": "独立读取实际交付物和真实截图。检查用户目标、默认播放、可识别主体与动作。报告证据与问题；缺截图或未运行时明确未验证，不能凭开发者的结论宣称通过。" }
+  ],
+  "nodes": [
+    { "id": "brief", "type": "delivery-brief", "title": "交付目标" },
+    { "id": "planner", "type": "agent", "role": "visual-planner", "title": "构思可辨识的场景", "body": "读取交付目标，提出紧凑的视觉与动作方案，明确最容易失败的两点及用户验收方式。根据上轮反馈修正。", "context": { "maxChars": 16000, "maxSourceChars": 5000 } },
+    { "id": "plan", "type": "design-board", "title": "构图、动作与验收" },
+    { "id": "builder", "type": "agent", "role": "html-builder", "title": "实现并验证页面", "body": "根据目标与方案实现工作区 HTML，打开后应自动播放。检查实际依赖和默认体验，写回文件路径、验证证据和剩余问题。已有正确内容可保留。", "context": { "maxChars": 24000, "maxSourceChars": 6000 } },
+    { "id": "artifact", "type": "html-artifact", "title": "可打开的 HTML" },
+    { "id": "auditor", "type": "agent", "role": "experience-auditor", "title": "从用户视角检查", "body": "按目标和真实交付证据验收。查看截图而非相信名称；明确画面、动作、依赖加载、默认播放和未验证项，把可执行的修复建议写回。", "context": { "maxChars": 16000, "maxSourceChars": 5000 } },
+    { "id": "report", "type": "acceptance-report", "title": "验收与修复建议" }
+  ],
+  "edges": [
+    { "from": "brief", "to": "planner", "type": "design-input" },
+    { "from": "planner", "to": "plan", "type": "deliver" },
+    { "from": "brief", "to": "builder", "type": "design-input" },
+    { "from": "plan", "to": "builder", "type": "design-input" },
+    { "from": "builder", "to": "artifact", "type": "deliver" },
+    { "from": "brief", "to": "auditor", "type": "design-input" },
+    { "from": "artifact", "to": "auditor", "role": "source" },
+    { "from": "auditor", "to": "report", "type": "deliver" },
+    { "from": "report", "to": "planner", "type": "improve" },
+    { "from": "report", "to": "builder", "type": "improve" }
+  ]
+}

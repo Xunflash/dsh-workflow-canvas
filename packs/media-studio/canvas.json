@@ -1,0 +1,541 @@
+{
+  "kind": "theater-skill-pack",
+  "version": 1,
+  "id": "media-studio",
+  "title": "Media Studio Pack",
+  "description": "Two-tier full-season series bible to episode comic-drama pipeline, hybrid shot grammar (8-15s multi-shot, hard-cut, on-demand long-take continuation), pluggable image/video/mastering skill-script executors, and 20-case benchmark.",
+  "nodeTypes": [
+    {
+      "id": "story-brief",
+      "group": "text",
+      "title": "Story Brief",
+      "autoRun": false,
+      "appearance": { "accent": "#7C3AED", "mark": "STORY" },
+      "configFields": [
+        { "key": "genre", "label": "Genre", "kind": "string", "maxLength": 80 }
+      ],
+      "card": {
+        "version": 1,
+        "layout": "stack",
+        "fields": [
+          { "label": "Genre", "path": ["data", "genre"], "display": "badge" },
+          { "label": "Brief", "path": ["body"], "display": "markdown" }
+        ]
+      }
+    },
+    {
+      "id": "series-bible",
+      "group": "text",
+      "title": "Series Master Bible",
+      "autoRun": false,
+      "appearance": { "accent": "#6D28D9", "mark": "BIBLE" },
+      "configFields": [
+        { "key": "genre", "label": "Genre", "kind": "string", "maxLength": 80 },
+        { "key": "totalEpisodes", "label": "Total Episodes", "kind": "number", "min": 1, "max": 200 },
+        { "key": "coreHook", "label": "Season Hook", "kind": "string", "maxLength": 200 },
+        { "key": "seasonState", "label": "Season State", "kind": "enum", "values": ["draft", "locked"] }
+      ],
+      "defaults": {
+        "data": {
+          "genre": "crime-suspense",
+          "totalEpisodes": 12,
+          "coreHook": "",
+          "seasonState": "draft"
+        }
+      },
+      "card": {
+        "version": 1,
+        "layout": "stack",
+        "fields": [
+          { "label": "State", "path": ["data", "seasonState"], "display": "badge" },
+          { "label": "Genre", "path": ["data", "genre"], "display": "badge" },
+          { "label": "Episodes", "path": ["data", "totalEpisodes"], "display": "text" },
+          { "label": "Hook", "path": ["data", "coreHook"], "display": "text" },
+          { "label": "Season Bible", "path": ["body"], "display": "markdown" }
+        ]
+      }
+    },
+    {
+      "id": "episode-plan",
+      "group": "text",
+      "title": "Episode Plan",
+      "autoRun": false,
+      "appearance": { "accent": "#B45309", "mark": "EP" },
+      "configFields": [
+        { "key": "episodeNo", "label": "Episode", "kind": "number", "min": 1, "max": 200 },
+        { "key": "productionScope", "label": "Scope", "kind": "enum", "values": ["scene_demo", "full_episode"] },
+        { "key": "hookType", "label": "Opening Hook", "kind": "enum", "values": ["contrast_3s", "info_gap", "countdown", "reversal", "cliffhanger"] },
+        { "key": "targetDurationSec", "label": "Target Sec", "kind": "number", "min": 30, "max": 1800 },
+        { "key": "cliffhanger", "label": "Cliffhanger", "kind": "string", "maxLength": 200 }
+      ],
+      "defaults": {
+        "data": {
+          "episodeNo": 1,
+          "productionScope": "full_episode",
+          "hookType": "contrast_3s",
+          "targetDurationSec": 240,
+          "cliffhanger": ""
+        }
+      },
+      "card": {
+        "version": 1,
+        "layout": "stack",
+        "fields": [
+          { "label": "Episode", "path": ["data", "episodeNo"], "display": "text" },
+          { "label": "Scope", "path": ["data", "productionScope"], "display": "badge" },
+          { "label": "Hook", "path": ["data", "hookType"], "display": "badge" },
+          { "label": "Cliffhanger", "path": ["data", "cliffhanger"], "display": "text" },
+          { "label": "Beat Sheet", "path": ["body"], "display": "markdown" }
+        ]
+      }
+    },
+    {
+      "id": "script-draft",
+      "group": "text",
+      "title": "Episode Script",
+      "autoRun": false,
+      "appearance": { "accent": "#0F766E", "mark": "SCRIPT" },
+      "configFields": [
+        { "key": "stage", "label": "Stage", "kind": "enum", "values": ["draft", "polished", "locked"] },
+        { "key": "aiClicheHits", "label": "AI Cliche Hits", "kind": "number", "min": 0, "max": 200 },
+        { "key": "avgLineChars", "label": "Avg Line Chars", "kind": "number", "min": 0, "max": 120 }
+      ],
+      "defaults": {
+        "data": {
+          "stage": "draft",
+          "aiClicheHits": 0,
+          "avgLineChars": 0
+        }
+      },
+      "card": {
+        "version": 1,
+        "layout": "stack",
+        "fields": [
+          { "label": "Stage", "path": ["data", "stage"], "display": "badge" },
+          { "label": "AI Cliches", "path": ["data", "aiClicheHits"], "display": "text" },
+          { "label": "Script", "path": ["body"], "display": "markdown" }
+        ]
+      }
+    },
+    {
+      "id": "director-pack",
+      "group": "text",
+      "title": "Hybrid Shot Plan",
+      "autoRun": false,
+      "appearance": { "accent": "#4338CA", "mark": "DIR" },
+      "configFields": [
+        { "key": "productionScope", "label": "Scope", "kind": "enum", "values": ["scene_demo", "full_episode"] },
+        { "key": "shotCount", "label": "Clip Count", "kind": "number", "min": 1, "max": 150 },
+        { "key": "totalDurationSec", "label": "Total Sec", "kind": "number", "min": 5, "max": 1800 },
+        { "key": "cutStrategy", "label": "Cut Strategy", "kind": "string", "maxLength": 200 },
+        { "key": "assetsJson", "label": "Assets Spec JSON", "kind": "string", "maxLength": 64000 },
+        { "key": "shotsJson", "label": "Shots Spec JSON", "kind": "string", "maxLength": 64000 },
+        { "key": "cuesJson", "label": "Subtitle Cues JSON", "kind": "string", "maxLength": 64000 }
+      ],
+      "defaults": {
+        "data": {
+          "productionScope": "full_episode",
+          "shotCount": 30,
+          "totalDurationSec": 240,
+          "cutStrategy": "multi-scene 3-10min arc: establishing 2-shot + natural dialogue hard_cut / multi_shot + on-demand long_take_continue",
+          "assetsJson": "",
+          "shotsJson": "",
+          "cuesJson": ""
+        }
+      },
+      "card": {
+        "version": 1,
+        "layout": "stack",
+        "fields": [
+          { "label": "Clips", "path": ["data", "shotCount"], "display": "text" },
+          { "label": "Strategy", "path": ["data", "cutStrategy"], "display": "text" },
+          { "label": "Shot Sheet", "path": ["body"], "display": "markdown" }
+        ]
+      }
+    },
+    {
+      "id": "story-audit",
+      "group": "text",
+      "title": "Story & Pacing Critic",
+      "autoRun": false,
+      "appearance": { "accent": "#B91C1C", "mark": "CRITIC" },
+      "configFields": [
+        { "key": "verdict", "label": "Verdict", "kind": "enum", "values": ["pending", "pass", "revise"] },
+        { "key": "hookScore", "label": "Hook Score", "kind": "number", "min": 0, "max": 10 },
+        { "key": "pacingScore", "label": "Pacing Score", "kind": "number", "min": 0, "max": 10 },
+        { "key": "clarityScore", "label": "Story Clarity", "kind": "number", "min": 0, "max": 10 },
+        { "key": "voiceScore", "label": "Dialogue Voice", "kind": "number", "min": 0, "max": 10 },
+        { "key": "issues", "label": "Issues", "kind": "list", "maxItems": 20, "items": { "kind": "string", "maxLength": 240 } }
+      ],
+      "defaults": {
+        "data": {
+          "verdict": "pending",
+          "hookScore": 0,
+          "pacingScore": 0,
+          "clarityScore": 0,
+          "voiceScore": 0,
+          "issues": []
+        }
+      },
+      "card": {
+        "version": 1,
+        "layout": "stack",
+        "fields": [
+          { "label": "Verdict", "path": ["data", "verdict"], "display": "badge" },
+          { "label": "Hook", "path": ["data", "hookScore"], "display": "progress" },
+          { "label": "Pacing", "path": ["data", "pacingScore"], "display": "progress" },
+          { "label": "Clarity", "path": ["data", "clarityScore"], "display": "progress" },
+          { "label": "Voice", "path": ["data", "voiceScore"], "display": "progress" },
+          { "label": "Issues", "path": ["data", "issues"], "display": "list" },
+          { "label": "Critique", "path": ["body"], "display": "markdown" }
+        ]
+      }
+    },
+    {
+      "id": "approval-gate",
+      "group": "config",
+      "title": "Optional Pause Gate",
+      "autoRun": false,
+      "appearance": { "accent": "#D97706", "mark": "GATE" },
+      "configFields": [
+        { "key": "decision", "label": "Decision", "kind": "enum", "values": ["waiting", "approved", "revise"] },
+        { "key": "autoApprove", "label": "Auto Pass", "kind": "boolean" },
+        { "key": "notes", "label": "Reviewer Notes", "kind": "string", "maxLength": 800 }
+      ],
+      "defaults": {
+        "data": {
+          "decision": "waiting",
+          "autoApprove": false,
+          "notes": ""
+        }
+      },
+      "card": {
+        "version": 1,
+        "layout": "stack",
+        "fields": [
+          { "label": "Decision", "path": ["data", "decision"], "display": "badge" },
+          { "label": "Auto Pass", "path": ["data", "autoApprove"], "display": "badge" },
+          { "label": "Notes", "path": ["data", "notes"], "display": "text" },
+          { "label": "Checkpoint Guide", "path": ["body"], "display": "markdown" }
+        ]
+      }
+    },
+    {
+      "id": "preflight-check",
+      "group": "text",
+      "title": "Deterministic Preflight Gate",
+      "autoRun": true,
+      "executor": "skill-script",
+      "script": {
+        "skill": "media-studio",
+        "name": "preflight_check.mjs",
+        "timeoutSec": 30
+      },
+      "appearance": { "accent": "#0D9488", "mark": "PRECHK" },
+      "configFields": [
+        { "key": "requireStructured", "label": "Require JSON", "kind": "boolean" },
+        { "key": "verdict", "label": "Verdict", "kind": "enum", "values": ["pending", "pass", "fail"] },
+        { "key": "errorCount", "label": "Errors", "kind": "number", "min": 0, "max": 100 },
+        { "key": "warningCount", "label": "Warnings", "kind": "number", "min": 0, "max": 100 },
+        { "key": "errors", "label": "Blocking Errors", "kind": "list", "maxItems": 20, "items": { "kind": "string", "maxLength": 240 } },
+        { "key": "warnings", "label": "Warnings", "kind": "list", "maxItems": 20, "items": { "kind": "string", "maxLength": 240 } }
+      ],
+      "defaults": {
+        "data": {
+          "requireStructured": true,
+          "verdict": "pending",
+          "errorCount": 0,
+          "warningCount": 0,
+          "errors": [],
+          "warnings": []
+        }
+      },
+      "card": {
+        "version": 1,
+        "layout": "stack",
+        "fields": [
+          { "label": "Verdict", "path": ["data", "verdict"], "display": "badge" },
+          { "label": "Blocking Errors", "path": ["data", "errors"], "display": "list" },
+          { "label": "Warnings", "path": ["data", "warnings"], "display": "list" },
+          { "label": "Summary", "path": ["body"], "display": "markdown" }
+        ]
+      }
+    },
+    {
+      "id": "style-guide",
+      "group": "config",
+      "title": "Style Guide",
+      "autoRun": false,
+      "appearance": { "accent": "#0284C7", "mark": "STYLE" },
+      "configFields": [
+        { "key": "aspectRatio", "label": "Aspect Ratio", "kind": "enum", "values": ["16:9", "9:16", "1:1", "3:4", "4:3"] },
+        { "key": "resolution", "label": "Resolution", "kind": "enum", "values": ["720p", "1080p", "1k", "2k"] },
+        { "key": "palette", "label": "Palette", "kind": "string", "maxLength": 160 }
+      ],
+      "card": {
+        "version": 1,
+        "layout": "grid",
+        "fields": [
+          { "label": "Aspect", "path": ["data", "aspectRatio"], "display": "badge" },
+          { "label": "Resolution", "path": ["data", "resolution"], "display": "badge" },
+          { "label": "Palette", "path": ["data", "palette"], "display": "text" },
+          { "label": "Notes", "path": ["body"], "display": "markdown" }
+        ]
+      }
+    },
+    {
+      "id": "asset-frame",
+      "group": "media",
+      "title": "Reference Asset",
+      "autoRun": true,
+      "executor": "skill-script",
+      "script": {
+        "skill": "media-studio",
+        "name": "produce_image.mjs",
+        "timeoutSec": 420
+      },
+      "appearance": { "accent": "#9333EA", "mark": "IMG" },
+      "configFields": [
+        { "key": "mode", "label": "Mode", "kind": "enum", "values": ["synthetic", "external"] },
+        { "key": "assetRole", "label": "Asset Role", "kind": "enum", "values": ["character", "location", "prop", "still"] },
+        { "key": "aspectRatio", "label": "Aspect Ratio", "kind": "enum", "values": ["16:9", "9:16", "1:1", "3:4", "4:3"] },
+        { "key": "resolution", "label": "Resolution", "kind": "enum", "values": ["512", "1k", "2k"] },
+        { "key": "imageModel", "label": "Image Model", "kind": "string", "maxLength": 80 },
+        { "key": "steps", "label": "Steps", "kind": "number", "min": 8, "max": 50 },
+        { "key": "seed", "label": "Seed", "kind": "number", "min": 0, "max": 2147483647 },
+        { "key": "reuseExisting", "label": "Reuse File", "kind": "boolean" },
+        { "key": "renderState", "label": "Render State", "kind": "enum", "values": ["pending", "ready", "failed"] },
+        { "key": "qaPassed", "label": "QA Passed", "kind": "boolean" },
+        { "key": "assetUrl", "label": "Asset Media", "kind": "string", "maxLength": 2048 }
+      ],
+      "defaults": {
+        "data": {
+          "mode": "synthetic",
+          "assetRole": "character",
+          "aspectRatio": "1:1",
+          "resolution": "1k",
+          "imageModel": "moss-image",
+          "steps": 25,
+          "seed": 0,
+          "reuseExisting": false,
+          "renderState": "pending",
+          "qaPassed": false,
+          "assetUrl": ""
+        }
+      },
+      "card": {
+        "version": 1,
+        "layout": "stack",
+        "fields": [
+          { "label": "Role", "path": ["data", "assetRole"], "display": "badge" },
+          { "label": "State", "path": ["data", "renderState"], "display": "badge" },
+          { "label": "Preview", "path": ["data", "assetUrl"], "display": "media" },
+          { "label": "Notes", "path": ["body"], "display": "text" }
+        ]
+      }
+    },
+    {
+      "id": "media-shot",
+      "group": "media",
+      "title": "Media Shot",
+      "autoRun": true,
+      "executor": "skill-script",
+      "script": {
+        "skill": "media-studio",
+        "name": "produce_media.mjs",
+        "timeoutSec": 1800
+      },
+      "appearance": { "accent": "#E11D48", "mark": "SHOT" },
+      "configFields": [
+        { "key": "mode", "label": "Mode", "kind": "enum", "values": ["synthetic", "external"] },
+        { "key": "cutMode", "label": "Cut Mode", "kind": "enum", "values": ["hard_cut", "multi_shot", "long_take_continue"] },
+        { "key": "duration", "label": "Duration (s)", "kind": "number", "min": 1, "max": 15 },
+        { "key": "aspectRatio", "label": "Aspect Ratio", "kind": "enum", "values": ["16:9", "9:16", "1:1"] },
+        { "key": "resolution", "label": "Resolution", "kind": "enum", "values": ["480p", "720p", "1080p"] },
+        { "key": "shotModel", "label": "Video Model", "kind": "string", "maxLength": 80 },
+        { "key": "steps", "label": "Steps", "kind": "number", "min": 8, "max": 24 },
+        { "key": "seed", "label": "Seed", "kind": "number", "min": 0, "max": 2147483647 },
+        { "key": "reuseExisting", "label": "Reuse File", "kind": "boolean" },
+        { "key": "maxAutoRegen", "label": "Max Auto-Regen", "kind": "number", "min": 0, "max": 1 },
+        { "key": "skipVisualQa", "label": "Skip Visual QA", "kind": "boolean" },
+        { "key": "renderState", "label": "Render State", "kind": "enum", "values": ["pending", "ready", "failed"] },
+        { "key": "measuredSec", "label": "Measured (s)", "kind": "number", "min": 0, "max": 60 },
+        { "key": "mediaUrl", "label": "Rendered Media", "kind": "string", "maxLength": 2048 }
+      ],
+      "defaults": {
+        "data": {
+          "mode": "synthetic",
+          "cutMode": "hard_cut",
+          "duration": 5,
+          "aspectRatio": "16:9",
+          "resolution": "720p",
+          "shotModel": "minimax-h3-hybrid",
+          "steps": 12,
+          "seed": 0,
+          "reuseExisting": false,
+          "maxAutoRegen": 1,
+          "skipVisualQa": false,
+          "renderState": "pending",
+          "measuredSec": 0,
+          "mediaUrl": ""
+        }
+      },
+      "card": {
+        "version": 1,
+        "layout": "stack",
+        "fields": [
+          { "label": "Cut Mode", "path": ["data", "cutMode"], "display": "badge" },
+          { "label": "State", "path": ["data", "renderState"], "display": "badge" },
+          { "label": "Media", "path": ["data", "mediaUrl"], "display": "media" },
+          { "label": "Shot Notes", "path": ["body"], "display": "text" }
+        ]
+      }
+    },
+    {
+      "id": "media-audit",
+      "group": "text",
+      "title": "Media QA Audit",
+      "autoRun": false,
+      "appearance": { "accent": "#DC2626", "mark": "QA" },
+      "configFields": [
+        { "key": "verdict", "label": "Verdict", "kind": "enum", "values": ["pending", "pass", "revise", "reject"] },
+        { "key": "grade", "label": "Grade", "kind": "enum", "values": ["pending", "S", "A", "B", "C", "D"] },
+        { "key": "visualScore", "label": "Visual Score", "kind": "number", "min": 0, "max": 10 },
+        { "key": "continuityScore", "label": "Continuity", "kind": "number", "min": 0, "max": 10 },
+        { "key": "defects", "label": "Defects", "kind": "list", "maxItems": 20, "items": { "kind": "string", "maxLength": 200 } }
+      ],
+      "defaults": {
+        "data": {
+          "verdict": "pending",
+          "grade": "pending",
+          "visualScore": 0,
+          "continuityScore": 0,
+          "defects": []
+        }
+      },
+      "card": {
+        "version": 1,
+        "layout": "stack",
+        "fields": [
+          { "label": "Verdict", "path": ["data", "verdict"], "display": "badge" },
+          { "label": "Grade", "path": ["data", "grade"], "display": "badge" },
+          { "label": "Visual", "path": ["data", "visualScore"], "display": "progress" },
+          { "label": "Continuity", "path": ["data", "continuityScore"], "display": "progress" },
+          { "label": "Defects", "path": ["data", "defects"], "display": "list" },
+          { "label": "Report", "path": ["body"], "display": "markdown" }
+        ]
+      }
+    },
+    {
+      "id": "episode-master",
+      "group": "media",
+      "title": "Episode Master",
+      "autoRun": true,
+      "executor": "skill-script",
+      "script": {
+        "skill": "media-studio",
+        "name": "assemble_master.mjs",
+        "timeoutSec": 900
+      },
+      "appearance": { "accent": "#EA580C", "mark": "MASTER" },
+      "configFields": [
+        { "key": "mode", "label": "Mode", "kind": "enum", "values": ["synthetic", "external"] },
+        { "key": "aspectRatio", "label": "Aspect Ratio", "kind": "enum", "values": ["16:9", "9:16"] },
+        { "key": "durationSec", "label": "Duration (s)", "kind": "number", "min": 0, "max": 3600 },
+        { "key": "cuesJson", "label": "Subtitle Cues", "kind": "string", "maxLength": 32000 },
+        { "key": "masterUrl", "label": "Master Media", "kind": "string", "maxLength": 2048 },
+        { "key": "contactSheetUrl", "label": "Contact Sheet", "kind": "string", "maxLength": 2048 }
+      ],
+      "defaults": {
+        "data": {
+          "mode": "synthetic",
+          "aspectRatio": "16:9",
+          "durationSec": 0,
+          "cuesJson": "",
+          "masterUrl": "",
+          "contactSheetUrl": ""
+        }
+      },
+      "card": {
+        "version": 1,
+        "layout": "stack",
+        "fields": [
+          { "label": "Duration (s)", "path": ["data", "durationSec"], "display": "text" },
+          { "label": "Master", "path": ["data", "masterUrl"], "display": "media" },
+          { "label": "Contact Sheet", "path": ["data", "contactSheetUrl"], "display": "image" },
+          { "label": "Audit Notes", "path": ["body"], "display": "markdown" }
+        ]
+      }
+    }
+  ],
+  "edgeTypes": [
+    { "id": "story-bible-ref", "label": "Series Bible Ref", "role": "source", "accent": "#7C3AED", "pattern": "solid" },
+    { "id": "identity-ref", "label": "Identity Ref", "role": "source", "accent": "#9333EA", "pattern": "dashed" },
+    { "id": "style-ref", "label": "Style Ref", "role": "source", "accent": "#0284C7", "pattern": "dotted" },
+    { "id": "prev-frame", "label": "Prev Frame", "role": "source", "accent": "#EA580C", "pattern": "solid" },
+    { "id": "long-take-continue", "label": "Long-Take Continue", "role": "source", "accent": "#F97316", "pattern": "solid" }
+  ],
+  "agentRoles": [
+    {
+      "id": "showrunner",
+      "label": "Season Showrunner",
+      "base": "planner",
+      "tools": ["edit_node", "glob", "read_file"],
+      "instructions": "Design the full-season master bible first: closed-world rules, character betrayal/mole ledger, recurring prop arc, and episode-by-episode hook and pacing waveform."
+    },
+    {
+      "id": "story-critic",
+      "label": "Story & Pacing Critic",
+      "base": "reviewer",
+      "tools": ["edit_node", "read_file"],
+      "instructions": "Run a dual-gate blind audit: (1) Plain-Human Radio-Test & Clean-Prose Veto (require clarityScore >= 8)—reading ONLY spoken dialogue must let an ordinary viewer effortlessly grasp who is who, concrete stakes, trap/deadline rules, betrayal/reversal logic, and ending hook, with zero cryptic riddle-speak, zero unexplained jargon, zero broken action grammar, and intuitive 1-2 step reversals; (2) Read-Aloud Living Voice Veto (require voiceScore >= 8)—reject AI report prose, forensic recitation, translationese, or identical character voices, while verifying physical causality and 15-30% silent visual beats."
+    },
+    {
+      "id": "script-writer",
+      "label": "Episode Scriptwriter",
+      "base": "writer",
+      "tools": ["edit_node"],
+      "instructions": "Write vivid, crystal-clear, living Chinese spoken drama that passes BOTH the Close-Your-Eyes Radio Test (an ordinary viewer understands all background, relationships, stakes, rules, and 1-2 step reversals from dialogue alone—zero cryptic riddle-speak, zero broken action prose) AND the Living Human Voice Test (distinct character voices, colloquial cadence, varied line lengths, zero AI report or forensic-recitation prose, airtight physical causality, and 15-30% silent visual beats)."
+    },
+    {
+      "id": "media-director",
+      "label": "Media Director",
+      "base": "planner",
+      "tools": ["edit_node", "read_file"],
+      "instructions": "Design coherent cinema shot plans using MiniMax-H3 English Context IR format (integrated_multimodal_description, overall_soundscape, non_diegetic_music) with spoken Mandarin isolated inside <d>[Chinese] ... </d> tags, zero non-dialogue Chinese text, explicit <Picture N> bindings, dialogue-driven durations (~3.5 chars/sec snapped to H3 17k+5 frame grid), and Shot 1 spatial establishing."
+    },
+    {
+      "id": "media-auditor",
+      "label": "Media Auditor",
+      "base": "reviewer",
+      "tools": ["edit_node", "glob", "read_file", "read_image"],
+      "instructions": "Inspect generated reference portraits, 3x3 shot contact sheets, final master contact sheets via read_image, AND verify post-render ASR audio intelligibility (audioQa) and subtitle sync telemetry (speechSyncMode). Reject gibberish speech, stray captions, identity drift, or spatial continuity breaks."
+    }
+  ],
+  "templates": [
+    {
+      "id": "video-storyboard",
+      "title": "Media Storyboard Pipeline",
+      "description": "Story brief, style guide, identity reference, director shot prompt, skill-script media renderer, and media audit.",
+      "file": "templates/video-storyboard.gd.md"
+    },
+    {
+      "id": "series-episode-pipeline",
+      "title": "Series-to-Episode Hybrid Comic-Drama Pipeline",
+      "description": "Full-season master bible first, then Episode 1 script, frozen single-subject assets, hybrid shots (multi-shot 8-15s + hard-cut + on-demand long-take continuation), seam-aware 1080p mastering, and audit.",
+      "file": "templates/series-episode-pipeline.gd.md"
+    },
+    {
+      "id": "full-episode-multiscene",
+      "title": "3-10 Min Multi-Scene Full-Episode Script & Storyboard Pipeline",
+      "description": "Full-season bible -> blind-read script audit -> visual casting pack -> 5 parallel per-scene Context IR storyboard cards -> merged deterministic preflight and continuity audit pausing cleanly before GPU spend.",
+      "file": "templates/full-episode-multiscene.gd.md"
+    },
+    {
+      "id": "image-benchmark-20",
+      "title": "20-Case Photoreal 3D Anime Image Benchmark",
+      "description": "20 declarative asset-frame nodes driven by the media-studio skill pack for repeatable MOSS-Image generation benchmarks.",
+      "file": "templates/image-benchmark-20.gd.md"
+    }
+  ]
+}

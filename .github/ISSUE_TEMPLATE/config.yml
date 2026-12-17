@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability
+    url: https://github.com/Xunflash/dsh-workflow-canvas/security/advisories/new
+    about: Report a vulnerability in private. Do not open a public issue.
+  - name: Documentation & Quickstart
+    url: https://github.com/Xunflash/dsh-workflow-canvas#readme
+    about: Read the project overview, kernel boundary, and quickstart.
+  - name: Contributing Guide
+    url: https://github.com/Xunflash/dsh-workflow-canvas/blob/main/CONTRIBUTING.md
+    about: Read the quality gates, module boundaries, and pull request checklist.

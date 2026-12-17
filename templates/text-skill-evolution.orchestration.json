@@ -1,0 +1,30 @@
+{
+  "kind": "theater-orchestration",
+  "version": 1,
+  "title": "文本技能迭代",
+  "workflow": { "enabled": true, "mode": "loop", "maxRounds": 3 },
+  "nodes": [
+    { "id": "specimen", "type": "record", "title": "固定样例和验收条件", "frozen": true, "x": 0, "y": 0, "body": "将会议记录‘周二前由林清提交预算’转成待办。必须保留负责人、截止时间和任务，不能补造事实。" },
+    { "id": "seed", "type": "record", "title": "初始技能文本", "frozen": true, "x": 0, "y": 220, "body": "读会议记录，列出待办事项。" },
+    { "id": "author", "type": "agent", "role": "writer", "title": "改进技能", "x": 360, "y": 0, "body": "给样例编写可直接复用的技能规则。首轮依据初始技能；以后以上轮候选全文为基础，逐项处理上轮评估意见。把新候选全文写入指定节点。不要修改文件。" },
+    { "id": "candidate", "type": "record", "title": "候选技能", "x": 720, "y": 0 },
+    { "id": "trial", "type": "agent", "role": "writer", "title": "执行样例", "x": 1080, "y": 0, "body": "按当前候选技能处理固定样例。在指定节点中只写实际试作结果。" },
+    { "id": "sample", "type": "record", "title": "本轮试作", "x": 1440, "y": 0 },
+    { "id": "critic", "type": "agent", "role": "planner", "title": "独立评估", "x": 1800, "y": 0, "body": "逐项对照固定验收条件、候选技能与本轮试作。给出来自试作的证据、仍有的问题和下轮具体修订建议。无问题时写明通过的证据。" },
+    { "id": "verdict", "type": "record", "title": "本轮评估", "x": 2160, "y": 0 }
+  ],
+  "edges": [
+    { "id": "specimen-author", "from": "specimen", "to": "author", "role": "source" },
+    { "id": "seed-author", "from": "seed", "to": "author", "role": "source" },
+    { "id": "author-candidate", "from": "author", "to": "candidate", "role": "target" },
+    { "id": "candidate-trial", "from": "candidate", "to": "trial", "role": "source" },
+    { "id": "specimen-trial", "from": "specimen", "to": "trial", "role": "source" },
+    { "id": "trial-sample", "from": "trial", "to": "sample", "role": "target" },
+    { "id": "sample-critic", "from": "sample", "to": "critic", "role": "source" },
+    { "id": "candidate-critic", "from": "candidate", "to": "critic", "role": "source" },
+    { "id": "specimen-critic", "from": "specimen", "to": "critic", "role": "source" },
+    { "id": "critic-verdict", "from": "critic", "to": "verdict", "role": "target" },
+    { "id": "candidate-feedback", "from": "candidate", "to": "author", "role": "feedback" },
+    { "id": "verdict-feedback", "from": "verdict", "to": "author", "role": "feedback" }
+  ]
+}

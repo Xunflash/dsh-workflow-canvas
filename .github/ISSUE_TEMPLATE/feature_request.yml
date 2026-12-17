@@ -1,0 +1,46 @@
+name: Feature request
+description: Propose a change that stays inside the kernel boundary or lives in a skill pack.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read [CONTRIBUTING.md](../../CONTRIBUTING.md) before proposing a feature.
+
+        The kernel stays at six built-in node types and four edge roles. Domain behavior should be a skill pack declaration.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use Case
+      description: Who needs this, and what cannot be done today?
+      placeholder: A pack author cannot declare a review card without copying another pack by hand.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed Solution
+      description: What should change, and which existing module or pack should own it?
+      placeholder: Add a template under packs/coding-workflow. Do not add a new built-in node type.
+    validations:
+      required: true
+  - type: dropdown
+    id: boundary
+    attributes:
+      label: Boundary
+      description: Where should this live? Prefer a skill pack for domain features.
+      options:
+        - "Skill Pack (preferred for domain features)"
+        - "Minimal Kernel (6 primitives / 4 edge roles)"
+        - "Graphdown / Python DSL"
+        - "Docs / Tooling / CI"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: What else did you try, including using the existing packs, Graphdown, or the Python DSL?
+      placeholder: The current coding-workflow cards cover the review step, but they do not expose the check I need.

@@ -1,0 +1,103 @@
+{
+  "name": "@local/ai-theater-canvas",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Minimal extensible infinite canvas kernel for DeepSeek Harness (DSH) visual multi-agent workflows and skill packs.",
+  "license": "MIT",
+  "author": "Xunflash",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Xunflash/dsh-workflow-canvas.git"
+  },
+  "homepage": "https://github.com/Xunflash/dsh-workflow-canvas#readme",
+  "bugs": {
+    "url": "https://github.com/Xunflash/dsh-workflow-canvas/issues"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "ai-agents",
+    "workflow",
+    "infinite-canvas",
+    "graphdown",
+    "multi-agent",
+    "skill-packs"
+  ],
+  "scripts": {
+    "test": "node --test test/",
+    "lint": "node scripts/quality-lint.mjs",
+    "check:comments": "node scripts/quality-comments.mjs",
+    "check:dead-code": "node scripts/quality-lint.mjs --unused-locals",
+    "test:quality": "node --test scripts/quality.test.mjs",
+    "check:skills": "node scripts/check-skill-mirrors.mjs",
+    "check:docs": "node scripts/check-doc-links.mjs",
+    "check:cycles": "node scripts/check-import-cycles.mjs",
+    "check:hygiene": "node scripts/check-repo-hygiene.mjs",
+    "check:quality": "node scripts/quality-lint.mjs && node scripts/quality-comments.mjs && node scripts/quality-lint.mjs --unused-locals && node scripts/check-import-cycles.mjs && node scripts/check-repo-hygiene.mjs && node scripts/check-skill-mirrors.mjs && node --test scripts/quality.test.mjs && node scripts/check-doc-links.mjs",
+    "verify": "node verification/check-canvas.mjs --strict --mutations",
+    "verify:diagnostic": "node verification/check-canvas.mjs --diagnostic --mutations",
+    "test:formal": "node --test test/formal-canvas.test.js",
+    "smoke:canvas": "node verification/canvas-service-smoke.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./extensions": "./extensions.js",
+    "./node-types": "./node-types.js"
+  },
+  "files": [
+    "index.js",
+    "logic.js",
+    "node-types.js",
+    "store.js",
+    "extensions.js",
+    "service.js",
+    "client.js",
+    "agent/*/SKILL.md",
+    "packs/**/*",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "client.*.js",
+    "workspace.js",
+    "src/**/*.js",
+    "templates/*.orchestration.json",
+    "scripts/*.mjs",
+    "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md",
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "CODE_OF_CONDUCT.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "dependencies": {
+    "dsh-video-storyboard": "0.6.0"
+  },
+  "devDependencies": {
+    "eslint": "10.15.0",
+    "espree": "11.2.0",
+    "globals": "17.14.0",
+    "parse5": "8.1.1",
+    "postcss": "8.5.33"
+  }
+}

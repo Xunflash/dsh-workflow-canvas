@@ -1,0 +1,33 @@
+{
+  "kind": "theater-orchestration",
+  "version": 1,
+  "title": "Reusable text loop",
+  "workflow": { "enabled": true, "mode": "loop", "maxRounds": 3 },
+  "nodeTypes": [
+    {
+      "id": "loop-text",
+      "group": "text",
+      "title": "Text step",
+      "autoRun": true,
+      "behavior": {
+        "version": 1,
+        "kind": "text-transform",
+        "input": { "from": "sources", "path": ["body"], "join": "\n" },
+        "steps": [{ "op": "trim" }],
+        "template": "{{data.heading}}: {{text}}",
+        "outputs": { "body": "result", "output": { "text": "result" } }
+      },
+      "configFields": [{ "key": "heading", "label": "Heading", "kind": "string", "maxLength": 120 }],
+      "card": { "version": 1, "layout": "stack", "fields": [{ "label": "Result", "path": ["output", "text"], "display": "text" }] }
+    }
+  ],
+  "nodes": [
+    { "id": "brief", "type": "record", "title": "Input", "body": "Reusable input", "x": 0, "y": 0 },
+    { "id": "producer", "type": "loop-text", "title": "Prepare", "data": { "heading": "Prepared" }, "x": 360, "y": 0 },
+    { "id": "consumer", "type": "loop-text", "title": "Publish", "data": { "heading": "Published" }, "x": 720, "y": 0 }
+  ],
+  "edges": [
+    { "id": "brief-producer", "from": "brief", "to": "producer", "role": "source" },
+    { "id": "producer-consumer", "from": "producer", "to": "consumer", "role": "source" }
+  ]
+}

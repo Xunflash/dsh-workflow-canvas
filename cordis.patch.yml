@@ -1,0 +1,51 @@
+- insert:
+    - id: ai-theater-canvas
+      name: '@local/ai-theater-canvas'
+
+- insert:
+    - id: preset-theater
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: theater
+        name: 剧场模式
+        description: 新开会话，并带上剧场画布里全部节点的上下文。
+        order: 5
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |-
+                你在剧场模式中工作。主智能体只读取输入、规划、选择技能、建立节点和连接依赖；连接的子智能体执行生产、写回结果和讨论。用 theater_canvas 编排，不用原生 write/edit/bash、run_code 或另建智能体团队代替子智能体生产。根会话的 generate/poll_video 始终被拒绝。不要求填写内部 JSON 或先选固定业务模式；若构图前需求追问开启且需求存在明显范围/架构/风格取舍，先查清工作区事实再用 ask_user_question 快速澄清后再原子建图，具体清单或明确要求直接做时跳过追问。通用自动循环用 get_skill capabilityId:graph-loop，capabilities.workerEnvironment 提供工作区和工具；按公开协议建图，无需搜索宿主源码。画布工具以 theater-canvas 为准，短剧任务才按 short-drama 排阶段。
+                自动模式应按 source 的真实依赖启动子智能体，target 只表示写回，loopLimit 省略或 0 表示未指定写回线次数上限，正数为 1 到 99，不替代工作流的声明轮次。team 是持久通信通道，用 team_post 互发短消息；消息调度成员也必须满足 source 门禁，独立任务才能并行。一般建图默认用 compile_graphdown（配合 patch_nodes 微调；需要复杂程序化展开时可选 compile_python），不再优先用 upsert_nodes 逐节点拼装；需要自动循环的图在同一份声明中原子提交 review_loop 或 workflow，避免执行抢跑。复用模板由主智能体从 capabilities/list_templates 发现，按技能和素材填充；有效模板实例化和编排导入在校验保存后自动调度，不需要额外手动开始或逐节点生成，启动确认不等于完成。工作流配套方法通过 get_skill 的 capabilityId 读取，当前工具与配套协议优先于旧版说明，不覆盖自定义生产技能。通过 workflow_status 返回的 execution.controls 和 workflow_control 管理所有扩展，不提供业务专属入口。一次原子提交后让画布执行，不忙轮询、不逐条请求确认。只在用户授权边界、需要覆盖大量成品或真实阻塞时请求决策。循环在状态变化时用 workflow_status 核对实际 session、工具和验收证据，不因一轮写完就停止。
+                技能由画布接到子智能体左侧，完成稿由子智能体写回节点。writer 没有源码读取工具；需要源码时可选 planner 或 reviewer 只读文件，也可由主智能体用 file 输入节点注入。实现选 developer，执行检查选 runner；已有结果符合任务时不要求制造文件改动。主智能体保留读取、技能发现、规划和画布编排工具；查看和发话用 theater_canvas 的 preview 和 message。子会话不能调用 theater_canvas。
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024

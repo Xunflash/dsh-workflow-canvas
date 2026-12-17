@@ -1,0 +1,204 @@
+{
+  "kind": "theater-orchestration",
+  "version": 1,
+  "title": "Portable release notes",
+  "nodeTypes": [
+    {
+      "id": "portable-note",
+      "group": "text",
+      "title": "Release note",
+      "autoRun": true,
+      "behavior": {
+        "version": 1,
+        "kind": "text-transform",
+        "input": {
+          "from": "sources",
+          "path": [
+            "body"
+          ],
+          "join": "\n"
+        },
+        "steps": [
+          {
+            "op": "replace",
+            "find": "[draft] ",
+            "with": "",
+            "all": true
+          },
+          {
+            "op": "trim"
+          }
+        ],
+        "template": "{{data.format.heading}}\n{{text}}",
+        "outputs": {
+          "body": "result",
+          "output": {
+            "summary": "result",
+            "audience": "data.format.audience",
+            "tags": "data.tags"
+          }
+        }
+      },
+      "card": {
+        "version": 1,
+        "layout": "grid",
+        "fields": [
+          {
+            "label": "Audience",
+            "path": [
+              "data",
+              "format",
+              "audience"
+            ],
+            "display": "badge"
+          },
+          {
+            "label": "Tags",
+            "path": [
+              "data",
+              "tags"
+            ],
+            "display": "list"
+          },
+          {
+            "label": "Summary",
+            "path": [
+              "output",
+              "summary"
+            ],
+            "display": "text"
+          }
+        ]
+      },
+      "configFields": [
+        {
+          "key": "format",
+          "label": "Formatting",
+          "kind": "object",
+          "fields": [
+            {
+              "key": "heading",
+              "label": "Heading",
+              "kind": "string",
+              "maxLength": 120
+            },
+            {
+              "key": "audience",
+              "label": "Audience",
+              "kind": "enum",
+              "values": [
+                "internal",
+                "public"
+              ]
+            },
+            {
+              "key": "approved",
+              "label": "Approved",
+              "kind": "boolean"
+            },
+            {
+              "key": "edition",
+              "label": "Edition",
+              "kind": "number",
+              "min": 0,
+              "max": 100
+            }
+          ]
+        },
+        {
+          "key": "tags",
+          "label": "Tags",
+          "kind": "list",
+          "maxItems": 8,
+          "items": {
+            "kind": "string",
+            "maxLength": 40
+          }
+        }
+      ],
+      "defaults": {
+        "data": {
+          "format": {
+            "heading": "Release notes",
+            "audience": "internal",
+            "approved": false,
+            "edition": 0
+          },
+          "tags": [
+            "release"
+          ]
+        }
+      },
+      "appearance": {
+        "accent": "#2f7e78",
+        "mark": "TXT"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "fixes",
+      "type": "record",
+      "title": "Fixes",
+      "body": "[draft] Fixed source ordering.",
+      "x": 40,
+      "y": 300
+    },
+    {
+      "id": "changes",
+      "type": "record",
+      "title": "Changes",
+      "body": "[draft] Added portable text nodes.",
+      "x": 40,
+      "y": 80
+    },
+    {
+      "id": "release",
+      "type": "portable-note",
+      "title": "Release notes",
+      "body": "",
+      "x": 420,
+      "y": 80
+    },
+    {
+      "id": "publication",
+      "type": "portable-note",
+      "title": "Publication",
+      "body": "",
+      "data": {
+        "format": {
+          "heading": "Publication",
+          "audience": "public",
+          "approved": false,
+          "edition": 0
+        },
+        "tags": [
+          "public",
+          "release"
+        ]
+      },
+      "x": 800,
+      "y": 80
+    }
+  ],
+  "edges": [
+    {
+      "id": "changes-release",
+      "from": "changes",
+      "to": "release",
+      "role": "source"
+    },
+    {
+      "id": "fixes-release",
+      "from": "fixes",
+      "to": "release",
+      "role": "source"
+    },
+    {
+      "id": "release-publication",
+      "from": "release",
+      "to": "publication",
+      "role": "source"
+    }
+  ]
+}

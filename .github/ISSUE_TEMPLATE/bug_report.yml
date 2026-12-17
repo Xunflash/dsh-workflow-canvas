@@ -1,0 +1,78 @@
+name: Bug report
+description: Report a defect in the kernel, a skill pack, an authoring language, the client, or verification.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please search existing issues first.
+
+        If this is a security vulnerability, stop here and follow [SECURITY.md](../../SECURITY.md). Do not include an exploit, a credential, or a private workspace dump in a public issue.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What is broken, in one or two sentences.
+      placeholder: A feedback edge is dropped after the second loop round.
+    validations:
+      required: true
+  - type: dropdown
+    id: affected-area
+    attributes:
+      label: Affected Area
+      description: Choose the closest area. Domain behavior belongs in a skill pack, not a new kernel primitive.
+      options:
+        - "Kernel & Scheduler"
+        - "Graphdown / Python DSL"
+        - "Skill Packs (coding-workflow / media-studio)"
+        - "Client UI / DSH Host Integration"
+        - "Verification / CI / Docs"
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Node.js version, operating system, and whether you run standalone or inside the DSH host.
+      placeholder: |
+        Node.js: 22.x
+        OS: Linux
+        Mode: Standalone
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: A minimal sequence someone else can follow. Prefer a small graph, Graphdown snippet, or test name over a full project dump.
+      placeholder: |
+        1. Load the coding-workflow pack.
+        2. Compile the graph with loop set to 2.
+        3. Run the second round.
+    validations:
+      required: true
+  - type: textarea
+    id: expected-actual
+    attributes:
+      label: Expected vs Actual Behavior
+      description: State what you expected, then what happened instead.
+      placeholder: |
+        Expected: the feedback edge stays connected for both rounds.
+        Actual: the second round has no feedback input.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs/Errors
+      description: Paste only the lines that show the failure. Strip API keys, tokens, and local paths before you submit.
+      render: text
+  - type: checkboxes
+    id: not-a-vulnerability
+    attributes:
+      label: Security check
+      description: Confirm this public report is not a security vulnerability. Reporting instructions are in [SECURITY.md](../../SECURITY.md).
+      options:
+        - label: I confirm this is not a security vulnerability. A vulnerability would be reported privately, as described in SECURITY.md.
+          required: true

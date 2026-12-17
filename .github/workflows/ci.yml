@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - "refactor/**"
+      - "feat/**"
+      - "fix/**"
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Node.js ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Package dry-run
+        run: npm pack --dry-run
+
+      - name: Quality gate
+        run: npm run check:quality
+
+      - name: Canvas service smoke
+        run: npm run smoke:canvas
+
+      - name: Bounded verification
+        run: npm run verify
+
+      - name: Tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import { readdirSync, writeFileSync } from 'node:fs'
+          import { resolveDshRoot } from './src/runtime/host-imports.js'
+
+          const dshRoot = resolveDshRoot()
+          const hostReady = Boolean(dshRoot)
+          writeFileSync('/tmp/canvas-host-ready', hostReady ? 'yes' : 'no')
+          if (hostReady) {
+            console.log(`DSH host detected at ${dshRoot}. Running full npm test suite.`)
+          } else {
+            console.log('DSH host not installed. Running standalone test suite (skipping DSH-only integration tests).')
+          }
+
+          const hostOnly = new Set(['test/lead-boundary.test.js', 'test/worker-image-tool.test.js'])
+          const portable = []
+          const skipped = []
+          for (const name of readdirSync('test').filter((item) => item.endsWith('.test.js')).sort()) {
+            const file = `test/${name}`
+            if (hostOnly.has(file)) skipped.push(file)
+            else portable.push(file)
+          }
+          if (!portable.length) throw new Error('No portable tests selected')
+          writeFileSync('/tmp/canvas-portable-tests.txt', `${portable.join('\n')}\n`)
+          console.log(`Standalone test files: ${portable.length}`)
+          console.log(`DSH-host-only test files: ${skipped.length}`)
+          for (const file of skipped) console.log(`  skip ${file}`)
+          NODE
+          if [[ "$(cat /tmp/canvas-host-ready)" == "yes" ]]; then
+            npm test
+          else
+            mapfile -t portable < /tmp/canvas-portable-tests.txt
+            node --test "${portable[@]}"
+          fi
