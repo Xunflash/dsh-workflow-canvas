@@ -94,7 +94,7 @@
     "dsh-video-storyboard": "0.6.0"
   },
   "devDependencies": {
-    "eslint": "10.15.0",
+    "eslint": "10.17.0",
     "espree": "11.2.0",
     "globals": "17.14.0",
     "parse5": "8.1.1",
