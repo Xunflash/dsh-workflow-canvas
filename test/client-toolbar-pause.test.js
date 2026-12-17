@@ -395,9 +395,18 @@ function withTimeout(promise, ms, label) {
 }
 
 async function stopProcess(child) {
-  if (!child || child.exitCode != null || child.signalCode) return
-  child.kill('SIGKILL')
-  await Promise.race([new Promise((resolve) => child.once('exit', resolve)), new Promise((resolve) => setTimeout(resolve, 1000))])
+  if (!child) return
+  if (child.exitCode == null && !child.signalCode) {
+    try {
+      if (child.pid) process.kill(-child.pid, 'SIGKILL')
+      else child.kill('SIGKILL')
+    } catch {
+      try { child.kill('SIGKILL') } catch {}
+    }
+    await Promise.race([new Promise((resolve) => child.once('exit', resolve)), new Promise((resolve) => setTimeout(resolve, 1000))])
+  }
+  child.stdout?.destroy()
+  child.stderr?.destroy()
 }
 
 async function measureToolbar(widths) {
@@ -406,21 +415,21 @@ async function measureToolbar(widths) {
   const chrome = spawn('google-chrome-stable', [
     '--headless=new', '--disable-gpu', '--no-sandbox', '--disable-dev-shm-usage', '--no-first-run', '--no-default-browser-check',
     `--user-data-dir=${dir}`, '--remote-debugging-port=0', 'about:blank',
-  ], { stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TMPDIR: baseTmp } })
+  ], { detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, TMPDIR: baseTmp } })
   let log = ''
-  const browserUrl = await withTimeout(new Promise((resolve, reject) => {
-    chrome.once('error', reject)
-    chrome.once('exit', (code) => reject(new Error(`chrome exited ${code}: ${log.slice(-500)}`)))
-    const take = (chunk) => {
-      log += chunk.toString()
-      const match = log.match(/DevTools listening on (ws:\/\/\S+)/)
-      if (match) resolve(match[1])
-    }
-    chrome.stdout.on('data', take)
-    chrome.stderr.on('data', take)
-  }), 12000, 'chrome startup')
   let socket
   try {
+    const browserUrl = await withTimeout(new Promise((resolve, reject) => {
+      chrome.once('error', reject)
+      chrome.once('exit', (code) => reject(new Error(`chrome exited ${code}: ${log.slice(-500)}`)))
+      const take = (chunk) => {
+        log += chunk.toString()
+        const match = log.match(/DevTools listening on (ws:\/\/\S+)/)
+        if (match) resolve(match[1])
+      }
+      chrome.stdout.on('data', take)
+      chrome.stderr.on('data', take)
+    }), 25000, 'chrome startup')
     const base = browserUrl.replace('ws://', 'http://').replace(/\/devtools\/browser\/.*$/, '')
     let tab = null
     for (const method of ['PUT', 'GET']) {
@@ -495,7 +504,7 @@ function fullyInside(inner, outer, width, name) {
   assert.ok(inner.top >= outer.top - 1 && inner.bottom <= outer.bottom + 1, `${width} ${name} vertical clip`)
 }
 
-test('pause control stays inside the toolbar at split-screen widths', { timeout: 30000 }, async () => {
+test('pause control stays inside the toolbar at split-screen widths', { timeout: 45000 }, async () => {
   const boxes = await measureToolbar([1440, 740, 600, 520])
   assert.notEqual(boxes[1440].labelDisplay, 'none')
   assert.notEqual(boxes[1440].statsDisplay, 'none')

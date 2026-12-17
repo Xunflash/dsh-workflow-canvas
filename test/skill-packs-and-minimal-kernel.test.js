@@ -486,7 +486,10 @@ test('media-studio long_take_continue extracts exact last frame with audio overh
     assert.equal(Number(vStream.height), 1080)
     assert.ok(Math.abs(Number(vStream.duration) - Number(aStream.duration)) < 0.08)
   } finally {
-    if (server) await new Promise((resolve) => server.close(resolve))
+    if (server) {
+      server.closeAllConnections?.()
+      await new Promise((resolve) => server.close(resolve))
+    }
     await env.cleanup()
   }
 })
@@ -1268,7 +1271,10 @@ test('media-shot restores original YZ sampler defaults, runs immediate multimoda
     else process.env.MEDIA_STUDIO_POLL_MS = prevPollMs
     if (prevSkipAsr === undefined) delete process.env.MEDIA_STUDIO_SKIP_ASR
     else process.env.MEDIA_STUDIO_SKIP_ASR = prevSkipAsr
-    if (server) await new Promise((resolve) => server.close(resolve))
+    if (server) {
+      server.closeAllConnections?.()
+      await new Promise((resolve) => server.close(resolve))
+    }
     await env.cleanup()
   }
 })

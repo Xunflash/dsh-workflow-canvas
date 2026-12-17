@@ -69,8 +69,8 @@ test('P1: run_check supports capability wildcards auto:node-test, auto:node-chec
   try {
     assert.equal(validateChecks(['auto:node-test', 'auto:node-check', 'auto:git-read']).ok, true)
     assert.equal(checkCommandSpec('node --check app.js')?.kind, 'syntax')
-    await writeFile(path.join(dir, 'ok.js'), 'export const value = 42\n')
-    await writeFile(path.join(dir, 'bad.js'), 'export const broken = (\n')
+    await writeFile(path.join(dir, 'ok.js'), 'const value = 42\n')
+    await writeFile(path.join(dir, 'bad.js'), 'const broken = (\n')
     await writeFile(path.join(dir, 'sample.test.js'), 'import test from "node:test"; import assert from "node:assert/strict"; test("ok", () => assert.equal(1, 1))\n')
 
     const checker = runCheckTool(dir, ['auto:node-check', 'auto:node-test'])
