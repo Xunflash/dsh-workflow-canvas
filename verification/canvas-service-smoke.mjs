@@ -74,7 +74,13 @@ export async function canvasServiceSmoke() {
     assert.equal(imported.ok, true, JSON.stringify(imported))
     firstProjectId = imported.project.id
     assert.equal(imported.settings.autoRetry, null)
-    const failed = await observe(theater, session.id, firstProjectId, (status) => status.nodes.find((node) => node.id === 'producer')?.status === 'error')
+    const failed = await observe(
+      theater,
+      session.id,
+      firstProjectId,
+      (status) => status.nodes.find((node) => node.id === 'producer')?.status === 'error'
+        && status.diagnostics.some((item) => item.message === 'injected-recoverable-text-fault'),
+    )
     const waiting = failed.nodes.find((node) => node.id === 'producer')
     assert.equal(waiting.attempts, 1)
     assert.ok(Date.parse(waiting.resumeAt) > calls[0].at, JSON.stringify(waiting))
