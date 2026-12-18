@@ -86,7 +86,7 @@
     }
   },
   "dependencies": {
-    "dsh-video-storyboard": "0.6.0"
+    "dsh-video-storyboard": "0.9.0"
   },
   "devDependencies": {
     "eslint": "10.15.0",
