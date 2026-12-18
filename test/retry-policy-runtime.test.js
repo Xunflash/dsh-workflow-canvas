@@ -56,7 +56,13 @@ test('missing configuration waits until a public node update repairs the input',
     const imported = await theater.importOrchestration(graph('repair-config'), '', sessionId)
     assert.equal(imported.ok, true, JSON.stringify(imported))
     const id = imported.project.id
-    const held = await observe(theater, id, sessionId, (status) => status.nodes.find((node) => node.id === 'worker')?.error === 'bad-config')
+    const held = await observe(
+      theater,
+      id,
+      sessionId,
+      (status) => status.nodes.find((node) => node.id === 'worker')?.error === 'bad-config'
+        && status.diagnostics.some((item) => item.message === 'Enable this input before execution'),
+    )
     const diagnostic = held.diagnostics.find((item) => item.message === 'Enable this input before execution')
     assert.ok(diagnostic)
     await delay(2200)
