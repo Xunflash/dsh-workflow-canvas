@@ -11,14 +11,14 @@ import {
   readersOf,
   theaterToolDenial,
   untilSatisfied,
-} from '../logic.js'
+} from '../src/logic.js'
 import { validateCondition, evaluateCondition } from '../src/workflow/condition.js'
 import { validateGraphTopology } from '../src/workflow/graph-admission.js'
 import { validateGraphTypes } from '../src/canvas/graph-types.js'
-import { getAgentRole } from '../node-types.js'
+import { getAgentRole } from '../src/node-types.js'
 import { checkCommandSpec, validateChecks } from '../src/runtime/check-commands.js'
 import { runCheckTool, runSkillScriptTool, workerEnvironment } from '../src/runtime/worker-tools.js'
-import { readSkillBody, readSkills, resolveSkillScript } from '../workspace.js'
+import { readSkillBody, readSkills, resolveSkillScript } from '../src/workspace.js'
 import { compileAgentContext, compileSharedPrefix } from '../src/runtime/context.js'
 import { compileGraphdownToOrchestration, decompileOrchestrationToGraphdown } from '../src/canvas/graphdown.js'
 import { compilePythonToOrchestration, decompileOrchestrationToPython } from '../src/canvas/python-dsl.js'

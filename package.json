@@ -9,7 +9,7 @@
     "type": "git",
     "url": "git+https://github.com/Xunflash/dsh-workflow-canvas.git"
   },
-  "homepage": "https://github.com/Xunflash/dsh-workflow-canvas#readme",
+  "homepage": "https://xunflash.github.io/dsh-workflow-canvas/",
   "bugs": {
     "url": "https://github.com/Xunflash/dsh-workflow-canvas/issues"
   },
@@ -18,6 +18,7 @@
   },
   "keywords": [
     "dsh",
+    "dsh-plugin",
     "deepseek-harness",
     "ai-agents",
     "workflow",
@@ -44,31 +45,25 @@
   },
   "exports": {
     ".": "./index.js",
-    "./client": "./client.js",
+    "./client": "./src/client/index.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg",
-    "./extensions": "./extensions.js",
-    "./node-types": "./node-types.js"
+    "./extensions": "./src/extensions.js",
+    "./node-types": "./src/node-types.js"
   },
   "files": [
     "index.js",
-    "logic.js",
-    "node-types.js",
-    "store.js",
-    "extensions.js",
-    "service.js",
-    "client.js",
     "agent/*/SKILL.md",
     "packs/**/*",
     "cordis.patch.yml",
     "locale/*.json",
     "icon.svg",
-    "client.*.js",
-    "workspace.js",
+    "assets/icon-180.png",
     "src/**/*.js",
     "templates/*.orchestration.json",
     "scripts/*.mjs",
     "README.md",
+    "README.zh-CN.md",
     "LICENSE",
     "CONTRIBUTING.md",
     "CHANGELOG.md",

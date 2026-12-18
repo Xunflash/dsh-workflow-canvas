@@ -16,7 +16,7 @@ export {
 
 export {
   scriptSlots,
-} from './src/workflow/round-feedback.js'
+} from './workflow/round-feedback.js'
 
 export {
   NODE_WIDTH,
@@ -26,7 +26,7 @@ export {
   workPath,
   agentTimeoutMs,
   teamMemberName,
-} from './src/logic/shared.js'
+} from './logic/shared.js'
 
 export {
   blankNode,
@@ -46,14 +46,14 @@ export {
   layoutNodes,
   structuralColumn,
   placeLayerNode,
-} from './src/logic/normalize.js'
+} from './logic/normalize.js'
 
 export {
   writerAgent,
   collectUpstream,
   teamsFor,
   skillNamesOn,
-} from './src/logic/query.js'
+} from './logic/query.js'
 
 export {
   ensureLeadSkills,
@@ -78,7 +78,7 @@ export {
   placeFileText,
   summarizeProject,
   summarizeNode,
-} from './src/logic/graph-ops.js'
+} from './logic/graph-ops.js'
 
 export {
   contentStamp,
@@ -86,7 +86,7 @@ export {
   sourceStampOf,
   targetInputHash,
   adoptRunHash,
-} from './src/logic/hashing.js'
+} from './logic/hashing.js'
 
 export {
   executionPlan,
@@ -118,10 +118,10 @@ export {
   untilSatisfied,
   evaluateConditionalSkips,
   autoReadyIds,
-} from './src/logic/scheduler.js'
+} from './logic/scheduler.js'
 
 export {
   keepServerGeneration,
   mergeClientSave,
   recoverStaleGenerations,
-} from './src/logic/persistence.js'
+} from './logic/persistence.js'

@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { createExtensions } from '../extensions.js'
-import { autoReadyIds, blankNode, contentStamp, executionPlan, getAgentRole, getNodeType, keepServerGeneration, nodeInputHash, normalizeNode, normalizeProject, openTargetEdges, parseNodeDraft, readersOf, sourceStampOf, splitAgentNodes } from '../logic.js'
-import { resolveNodeType } from '../node-types.js'
+import { createExtensions } from '../src/extensions.js'
+import { autoReadyIds, blankNode, contentStamp, executionPlan, getAgentRole, getNodeType, keepServerGeneration, nodeInputHash, normalizeNode, normalizeProject, openTargetEdges, parseNodeDraft, readersOf, sourceStampOf, splitAgentNodes } from '../src/logic.js'
+import { resolveNodeType } from '../src/node-types.js'
 
 test('custom node defaults and data survive normalization and plugin retirement', () => {
   const extensions = createExtensions()

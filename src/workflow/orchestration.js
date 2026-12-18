@@ -1,4 +1,4 @@
-import { getAgentRole, readNodeTypeReference } from '../../node-types.js'
+import { getAgentRole, readNodeTypeReference } from '../node-types.js'
 import { validateGraphTypes } from '../canvas/graph-types.js'
 import { validSkillSelector } from '../canvas/type-skills.js'
 import { normalizeDeclarativeSpec } from '../canvas/declarative-node.js'

@@ -1,10 +1,10 @@
 import path from 'node:path'
 import { realpathSync } from 'node:fs'
-import { agentRole, resolveNodeType } from '../../node-types.js'
-import { devTeamMembers, recordSkillTrace, shareSkillNodes, skillNamesOn } from '../../logic.js'
+import { agentRole, resolveNodeType } from '../node-types.js'
+import { devTeamMembers, recordSkillTrace, shareSkillNodes, skillNamesOn } from '../logic.js'
 import { cleanContextPolicy } from '../runtime/context.js'
 import { matchTaskSkills, selectScopedSkills, selectTypeSkills } from '../canvas/type-skills.js'
-import { readSkillBody, readSkills, resolveSkillScript } from '../../workspace.js'
+import { readSkillBody, readSkills, resolveSkillScript } from '../workspace.js'
 
 const LEAD_ONLY_SKILLS = new Set(['theater-canvas', 'graph-loop', 'workflow-builder'])
 

@@ -1,5 +1,5 @@
-import { attemptsStillOpen, autoReadyIds, executionPlan, nodeInputHash, normalizeProject, openTargetEdges, recoverStaleGenerations, settleWriteBack, targetWriteReady } from '../logic.js'
-import { registerNodeTypeScoped } from '../node-types.js'
+import { attemptsStillOpen, autoReadyIds, executionPlan, nodeInputHash, normalizeProject, openTargetEdges, recoverStaleGenerations, settleWriteBack, targetWriteReady } from '../src/logic.js'
+import { registerNodeTypeScoped } from '../src/node-types.js'
 import { compare, dags, explore, property, tuples } from './finite-state.mjs'
 
 export const production = { attemptsStillOpen, autoReadyIds, executionPlan, recoverStaleGenerations, settleWriteBack, targetWriteReady }

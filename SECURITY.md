@@ -11,7 +11,7 @@ DSH Workflow Canvas is a planning kernel plus a skill-pack loader. It is not an 
 - `..`, a drive-letter path, and an absolute path outside the workspace are rejected.
 - `.ai-theater`, `.git`, and `node_modules` are protected. A path that enters any of them is rejected, whether it is a relative segment or the real target of a link.
 
-`read_file` pages UTF-8 text (default 8,000 bytes, maximum 16,000). That limit is a read bound, not a secret scanner. Lead `read`, `read_image`, `glob`, and `grep` also refuse paths outside the workspace and refuse the `.ai-theater` store (`theaterToolDenial` in `logic.js`).
+`read_file` pages UTF-8 text (default 8,000 bytes, maximum 16,000). That limit is a read bound, not a secret scanner. Lead `read`, `read_image`, `glob`, and `grep` also refuse paths outside the workspace and refuse the `.ai-theater` store (`theaterToolDenial` in `src/logic.js`).
 
 ## Lead and child sessions
 
@@ -21,7 +21,7 @@ The theater lead and a connected child are different sessions. The lead's tool a
 
 Anything else is denied for the lead, including file writes, shell, `edit_node`, and spawning another agent. The denial is a tool-call policy. It assumes the host's implementations of the allowed tools are trustworthy. It is not a proof about arbitrary plugin code.
 
-Children receive the canvas worker tools their role lists. They do not inherit the lead's planning session, and the lead does not gain their production tools by being in the same conversation. A child session is rejected on lead-control RPCs with `canvas-lead-required`. That covers graph mutation, import and export, generation, project claim, and lead messaging. `isChildSession` in `service.js` is what those handlers consult.
+Children receive the canvas worker tools their role lists. They do not inherit the lead's planning session, and the lead does not gain their production tools by being in the same conversation. A child session is rejected on lead-control RPCs with `canvas-lead-required`. That covers graph mutation, import and export, generation, project claim, and lead messaging. `isChildSession` in `src/service.js` is what those handlers consult.
 
 ## Review roles
 

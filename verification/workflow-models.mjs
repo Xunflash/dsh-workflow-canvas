@@ -1,5 +1,5 @@
-import { createExtensions } from '../extensions.js'
-import { autoReadyIds, nodeInputHash, openTargetEdges } from '../logic.js'
+import { createExtensions } from '../src/extensions.js'
+import { autoReadyIds, nodeInputHash, openTargetEdges } from '../src/logic.js'
 import { installWorkflowCapabilities } from '../src/workflow/builtins.js'
 import { advanceWorkflow, cleanWorkflow } from '../src/workflow/model.js'
 import { createWorkflowRuntime } from '../src/workflow/runtime.js'

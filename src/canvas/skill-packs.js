@@ -4,7 +4,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { normalizeDeclarativeSpec } from './declarative-node.js'
 import { validateGraphTypes } from './graph-types.js'
-import { getAgentRole } from '../../node-types.js'
+import { getAgentRole } from '../node-types.js'
 
 const PACK_KIND = 'theater-skill-pack'
 const PACK_ID = /^[a-z][a-z0-9_-]{0,60}$/

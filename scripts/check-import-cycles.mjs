@@ -7,21 +7,21 @@ import { absolute, root, sourceFiles } from './quality-files.mjs'
 const LAYER_RULES = [
   {
     name: 'kernel-primitives-no-service',
-    match: (rel) => rel === 'node-types.js' || rel.startsWith('src/logic/'),
-    forbid: (target) => ['service.js', 'index.js', 'store.js'].includes(target)
+    match: (rel) => rel === 'src/node-types.js' || rel.startsWith('src/logic/'),
+    forbid: (target) => ['src/service.js', 'index.js', 'src/store.js'].includes(target)
       || target.startsWith('src/service/')
       || target.startsWith('packs/'),
   },
   {
     name: 'canvas-workflow-no-service',
     match: (rel) => rel.startsWith('src/canvas/') || rel.startsWith('src/workflow/'),
-    forbid: (target) => ['service.js', 'index.js'].includes(target)
+    forbid: (target) => ['src/service.js', 'index.js'].includes(target)
       || target.startsWith('src/service/'),
   },
   {
     name: 'pack-scripts-no-kernel',
     match: (rel) => /^packs\/[^/]+\/scripts\//.test(rel),
-    forbid: (target) => ['service.js', 'index.js', 'logic.js', 'store.js', 'node-types.js'].includes(target)
+    forbid: (target) => ['src/service.js', 'index.js', 'src/logic.js', 'src/store.js', 'src/node-types.js'].includes(target)
       || target.startsWith('src/service/')
       || target.startsWith('src/logic/'),
   },
@@ -64,7 +64,7 @@ function resolveImport(rootDir, fromRel, specifier, known) {
 export async function checkImportGraph(rootDir = root, explicitFiles = null) {
   const files = (explicitFiles || sourceFiles(/\.(?:js|mjs)$/))
     .map(posix)
-    .filter((rel) => !rel.startsWith('test/') && !rel.startsWith('client.'))
+    .filter((rel) => !rel.startsWith('test/') && !rel.startsWith('src/client/'))
     .sort()
   const known = new Set(files)
   const edges = new Map()

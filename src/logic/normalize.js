@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { agentRole, bindProjectExecutors, cleanChecks, cleanNodeData, resolveNodeType, validNodeType } from '../../node-types.js'
+import { agentRole, bindProjectExecutors, cleanChecks, cleanNodeData, resolveNodeType, validNodeType } from '../node-types.js'
 import { layoutGraph, separateNodes } from '../canvas/layout.js'
 import { edgeRole } from '../canvas/graph-types.js'
 import { validSkillSelector } from '../canvas/type-skills.js'

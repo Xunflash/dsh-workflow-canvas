@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { attemptsStillOpen, autoReadyIds, getNodeType, nodeInputHash, normalizeProject, openTargetEdges, registerNodeType, reviewRun } from '../logic.js'
+import { attemptsStillOpen, autoReadyIds, getNodeType, nodeInputHash, normalizeProject, openTargetEdges, registerNodeType, reviewRun } from '../src/logic.js'
 
 const TEXT = 'budget-note'
 

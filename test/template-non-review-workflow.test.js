@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { createExtensions } from '../extensions.js'
-import { autoReadyIds, blankProject, normalizeProject } from '../logic.js'
+import { createExtensions } from '../src/extensions.js'
+import { autoReadyIds, blankProject, normalizeProject } from '../src/logic.js'
 import { createSerialQueue } from '../src/runtime/serial-queue.js'
 import { createTemplateController } from '../src/workflow/templates.js'
 

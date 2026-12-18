@@ -5,11 +5,11 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import { promisify } from 'node:util'
-import { createExtensions } from '../extensions.js'
-import { createStore } from '../store.js'
-import { createTheater } from '../service.js'
+import { createExtensions } from '../src/extensions.js'
+import { createStore } from '../src/store.js'
+import { createTheater } from '../src/service.js'
 import { toolDefinition } from '../index.js'
-import { loadCanvas, saveCanvas } from '../workspace.js'
+import { loadCanvas, saveCanvas } from '../src/workspace.js'
 
 async function setup({ agents, agentTeams, workspace = false } = {}) {
   const dir = await mkdtemp(path.join(tmpdir(), 'canvas-runtime-'))

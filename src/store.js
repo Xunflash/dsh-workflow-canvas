@@ -3,8 +3,8 @@ import { randomUUID } from 'node:crypto'
 import os from 'node:os'
 import path from 'node:path'
 import { agentTimeoutMs, blankProject, normalizeProject } from './logic.js'
-import { sniffMedia } from './src/runtime/upload.js'
-import { createSerialQueue } from './src/runtime/serial-queue.js'
+import { sniffMedia } from './runtime/upload.js'
+import { createSerialQueue } from './runtime/serial-queue.js'
 
 function dataDir() {
   const base = process.env.DSH_PROFILE_DIR || process.env.DSH_HOME || path.join(os.homedir(), '.dsh')

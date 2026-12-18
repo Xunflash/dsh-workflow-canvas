@@ -6,10 +6,10 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import vm from 'node:vm'
-import { createExtensions } from '../extensions.js'
-import { getNodeType } from '../node-types.js'
-import { createTheater } from '../service.js'
-import { createStore } from '../store.js'
+import { createExtensions } from '../src/extensions.js'
+import { getNodeType } from '../src/node-types.js'
+import { createTheater } from '../src/service.js'
+import { createStore } from '../src/store.js'
 
 const ACCENT = '#1A2B3C'
 const MARK = '场记'
@@ -45,7 +45,7 @@ function loadClient() {
     },
   })
   for (const chunk of ['assets', 'canvas', 'ui', 'widgets', 'workflow']) {
-    vm.runInContext(readFileSync(new URL(`../client.${chunk}.js`, import.meta.url), 'utf8'), sandbox)
+    vm.runInContext(readFileSync(new URL(`../src/client/client.${chunk}.js`, import.meta.url), 'utf8'), sandbox)
   }
   return parts
 }

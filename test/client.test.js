@@ -30,7 +30,7 @@ function loadClient({ crypto = { randomUUID }, freezeEntropy = false } = {}) {
   if (crypto === null) delete sandbox.crypto
   if (freezeEntropy) vm.runInContext('Date.now = () => 1761955200000; Math.random = () => 0;', sandbox)
   for (const chunk of ['assets', 'canvas', 'ui', 'widgets', 'workflow']) {
-    vm.runInContext(readFileSync(new URL(`../client.${chunk}.js`, import.meta.url), 'utf8'), sandbox)
+    vm.runInContext(readFileSync(new URL(`../src/client/client.${chunk}.js`, import.meta.url), 'utf8'), sandbox)
   }
   return parts
 }
@@ -984,7 +984,7 @@ test('client.page.js defaults agent focus mode to enabled and isolates active ex
     },
   })
   for (const chunk of ['assets', 'canvas', 'ui', 'widgets', 'workflow', 'page']) {
-    vm.runInContext(readFileSync(new URL(`../client.${chunk}.js`, import.meta.url), 'utf8'), sandbox)
+    vm.runInContext(readFileSync(new URL(`../src/client/client.${chunk}.js`, import.meta.url), 'utf8'), sandbox)
   }
   const pageProps = {
     sessionId: 'sess-1',
@@ -1077,7 +1077,7 @@ test('Round 5b frontend fixes: agent card suppresses stale error while streaming
   })
   assert.equal(elements(idleCard, 'span').some((item) => item.props.className === 'ait-conversation-tool'), false)
 
-  const assetsSource = readFileSync(new URL('../client.assets.js', import.meta.url), 'utf8')
+  const assetsSource = readFileSync(new URL('../src/client/client.assets.js', import.meta.url), 'utf8')
   assert.match(assetsSource, /\.ait-map\s*\{[^}]*transform:\s*translateZ\(0\)/)
   assert.match(assetsSource, /\.ait-overview\s*\{[^}]*transform:\s*translateZ\(0\)/)
   assert.match(assetsSource, /\.ait-conversation-activity\s*\{/)
@@ -1123,7 +1123,7 @@ test('Round 6 frontend fixes: skipped neighbors stay rendered without expanding 
   assert.equal(fallbackView.zoom, coreOnlyView.zoom)
   assert.ok(fallbackView.zoom >= 0.42)
 
-  const pageSource = readFileSync(new URL('../client.page.js', import.meta.url), 'utf8')
+  const pageSource = readFileSync(new URL('../src/client/client.page.js', import.meta.url), 'utf8')
   assert.match(pageSource, /cameraFallbackTimerRef/)
   assert.match(pageSource, /document\.hidden === true/)
   assert.match(pageSource, /selectFocusViewport\(activeFocus/)
@@ -1142,7 +1142,7 @@ test('Round 7 frontend fixes: wide active core keeps tighter zoom below legibleF
   const selected = canvas.selectFocusViewport(wideCoreFocus, narrowRect)
   assert.equal(selected.zoom, coreOnly.zoom)
 
-  const pageSource = readFileSync(new URL('../client.page.js', import.meta.url), 'utf8')
+  const pageSource = readFileSync(new URL('../src/client/client.page.js', import.meta.url), 'utf8')
   assert.match(pageSource, /fit\(\{\s*preserveFocus:\s*true,\s*persist:\s*false\s*\}\)/)
   assert.match(pageSource, /if \(!options\?\.preserveFocus\) suspendFocusOnUserCamera\(\)/)
 })
@@ -1207,7 +1207,7 @@ test('focusViewport avoids bottom-left minimap obstacles, NodeCard lifts dark ac
   assert.equal(lines.length, 45)
   assert.equal(lines[0].props.strokeOpacity, 0.18)
 
-  const assetsSource = readFileSync(new URL('../client.assets.js', import.meta.url), 'utf8')
+  const assetsSource = readFileSync(new URL('../src/client/client.assets.js', import.meta.url), 'utf8')
   assert.match(assetsSource, /\.ait-declared-field\s*\{[^}]*flex:\s*0 0 auto/)
   assert.match(assetsSource, /\.ait-conversation-open\s*\{[^}]*flex:\s*0 0 auto/)
   assert.match(assetsSource, /data-dark-accent="1"/)
@@ -1240,7 +1240,7 @@ test('Round 3 fixes: focusViewport fits wide parallel spans, computeActiveFocus 
   const multiEl = elements(multiFolder, 'span').find((item) => item.props.className === 'ait-folder-count')
   assert.equal(multiEl.children[0], '3 fileCount')
 
-  const pageSource = readFileSync(new URL('../client.page.js', import.meta.url), 'utf8')
+  const pageSource = readFileSync(new URL('../src/client/client.page.js', import.meta.url), 'utf8')
   assert.match(pageSource, /executionSessionId\s*\|\|\s*stableHandlersRef\.current\.sessionId/)
   assert.match(pageSource, /\['lead', 'skill', 'folder', 'team', 'record'\]\.includes\(node\.type\)\s*&&\s*!node\.frozen/)
   assert.match(pageSource, /querySelector\('\.ait-focus-pill'\)/)

@@ -1,4 +1,4 @@
-import { autoReadyIds, nodeInputHash, targetWriteReady } from '../logic.js'
+import { autoReadyIds, nodeInputHash, targetWriteReady } from '../src/logic.js'
 import { advanceGraphLoop } from '../src/workflow/graph-loop-runtime.js'
 import { cleanWorkflow } from '../src/workflow/model.js'
 import { graph } from './canvas-models.mjs'

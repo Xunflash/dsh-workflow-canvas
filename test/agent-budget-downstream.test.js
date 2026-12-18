@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { attemptsStillOpen, autoReadyIds, normalizeProject } from '../logic.js'
+import { attemptsStillOpen, autoReadyIds, normalizeProject } from '../src/logic.js'
 
 function projectWith(agent) {
   return normalizeProject({

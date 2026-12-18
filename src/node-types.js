@@ -1,5 +1,5 @@
-import { normalizeDeclarativeSpec, STRUCTURAL_CONFIG_KEYS } from './src/canvas/declarative-node.js'
-import { checkCommandSpec } from './src/runtime/check-commands.js'
+import { normalizeDeclarativeSpec, STRUCTURAL_CONFIG_KEYS } from './canvas/declarative-node.js'
+import { checkCommandSpec } from './runtime/check-commands.js'
 
 export { STRUCTURAL_CONFIG_KEYS }
 

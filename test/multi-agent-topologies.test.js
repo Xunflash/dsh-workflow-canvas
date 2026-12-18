@@ -3,11 +3,11 @@ import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
-import { createExtensions } from '../extensions.js'
-import { THINKING, autoReadyIds, nodeInputHash, normalizeProject, pendingTargetEdges } from '../logic.js'
-import { createTheater } from '../service.js'
+import { createExtensions } from '../src/extensions.js'
+import { THINKING, autoReadyIds, nodeInputHash, normalizeProject, pendingTargetEdges } from '../src/logic.js'
+import { createTheater } from '../src/service.js'
 import { compilePythonToOrchestration } from '../src/canvas/python-dsl.js'
-import { createStore } from '../store.js'
+import { createStore } from '../src/store.js'
 
 function messageText(message) {
   if (typeof message === 'string') return message

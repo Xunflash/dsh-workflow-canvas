@@ -3,9 +3,9 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
-import { createExtensions } from '../extensions.js'
-import { createTheater } from '../service.js'
-import { createStore } from '../store.js'
+import { createExtensions } from '../src/extensions.js'
+import { createTheater } from '../src/service.js'
+import { createStore } from '../src/store.js'
 
 async function observe(theater, projectId, predicate) {
   const deadline = Date.now() + 20000

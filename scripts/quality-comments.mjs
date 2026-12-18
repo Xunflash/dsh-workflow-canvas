@@ -9,7 +9,7 @@ import { parseFragment } from 'parse5'
 import { absolute, sourceFiles } from './quality-files.mjs'
 
 function javascript(source, filename) {
-  return parse(source, { ecmaVersion: 'latest', sourceType: /^client(?:\.[^.]+)?\.js$/.test(filename) ? 'script' : 'module', comment: true, tokens: true, range: true, loc: true })
+  return parse(source, { ecmaVersion: 'latest', sourceType: /^(?:src\/client\/.+|client(?:\.[^.]+)?)\.js$/.test(filename) ? 'script' : 'module', comment: true, tokens: true, range: true, loc: true })
 }
 
 function semanticAST(ast) {

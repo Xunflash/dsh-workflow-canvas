@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { createExtensions } from '../extensions.js'
-import { normalizeProject } from '../logic.js'
+import { createExtensions } from '../src/extensions.js'
+import { normalizeProject } from '../src/logic.js'
 import { recoveryContext, settledReportCandidate, settlementMark } from '../src/runtime/settlement.js'
 
 test('settlement reporting recognizes declared outputs and standalone executors without treating drafts as finished', () => {

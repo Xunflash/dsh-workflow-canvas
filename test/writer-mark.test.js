@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { normalizeNode } from '../logic.js'
+import { normalizeNode } from '../src/logic.js'
 
 const blankWriter = { source: '', sessionId: '' }
 

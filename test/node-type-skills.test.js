@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { normalizeProject } from '../logic.js'
-import { getNodeType, resolveNodeType } from '../node-types.js'
+import { normalizeProject } from '../src/logic.js'
+import { getNodeType, resolveNodeType } from '../src/node-types.js'
 import { applyOrchestrationNodeTypes, exportableNodeTypes } from '../src/workflow/node-type-template.js'
 
 test('a node type rejects skill values that are not unique names', () => {

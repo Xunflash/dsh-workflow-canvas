@@ -149,7 +149,7 @@ test('browser and server lint environments are separate and retain shared rules'
   const eslint = new ESLint({ cwd: root, overrideConfigFile: absolute('scripts/quality-eslint.mjs') })
   const nodeOnly = 'process.exit(); Buffer.from("x"); setImmediate(() => {});'
   const browserOnly = 'window.setTimeout(() => { document.title = "probe"; });'
-  const [browser] = await eslint.lintText(nodeOnly, { filePath: 'client.page.js' })
+  const [browser] = await eslint.lintText(nodeOnly, { filePath: 'src/client/client.page.js' })
   assert.deepEqual(browser.messages.map((item) => [item.ruleId, item.message]), [
     ['no-undef', "'process' is not defined."],
     ['no-undef', "'Buffer' is not defined."],
@@ -157,12 +157,23 @@ test('browser and server lint environments are separate and retain shared rules'
   ])
   const [server] = await eslint.lintText(nodeOnly, { filePath: 'scripts/quality-fixture.mjs' })
   assert.equal(server.messages.length, 0)
-  const [browserValid] = await eslint.lintText(browserOnly, { filePath: 'client.page.js' })
+  const [browserValid] = await eslint.lintText(browserOnly, { filePath: 'src/client/client.page.js' })
   assert.equal(browserValid.messages.length, 0)
-  const [serverInvalid] = await eslint.lintText(browserOnly, { filePath: 'service.js' })
+  const [serverInvalid] = await eslint.lintText(browserOnly, { filePath: 'src/service.js' })
   assert.deepEqual(serverInvalid.messages.map((item) => item.message), ["'window' is not defined.", "'document' is not defined."])
-  const [shared] = await eslint.lintText('const unused = 1;', { filePath: 'client.page.js' })
+  const [shared] = await eslint.lintText('const unused = 1;', { filePath: 'src/client/client.page.js' })
   assert.deepEqual(shared.messages.map((item) => item.ruleId), ['no-unused-vars'])
+})
+
+test('website scripts are browser ES modules and do not inherit Node globals', async () => {
+  const eslint = new ESLint({ cwd: root, overrideConfigFile: absolute('scripts/quality-eslint.mjs') })
+  const source = 'export const title = document.title\nwindow.setTimeout(() => {}, 0)\n'
+  const [website] = await eslint.lintText(source, { filePath: 'website/app.js' })
+  assert.equal(website.messages.length, 0)
+  const [nested] = await eslint.lintText(source, { filePath: 'website/ui/panel.js' })
+  assert.equal(nested.messages.length, 0)
+  const [nodeOnly] = await eslint.lintText('process.exit()', { filePath: 'website/app.js' })
+  assert.deepEqual(nodeOnly.messages.map((item) => item.message), ["'process' is not defined."])
 })
 
 async function writeMirrorFile(rootDir, side, rel, body) {
@@ -271,6 +282,23 @@ test('doc link check reports a leaked LAN address or private path in AGENTS.md',
   assert.match(formatDocLinkReport(result), /leak: AGENTS\.md:3: Run from \/home\/alice\/repo\./)
 })
 
+test('doc link check scans the Chinese readme and published website for leaks', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'doc-links-site-'))
+  t.after(() => rm(dir, { recursive: true, force: true }))
+  await mkdir(join(dir, 'website'), { recursive: true })
+  await writeFile(join(dir, 'README.zh-CN.md'), '# 说明\n\n路径 /home/alice/repo\n')
+  await writeFile(join(dir, 'website', 'index.html'), '<p>http://192.168.1.9/canvas</p>\n')
+  await writeFile(join(dir, 'website', 'app.js'), 'const token = "ghp_abcdefghijklmnopqrstuvwxyz"\n')
+  const result = await checkDocLinks(dir)
+  assert.equal(result.ok, false)
+  assert.deepEqual(result.broken, [])
+  assert.deepEqual(result.leaks.map((item) => [item.file, item.line]), [
+    ['README.zh-CN.md', 3],
+    ['website/index.html', 1],
+    ['website/app.js', 1],
+  ])
+})
+
 test('doc link check reports private paths, LAN URLs, secrets, and personal inboxes', async (t) => {
   const dir = await mkdtemp(join(tmpdir(), 'doc-links-private-'))
   t.after(() => rm(dir, { recursive: true, force: true }))
@@ -346,9 +374,9 @@ test('import graph check detects circular imports and layer boundary violations'
   await mkdir(join(dir, 'src', 'logic'), { recursive: true })
   await writeFile(join(dir, 'a.js'), 'import "./b.js"\n')
   await writeFile(join(dir, 'b.js'), 'import "./a.js"\n')
-  await writeFile(join(dir, 'service.js'), 'export const s = 1\n')
-  await writeFile(join(dir, 'src', 'logic', 'bad.js'), 'import "../../service.js"\n')
-  const result = await checkImportGraph(dir, ['a.js', 'b.js', 'service.js', 'src/logic/bad.js'])
+  await writeFile(join(dir, 'src', 'service.js'), 'export const s = 1\n')
+  await writeFile(join(dir, 'src', 'logic', 'bad.js'), 'import "../service.js"\n')
+  const result = await checkImportGraph(dir, ['a.js', 'b.js', 'src/service.js', 'src/logic/bad.js'])
   assert.equal(result.ok, false)
   assert.equal(result.cycles.length, 1)
   assert.equal(result.layerViolations.length, 1)

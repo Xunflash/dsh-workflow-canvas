@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSH Workflow Canvas — Visual Multi-Agent Infinite Canvas Kernel</title>
+  <meta name="description" content="Minimal extensible infinite-canvas kernel for DeepSeek Harness (DSH) visual multi-agent workflows, Graphdown &amp; Python DSLs, and skill packs.">
+  <meta name="theme-color" content="#13100e">
+  <meta data-document-title="en" content="DSH Workflow Canvas — Visual Multi-Agent Infinite Canvas Kernel">
+  <meta data-document-title="zh" content="DSH Workflow Canvas — DeepSeek Harness 可视化多智能体无限画布内核">
+  <meta data-document-description="en" content="Minimal extensible infinite-canvas kernel for DeepSeek Harness (DSH) visual multi-agent workflows, Graphdown &amp; Python DSLs, and skill packs.">
+  <meta data-document-description="zh" content="面向 DeepSeek Harness (DSH) 的极简可扩展无限画布内核，支持 Graphdown / Python DSL、多智能体编排与技能包生态。">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">
+    <span data-en>Skip to content</span>
+    <span data-zh>跳到正文</span>
+  </a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#canvas">
+        <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#241c16"/>
+          <g fill="none" stroke="#e7d7c3" stroke-width="1.4" opacity="0.45">
+            <path d="M10 22h44M10 32h44M10 42h44M22 12v40M32 12v40M42 12v40"/>
+          </g>
+          <rect x="12" y="16" width="16" height="12" rx="3" fill="#3c2e24" stroke="#e0a15a" stroke-width="1.6"/>
+          <rect x="34" y="26" width="16" height="12" rx="3" fill="#3c2e24" stroke="#efe7dc" stroke-width="1.6"/>
+          <path d="M28 22c6 0 6 10 12 10" fill="none" stroke="#e0a15a" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="28" cy="22" r="2" fill="#e0a15a"/>
+          <circle cx="40" cy="32" r="2" fill="#efe7dc"/>
+        </svg>
+        <span class="brand-name">DSH Workflow Canvas</span>
+        <span class="version">v0.1.0</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#canvas"><span data-en>Canvas</span><span data-zh>交互画布</span></a>
+        <a href="#model"><span data-en>Core Model</span><span data-zh>内核模型</span></a>
+        <a href="#dsl"><span data-en>DSL</span><span data-zh>编排语言</span></a>
+        <a href="#packs"><span data-en>Skill Packs</span><span data-zh>技能包</span></a>
+        <a href="#security"><span data-en>Verification</span><span data-zh>安全与验证</span></a>
+        <a href="#install"><span data-en>Install</span><span data-zh>安装使用</span></a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-toggle" type="button" data-action="lang" aria-pressed="false" aria-label="Switch language">
+          <span class="lang-en">EN</span>
+          <span>/</span>
+          <span class="lang-zh">中文</span>
+        </button>
+        <button class="theme-toggle" type="button" data-action="theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"/>
+          </svg>
+          <span class="sr-only when-dark" data-en>Switch to light theme</span>
+          <span class="sr-only when-light" data-en>Switch to dark theme</span>
+          <span class="sr-only when-dark" data-zh>切换到浅色主题</span>
+          <span class="sr-only when-light" data-zh>切换到深色主题</span>
+        </button>
+        <a class="github" href="https://github.com/Xunflash/dsh-workflow-canvas" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="hero" id="canvas">
+      <div>
+        <p class="eyebrow">
+          <span class="dot" aria-hidden="true"></span>
+          <span data-en>DeepSeek Harness · DSH Plugin · MIT</span>
+          <span data-zh>DeepSeek Harness · DSH 插件 · MIT 协议</span>
+        </p>
+
+        <h1>
+          <span data-en>Visual multi-agent workflows on a minimal canvas</span>
+          <span data-zh>极简内核驱动的可视化多智能体画布</span>
+        </h1>
+
+        <p class="lead">
+          <span data-en>Six domain-neutral kernel primitives, four edge roles, static Graphdown and Python DSLs, and extensible skill packs with bounded loops and workspace isolation.</span>
+          <span data-zh>仅内置 6 种与行业无关的节点原语和 4 种连线角色；用静态编译的 Graphdown 或 Python DSL 绘制协作图，把编程、媒体制作等专业工作流全部装进可扩展技能包。</span>
+        </p>
+
+        <div class="command">
+          <code id="cmd-hero-install">dsh plugin --profile web add github:Xunflash/dsh-workflow-canvas</code>
+          <button class="copy" type="button" data-copy="cmd-hero-install">
+            <span class="copy-idle" data-en>Copy</span>
+            <span class="copy-idle" data-zh>复制</span>
+            <span class="copy-done" data-en>Copied</span>
+            <span class="copy-done" data-zh>已复制</span>
+            <span class="copy-fail" data-en>Failed</span>
+            <span class="copy-fail" data-zh>复制失败</span>
+          </button>
+        </div>
+
+        <div class="cta-row">
+          <a class="button primary" href="#install">
+            <span data-en>Install in DSH</span>
+            <span data-zh>装进 DSH</span>
+          </a>
+          <a class="button" href="https://github.com/Xunflash/dsh-workflow-canvas" target="_blank" rel="noopener noreferrer">
+            <span data-en>GitHub Repository</span>
+            <span data-zh>查看 GitHub 仓库</span>
+          </a>
+          <a class="button" href="https://github.com/awesome-dsh-plugin/awesome-dsh-plugin" target="_blank" rel="noopener noreferrer">
+            <span data-en>Awesome DSH Plugin</span>
+            <span data-zh>DSH 插件生态</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="sheet" data-sheet data-preset="coding">
+        <div class="sheet-bar">
+          <div>
+            <p class="sheet-kicker">
+              <span data-en>Interactive Blueprint</span>
+              <span data-zh>交互式画布预览</span>
+            </p>
+            <p class="sheet-note">
+              <span data-en>Click any node to inspect its primitive, pack type, and edges.</span>
+              <span data-zh>点击任意节点查看内核原语、技能包类型与连线关系。</span>
+            </p>
+          </div>
+          <div class="preset-switch" role="group" aria-label="Workflow preset">
+            <button type="button" data-preset-choice="coding" aria-pressed="true">coding-workflow</button>
+            <button type="button" data-preset-choice="media" aria-pressed="false">media-studio</button>
+          </div>
+        </div>
+
+        <div class="graph-scroll">
+          <svg class="graph" viewBox="0 0 640 360" role="img" aria-label="Interactive multi-agent workflow canvas">
+            <defs>
+              <marker id="arrow-source" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path class="arrow-source" d="M 0 1 L 10 5 L 0 9 z"/>
+              </marker>
+              <marker id="arrow-target" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path class="arrow-target" d="M 0 1 L 10 5 L 0 9 z"/>
+              </marker>
+              <marker id="arrow-feedback" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path class="arrow-feedback" d="M 0 1 L 10 5 L 0 9 z"/>
+              </marker>
+              <marker id="arrow-ref" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path class="arrow-ref" d="M 0 1 L 10 5 L 0 9 z"/>
+              </marker>
+            </defs>
+
+            <g class="graph-layer" data-layer="coding" aria-hidden="false">
+              <path class="flow source" d="M 148 76 L 178 76" marker-end="url(#arrow-source)"/>
+              <path class="flow target" d="M 306 76 L 336 76" marker-end="url(#arrow-target)"/>
+              <path class="flow source" d="M 464 76 L 494 76" marker-end="url(#arrow-source)"/>
+              <path class="flow target" d="M 558 108 L 558 182" marker-end="url(#arrow-target)"/>
+              <path class="flow source" d="M 494 214 L 464 214" marker-end="url(#arrow-source)"/>
+              <path class="flow source" d="M 336 214 L 306 214" marker-end="url(#arrow-source)"/>
+              <path class="flow target" d="M 178 214 L 148 214" marker-end="url(#arrow-target)"/>
+              <path class="flow feedback" d="M 84 246 C 84 316, 616 322, 616 144 C 616 98, 622 76, 618 76" marker-end="url(#arrow-feedback)"/>
+              <text class="edge-label" x="284" y="318">feedback · loop: 2</text>
+
+              <g class="node is-selected" tabindex="0" role="button" aria-pressed="true" data-layer="coding" data-node="brief" data-kind="record">
+                <rect class="node-shape" x="20" y="44" width="128" height="64" rx="12"/>
+                <rect class="node-accent" x="20" y="54" width="4" height="44" rx="2"/>
+                <text class="kicker" x="34" y="66">record</text>
+                <text class="title" x="34" y="88">brief</text>
+              </g>
+
+              <g class="node" tabindex="0" role="button" aria-pressed="false" data-layer="coding" data-node="architect" data-kind="agent">
+                <rect class="node-shape" x="178" y="44" width="128" height="64" rx="12"/>
+                <rect class="node-accent" x="178" y="54" width="4" height="44" rx="2"/>
+                <text class="kicker" x="192" y="66">agent · planner</text>
+                <text class="title" x="192" y="88">architect</text>
+              </g>
+
+              <g class="node" tabindex="0" role="button" aria-pressed="false" data-layer="coding" data-node="spec" data-kind="record">
+                <rect class="node-shape" x="336" y="44" width="128" height="64" rx="12"/>
+                <rect class="node-accent" x="336" y="54" width="4" height="44" rx="2"/>
+                <text class="kicker" x="350" y="66">spec-doc</text>
+                <text class="title" x="350" y="88">spec</text>
+              </g>
+
+              <g class="node" tabindex="0" role="button" aria-pressed="false" data-layer="coding" data-node="builder" data-kind="agent">
+                <rect class="node-shape" x="494" y="44" width="124" height="64" rx="12"/>
+                <rect class="node-accent" x="494" y="54" width="4" height="44" rx="2"/>
+                <text class="kicker" x="508" y="66">agent · dev</text>
+                <text class="title" x="508" y="88">builder</text>
+              </g>
+
+              <g class="node" tabindex="0" role="button" aria-pressed="false" data-layer="coding" data-node="impl" data-kind="record">
+                <rect class="node-shape" x="494" y="182" width="124" height="64" rx="12"/>
+                <rect class="node-accent" x="494" y="192" width="4" height="44" rx="2"/>
+                <text class="kicker" x="508" y="204">code-change</text>
+                <text class="title" x="508" y="226">impl</text>
+              </g>
+
+              <g class="node" tabindex="0" role="button" aria-pressed="false" data-layer="coding" data-node="checks" data-kind="script">
+                <rect class="node-shape" x="336" y="182" width="128" height="64" rx="12"/>
+                <rect class="node-accent" x="336" y="192" width="4" height="44" rx="2"/>
+                <text class="kicker" x="350" y="204">skill-script</text>
+                <text class="title" x="350" y="226">checks</text>
+              </g>
+
+              <g class="node" tabindex="0" role="button" aria-pressed="false" data-layer="coding" data-node="auditor" data-kind="agent">
+                <rect class="node-shape" x="178" y="182" width="128" height="64" rx="12"/>
+                <rect class="node-accent" x="178" y="192" width="4" height="44" rx="2"/>
+                <text class="kicker" x="192" y="204">agent · review</text>
+                <text class="title" x="192" y="226">auditor</text>
+              </g>
+
+              <g class="node" tabindex="0" role="button" aria-pressed="false" data-layer="coding" data-node="report" data-kind="record">
+                <rect class="node-shape" x="20" y="182" width="128" height="64" rx="12"/>
+                <rect class="node-accent" x="20" y="192" width="4" height="44" rx="2"/>
+                <text class="kicker" x="34" y="204">review-report</text>
+                <text class="title" x="34" y="226">report</text>
+              </g>
+            </g>
+
+            <g class="graph-layer" data-layer="media" aria-hidden="true">
+              <path class="flow source" d="M 152 76 L 184 76" marker-end="url(#arrow-source)"/>
+              <path class="flow target" d="M 316 76 L 348 76" marker-end="url(#arrow-target)"/>
+              <path class="flow source" d="M 414 108 L 414 140 L 116 140 L 116 180" marker-end="url(#arrow-source)"/>
+              <path class="flow ref" d="M 180 214 L 222 214" marker-end="url(#arrow-ref)"/>
+              <path class="flow source" d="M 352 214 L 392 214" marker-end="url(#arrow-source)"/>
+              <path class="flow target" d="M 522 214 L 552 214 L 552 108" marker-end="url(#arrow-target)"/>
+              <path class="flow feedback" d="M 456 246 C 456 312, 286 312, 286 248" marker-end="url(#arrow-feedback)"/>
+              <text class="edge-label" x="322" y="314">shot-qa · loop</text>
+
+              <g class="node" tabindex="0" role="button" aria-pressed="false" data-layer="media" data-node="story" data-kind="record">
+                <rect class="node-shape" x="20" y="44" width="132" height="64" rx="12"/>
+                <rect class="node-accent" x="20" y="54" width="4" height="44" rx="2"/>
+                <text class="kicker" x="34" y="66">story-script</text>
+                <text class="title" x="34" y="88">story</text>
+              </g>
+
+              <g class="node" tabindex="0" role="button" aria-pressed="false" data-layer="media" data-node="director" data-kind="agent">
+                <rect class="node-shape" x="184" y="44" width="132" height="64" rx="12"/>
+                <rect class="node-accent" x="184" y="54" width="4" height="44" rx="2"/>
+                <text class="kicker" x="198" y="66">agent · director</text>
+                <text class="title" x="198" y="88">director</text>
+              </g>
+
+              <g class="node" tabindex="0" role="button" aria-pressed="false" data-layer="media" data-node="board" data-kind="script">
+                <rect class="node-shape" x="348" y="44" width="132" height="64" rx="12"/>
+                <rect class="node-accent" x="348" y="54" width="4" height="44" rx="2"/>
+                <text class="kicker" x="362" y="66">skill-script</text>
+                <text class="title" x="362" y="88">storyboard</text>
+              </g>
+
+              <g class="node" tabindex="0" role="button" aria-pressed="false" data-layer="media" data-node="master" data-kind="script">
+                <rect class="node-shape" x="498" y="44" width="122" height="64" rx="12"/>
+                <rect class="node-accent" x="498" y="54" width="4" height="44" rx="2"/>
+                <text class="kicker" x="512" y="66">episode-master</text>
+                <text class="title" x="512" y="88">master</text>
+              </g>
+
+              <g class="node" tabindex="0" role="button" aria-pressed="false" data-layer="media" data-node="shot1" data-kind="script">
+                <rect class="node-shape" x="50" y="182" width="130" height="64" rx="12"/>
+                <rect class="node-accent" x="50" y="192" width="4" height="44" rx="2"/>
+                <text class="kicker" x="64" y="204">media-shot</text>
+                <text class="title" x="64" y="226">shot_01</text>
+              </g>
+
+              <g class="node" tabindex="0" role="button" aria-pressed="false" data-layer="media" data-node="shot2" data-kind="script">
+                <rect class="node-shape" x="222" y="182" width="130" height="64" rx="12"/>
+                <rect class="node-accent" x="222" y="192" width="4" height="44" rx="2"/>
+                <text class="kicker" x="236" y="204">media-shot</text>
+                <text class="title" x="236" y="226">shot_02</text>
+              </g>
+
+              <g class="node" tabindex="0" role="button" aria-pressed="false" data-layer="media" data-node="qa" data-kind="script">
+                <rect class="node-shape" x="392" y="182" width="130" height="64" rx="12"/>
+                <rect class="node-accent" x="392" y="192" width="4" height="44" rx="2"/>
+                <text class="kicker" x="406" y="204">shot-visual-qa</text>
+                <text class="title" x="406" y="226">visual_qa</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <ul class="legend">
+          <li><span class="swatch source"></span><span>source</span></li>
+          <li><span class="swatch target"></span><span>target</span></li>
+          <li><span class="swatch feedback"></span><span>feedback</span></li>
+          <li><span class="swatch ref"></span><span>long-take-continue</span></li>
+        </ul>
+
+        <div class="inspector">
+          <div class="inspector-panel is-selected" data-layer="coding" data-node="brief">
+            <dl class="inspector-grid">
+              <div><dt>ID</dt><dd>brief</dd></div>
+              <div><dt><span data-en>Primitive</span><span data-zh>内核原语</span></dt><dd>record</dd></div>
+              <div><dt><span data-en>Pack Type</span><span data-zh>包节点类型</span></dt><dd>builtin</dd></div>
+              <div><dt><span data-en>Executor</span><span data-zh>执行方式</span></dt><dd>frozen input</dd></div>
+              <div><dt><span data-en>Edges</span><span data-zh>连线</span></dt><dd>→ architect</dd></div>
+            </dl>
+            <p class="inspector-summary">
+              <span data-en>Entry task brief. Empty text inputs hold downstream agents idle until filled in or frozen.</span>
+              <span data-zh>工作流入口任务书。文本输入未填写或未冻结前，下游智能体不会提前抢跑。</span>
+            </p>
+          </div>
+
+          <div class="inspector-panel" data-layer="coding" data-node="architect">
+            <dl class="inspector-grid">
+              <div><dt>ID</dt><dd>architect</dd></div>
+              <div><dt><span data-en>Primitive</span><span data-zh>内核原语</span></dt><dd>agent</dd></div>
+              <div><dt><span data-en>Pack Role</span><span data-zh>包角色</span></dt><dd>code-architect</dd></div>
+              <div><dt><span data-en>Base Role</span><span data-zh>基础角色</span></dt><dd>planner</dd></div>
+              <div><dt><span data-en>Edges</span><span data-zh>连线</span></dt><dd>brief → · ⇒ spec</dd></div>
+            </dl>
+            <p class="inspector-summary">
+              <span data-en>Connected child planner with read-only repository inspection tools. Writes the implementation specification to spec.</span>
+              <span data-zh>具备只读代码检查能力的子规划代理，将设计方案写回 spec 节点。</span>
+            </p>
+          </div>
+
+          <div class="inspector-panel" data-layer="coding" data-node="spec">
+            <dl class="inspector-grid">
+              <div><dt>ID</dt><dd>spec</dd></div>
+              <div><dt><span data-en>Primitive</span><span data-zh>内核原语</span></dt><dd>record</dd></div>
+              <div><dt><span data-en>Pack Type</span><span data-zh>包节点类型</span></dt><dd>spec-doc</dd></div>
+              <div><dt><span data-en>Pack</span><span data-zh>所属技能包</span></dt><dd>coding-workflow</dd></div>
+              <div><dt><span data-en>Edges</span><span data-zh>连线</span></dt><dd>--implements--&gt; builder</dd></div>
+            </dl>
+            <p class="inspector-summary">
+              <span data-en>Domain card declared in packs/coding-workflow/canvas.json. Holds builder until architect produces real output.</span>
+              <span data-zh>由 packs/coding-workflow/canvas.json 声明的领域卡片；在 architect 产出真实内容前会阻塞 builder。</span>
+            </p>
+          </div>
+
+          <div class="inspector-panel" data-layer="coding" data-node="builder">
+            <dl class="inspector-grid">
+              <div><dt>ID</dt><dd>builder</dd></div>
+              <div><dt><span data-en>Primitive</span><span data-zh>内核原语</span></dt><dd>agent</dd></div>
+              <div><dt><span data-en>Role</span><span data-zh>角色</span></dt><dd>developer</dd></div>
+              <div><dt><span data-en>Loop Input</span><span data-zh>循环输入</span></dt><dd>feedback(report)</dd></div>
+              <div><dt><span data-en>Edges</span><span data-zh>连线</span></dt><dd>spec → · ⇒ impl</dd></div>
+            </dl>
+            <p class="inspector-summary">
+              <span data-en>Connected developer agent authorized to write files inside the workspace jail and iterate on prior round feedback up to loop: 2.</span>
+              <span data-zh>仅在工作区隔离边界内拥有写文件权限的开发子代理，并在 loop: 2 轮次上限内接收上一轮审查反馈。</span>
+            </p>
+          </div>
+
+          <div class="inspector-panel" data-layer="coding" data-node="impl">
+            <dl class="inspector-grid">
+              <div><dt>ID</dt><dd>impl</dd></div>
+              <div><dt><span data-en>Primitive</span><span data-zh>内核原语</span></dt><dd>record</dd></div>
+              <div><dt><span data-en>Pack Type</span><span data-zh>包节点类型</span></dt><dd>code-change</dd></div>
+              <div><dt><span data-en>Pack</span><span data-zh>所属技能包</span></dt><dd>coding-workflow</dd></div>
+              <div><dt><span data-en>Edges</span><span data-zh>连线</span></dt><dd>--verifies--&gt; checks</dd></div>
+            </dl>
+            <p class="inspector-summary">
+              <span data-en>Captures the code-change summary written by builder and triggers automated verification checks.</span>
+              <span data-zh>承载 builder 写回的代码改动摘要，并作为上游依赖触发自动化检查脚本。</span>
+            </p>
+          </div>
+
+          <div class="inspector-panel" data-layer="coding" data-node="checks">
+            <dl class="inspector-grid">
+              <div><dt>ID</dt><dd>checks</dd></div>
+              <div><dt><span data-en>Primitive</span><span data-zh>内核原语</span></dt><dd>record</dd></div>
+              <div><dt><span data-en>Pack Type</span><span data-zh>包节点类型</span></dt><dd>check-suite</dd></div>
+              <div><dt><span data-en>Executor</span><span data-zh>执行方式</span></dt><dd>skill-script</dd></div>
+              <div><dt><span data-en>Script</span><span data-zh>脚本</span></dt><dd>run_checks.mjs</dd></div>
+            </dl>
+            <p class="inspector-summary">
+              <span data-en>Runs packs/coding-workflow/scripts/run_checks.mjs with non-symlink path verification, timeout clamping, and JSON stdin/stdout.</span>
+              <span data-zh>通过非符号链接路径校验、进程组超时与 JSON 标准输入输出协议执行 run_checks.mjs。</span>
+            </p>
+          </div>
+
+          <div class="inspector-panel" data-layer="coding" data-node="auditor">
+            <dl class="inspector-grid">
+              <div><dt>ID</dt><dd>auditor</dd></div>
+              <div><dt><span data-en>Primitive</span><span data-zh>内核原语</span></dt><dd>agent</dd></div>
+              <div><dt><span data-en>Pack Role</span><span data-zh>包角色</span></dt><dd>code-auditor</dd></div>
+              <div><dt><span data-en>Base Role</span><span data-zh>基础角色</span></dt><dd>reviewer</dd></div>
+              <div><dt><span data-en>Edges</span><span data-zh>连线</span></dt><dd>[spec,impl,checks] →</dd></div>
+            </dl>
+            <p class="inspector-summary">
+              <span data-en>Independent reviewer role without write_file access. Audits spec, implementation, and check results before writing report.</span>
+              <span data-zh>无 write_file 权限的独立审查子代理，综合核对设计稿、改动与测试报告后给出审查结论。</span>
+            </p>
+          </div>
+
+          <div class="inspector-panel" data-layer="coding" data-node="report">
+            <dl class="inspector-grid">
+              <div><dt>ID</dt><dd>report</dd></div>
+              <div><dt><span data-en>Primitive</span><span data-zh>内核原语</span></dt><dd>record</dd></div>
+              <div><dt><span data-en>Pack Type</span><span data-zh>包节点类型</span></dt><dd>review-report</dd></div>
+              <div><dt><span data-en>Pack</span><span data-zh>所属技能包</span></dt><dd>coding-workflow</dd></div>
+              <div><dt><span data-en>Edges</span><span data-zh>连线</span></dt><dd>-.feedback.-&gt; builder</dd></div>
+            </dl>
+            <p class="inspector-summary">
+              <span data-en>Final audit report. Its feedback edge is legal only because loop: 2 is declared in frontmatter.</span>
+              <span data-zh>最终审查报告；只有在声明了有限循环（如 loop: 2）时，它的 feedback 反馈回边才合法。</span>
+            </p>
+          </div>
+
+          <div class="inspector-panel" data-layer="media" data-node="story">
+            <dl class="inspector-grid">
+              <div><dt>ID</dt><dd>story</dd></div>
+              <div><dt><span data-en>Primitive</span><span data-zh>内核原语</span></dt><dd>record</dd></div>
+              <div><dt><span data-en>Pack Type</span><span data-zh>包节点类型</span></dt><dd>story-script</dd></div>
+              <div><dt><span data-en>Pack</span><span data-zh>所属技能包</span></dt><dd>media-studio</dd></div>
+              <div><dt><span data-en>Edges</span><span data-zh>连线</span></dt><dd>→ director</dd></div>
+            </dl>
+            <p class="inspector-summary">
+              <span data-en>Screenplay and episode beat sheet declared in packs/media-studio/canvas.json — not a kernel builtin.</span>
+              <span data-zh>由 packs/media-studio/canvas.json 声明的剧本卡片，完全不侵入画布内核。</span>
+            </p>
+          </div>
+
+          <div class="inspector-panel" data-layer="media" data-node="director">
+            <dl class="inspector-grid">
+              <div><dt>ID</dt><dd>director</dd></div>
+              <div><dt><span data-en>Primitive</span><span data-zh>内核原语</span></dt><dd>agent</dd></div>
+              <div><dt><span data-en>Pack Role</span><span data-zh>包角色</span></dt><dd>director</dd></div>
+              <div><dt><span data-en>Skills</span><span data-zh>技能</span></dt><dd>6 nested skills</dd></div>
+              <div><dt><span data-en>Edges</span><span data-zh>连线</span></dt><dd>story → · ⇒ board</dd></div>
+            </dl>
+            <p class="inspector-summary">
+              <span data-en>Plans scene pacing, visual bible continuity, and structured director cues for downstream script expansion.</span>
+              <span data-zh>负责分场节奏、视觉圣经与结构化导演指令，输出给下游分镜展开节点。</span>
+            </p>
+          </div>
+
+          <div class="inspector-panel" data-layer="media" data-node="board">
+            <dl class="inspector-grid">
+              <div><dt>ID</dt><dd>board</dd></div>
+              <div><dt><span data-en>Primitive</span><span data-zh>内核原语</span></dt><dd>record</dd></div>
+              <div><dt><span data-en>Executor</span><span data-zh>执行方式</span></dt><dd>skill-script</dd></div>
+              <div><dt><span data-en>Script</span><span data-zh>脚本</span></dt><dd>expand_storyboard.mjs</dd></div>
+              <div><dt><span data-en>Edges</span><span data-zh>连线</span></dt><dd>→ shot_01, shot_02</dd></div>
+            </dl>
+            <p class="inspector-summary">
+              <span data-en>Expands a director storyboard into concrete shot nodes and continuation links without custom kernel logic.</span>
+              <span data-zh>将导演分镜自动展开为生产镜头节点与连贯关系，无需在内核中硬编码业务规则。</span>
+            </p>
+          </div>
+
+          <div class="inspector-panel" data-layer="media" data-node="shot1">
+            <dl class="inspector-grid">
+              <div><dt>ID</dt><dd>shot_01</dd></div>
+              <div><dt><span data-en>Primitive</span><span data-zh>内核原语</span></dt><dd>record</dd></div>
+              <div><dt><span data-en>Pack Type</span><span data-zh>包节点类型</span></dt><dd>media-shot</dd></div>
+              <div><dt><span data-en>Script</span><span data-zh>脚本</span></dt><dd>produce_media.mjs</dd></div>
+              <div><dt><span data-en>Edges</span><span data-zh>连线</span></dt><dd>--long-take-continue--&gt;</dd></div>
+            </dl>
+            <p class="inspector-summary">
+              <span data-en>Produces shot clip 01 and publishes verified workspace media under /ai-theater/media/&lt;id&gt; (512 MB sniff cap).</span>
+              <span data-zh>产出镜头 01 并将通过嗅探校验的媒体发布至 /ai-theater/media/&lt;id&gt;（单文件上限 512 MB）。</span>
+            </p>
+          </div>
+
+          <div class="inspector-panel" data-layer="media" data-node="shot2">
+            <dl class="inspector-grid">
+              <div><dt>ID</dt><dd>shot_02</dd></div>
+              <div><dt><span data-en>Primitive</span><span data-zh>内核原语</span></dt><dd>record</dd></div>
+              <div><dt><span data-en>Pack Type</span><span data-zh>包节点类型</span></dt><dd>media-shot</dd></div>
+              <div><dt><span data-en>Mode</span><span data-zh>衔接模式</span></dt><dd>long_take_continue</dd></div>
+              <div><dt><span data-en>Edges</span><span data-zh>连线</span></dt><dd>shot_01 → · → visual_qa</dd></div>
+            </dl>
+            <p class="inspector-summary">
+              <span data-en>Extracts the exact anchor frame from shot_01 for seamless continuation before visual QA and master assembly.</span>
+              <span data-zh>从 shot_01 提取精确尾帧锚点以保持长镜头连贯，随后送入视觉质检与母版合成。</span>
+            </p>
+          </div>
+
+          <div class="inspector-panel" data-layer="media" data-node="qa">
+            <dl class="inspector-grid">
+              <div><dt>ID</dt><dd>visual_qa</dd></div>
+              <div><dt><span data-en>Primitive</span><span data-zh>内核原语</span></dt><dd>record</dd></div>
+              <div><dt><span data-en>Executor</span><span data-zh>执行方式</span></dt><dd>skill-script</dd></div>
+              <div><dt><span data-en>Script</span><span data-zh>脚本</span></dt><dd>shot_visual_qa.mjs</dd></div>
+              <div><dt><span data-en>Edges</span><span data-zh>连线</span></dt><dd>→ master · -.loop.-&gt;</dd></div>
+            </dl>
+            <p class="inspector-summary">
+              <span data-en>Inspects rendered frames via dsh-video-storyboard and returns structured pass/revise feedback before final cut.</span>
+              <span data-zh>结合 dsh-video-storyboard 抽帧质检，在母版合成前返回结构化通过或返修反馈。</span>
+            </p>
+          </div>
+
+          <div class="inspector-panel" data-layer="media" data-node="master">
+            <dl class="inspector-grid">
+              <div><dt>ID</dt><dd>master</dd></div>
+              <div><dt><span data-en>Primitive</span><span data-zh>内核原语</span></dt><dd>record</dd></div>
+              <div><dt><span data-en>Pack Type</span><span data-zh>包节点类型</span></dt><dd>episode-master</dd></div>
+              <div><dt><span data-en>Script</span><span data-zh>脚本</span></dt><dd>assemble_master.mjs</dd></div>
+              <div><dt><span data-en>Output</span><span data-zh>输出</span></dt><dd>/ai-theater/media/&lt;id&gt;</dd></div>
+            </dl>
+            <p class="inspector-summary">
+              <span data-en>Assembles A/V-synced 1080p master video from verified shot artifacts and publishes the playable result.</span>
+              <span data-zh>基于已校验镜头素材合成音画同步的 1080p 成片并发布可播放产物。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Key metrics">
+      <div class="metric">
+        <strong>6</strong>
+        <span data-en>Kernel Primitives</span>
+        <span data-zh>内核节点原语</span>
+        <small>record · agent · lead · team · skill · folder</small>
+      </div>
+      <div class="metric">
+        <strong>4</strong>
+        <span data-en>Edge Roles</span>
+        <span data-zh>连线角色</span>
+        <small>source · feedback · skill · target</small>
+      </div>
+      <div class="metric">
+        <strong>869</strong>
+        <span data-en>Standalone Tests</span>
+        <span data-zh>独立测试通过</span>
+        <small>Node.js 22 &amp; 24 CI</small>
+      </div>
+      <div class="metric">
+        <strong>317,373</strong>
+        <span data-en>Model-Checked Cases</span>
+        <span data-zh>有界模型检验用例</span>
+        <small>29 graphs · PASS_WITHIN_BOUNDS</small>
+      </div>
+      <div class="metric">
+        <strong>8</strong>
+        <span data-en>Automated Quality Gates</span>
+        <span data-zh>自动化质量门禁</span>
+        <small>lint · cycles · hygiene · leaks</small>
+      </div>
+    </section>
+
+    <section class="section" id="model">
+      <div class="section-head">
+        <p class="section-index">01</p>
+        <div>
+          <h2>
+            <span data-en>A deliberately small, domain-neutral kernel</span>
+            <span data-zh>刻意克制的领域中立画布内核</span>
+          </h2>
+          <p>
+            <span data-en>The kernel never adds a seventh node primitive or a fifth edge role. Domain cards, custom edges, specialized agent roles, and scripts stay cleanly inside skill packs.</span>
+            <span data-zh>内核绝不堆叠业务特判。所有领域卡片、业务连线、专职角色与执行脚本均放在技能包内声明，内核只守住确定性调度与安全边界。</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="primitive-grid">
+        <article class="card">
+          <span class="mono-id">01 · record</span>
+          <h3><span data-en>Text &amp; Media Artifact</span><span data-zh>产物记录节点</span></h3>
+          <p>
+            <span data-en>A structured text or published media artifact written by child agents or skill-scripts. Empty records hold downstream nodes idle.</span>
+            <span data-zh>由子智能体或技能脚本写回的文本或媒体产物。未产出的空白输入节点会自动让下游等待。</span>
+          </p>
+        </article>
+        <article class="card">
+          <span class="mono-id">02 · agent</span>
+          <h3><span data-en>Connected Child Worker</span><span data-zh>连接子智能体</span></h3>
+          <p>
+            <span data-en>An isolated child session with a role-bounded tool list (writer, planner, reviewer, runner, or developer) that produces or audits work.</span>
+            <span data-zh>拥有独立会话与按角色收窄工具集（writer / planner / reviewer / runner / developer）的执行与审查节点。</span>
+          </p>
+        </article>
+        <article class="card">
+          <span class="mono-id">03 · lead</span>
+          <h3><span data-en>Root Planner</span><span data-zh>主规划智能体</span></h3>
+          <p>
+            <span data-en>Reads workspace materials, chooses packs and skills, and builds the graph. Never directly writes files or executes production tools.</span>
+            <span data-zh>负责读材料、选技能包、建图和连线，绝不越界直接写代码或替子智能体执行生产。</span>
+          </p>
+        </article>
+        <article class="card">
+          <span class="mono-id">04 · team</span>
+          <h3><span data-en>Shared Discussion Channel</span><span data-zh>团队共享讨论频道</span></h3>
+          <p>
+            <span data-en>A persistent discussion channel shared by agents grouped inside it, keeping coordination messages bounded and traceable.</span>
+            <span data-zh>组内多个智能体共享的持久沟通频道，协作消息有界可追溯且不污染未关联节点。</span>
+          </p>
+        </article>
+        <article class="card">
+          <span class="mono-id">05 · skill</span>
+          <h3><span data-en>Mounted Skill Node</span><span data-zh>挂载技能节点</span></h3>
+          <p>
+            <span data-en>Attaches bundled or workspace SKILL.md guidance directly onto the lead or specific child agents without polluting global prompts.</span>
+            <span data-zh>将内置或工作区 SKILL.md 精准挂载到主代理或指定子代理，避免全局提示词膨胀。</span>
+          </p>
+        </article>
+        <article class="card">
+          <span class="mono-id">06 · folder</span>
+          <h3><span data-en>Scoped Container</span><span data-zh>分组作用域容器</span></h3>
+          <p>
+            <span data-en>Organizes related subgraphs and propagates declarative when conditions, lane scheduling, and light thinking settings to children.</span>
+            <span data-zh>按阶段归类子图，并将声明式 when 条件、lane 通道与轻思考配置自动透传给组内节点。</span>
+          </p>
+        </article>
+      </div>
+
+      <div class="edge-list">
+        <article class="card">
+          <span class="mono-id"><span class="role-mark source-mark"></span>source</span>
+          <h3><span data-en>Round Input</span><span data-zh>本轮上游输入</span></h3>
+          <p>
+            <span data-en>Enforces dependency order: downstream stays idle until upstream has real finished output.</span>
+            <span data-zh>严格保证先后依赖：上游未产出真实结果前，下游持续等待。</span>
+          </p>
+        </article>
+        <article class="card">
+          <span class="mono-id"><span class="role-mark feedback-mark"></span>feedback</span>
+          <h3><span data-en>Bounded Loop Back-Edge</span><span data-zh>有限循环反馈边</span></h3>
+          <p>
+            <span data-en>Carries previous-round review findings back to a worker. Legal only when an explicit loop cap is enabled.</span>
+            <span data-zh>把上一轮审查结论回传给执行者，仅在声明明确轮数上限的循环内合法。</span>
+          </p>
+        </article>
+        <article class="card">
+          <span class="mono-id"><span class="role-mark skill-mark"></span>skill</span>
+          <h3><span data-en>Skill Mount</span><span data-zh>技能挂载边</span></h3>
+          <p>
+            <span data-en>Connects a skill node to a lead or child agent so its instructions enter only that agent's context.</span>
+            <span data-zh>将技能节点接入主代理或子代理，仅对连上的目标生效。</span>
+          </p>
+        </article>
+        <article class="card">
+          <span class="mono-id"><span class="role-mark target-mark"></span>target</span>
+          <h3><span data-en>Artifact Writeback</span><span data-zh>产物写回边</span></h3>
+          <p>
+            <span data-en>Declares the exact record artifact an agent owns and writes back into upon completion.</span>
+            <span data-zh>明确指定子智能体完成后要写回的目标产物卡片。</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section dsl" id="dsl" data-dsl-root data-dsl="graphdown">
+      <div class="section-head">
+        <p class="section-index">02</p>
+        <div>
+          <h2>
+            <span data-en>Static Graphdown &amp; Python DSL authoring</span>
+            <span data-zh>双静态编排语言：Graphdown 与 Python DSL</span>
+          </h2>
+          <p>
+            <span data-en>Both languages statically compile to and round-trip through the same theater-orchestration v1 JSON document. Compilation never executes untrusted document code.</span>
+            <span data-zh>两种语言都会静态编译为同一份 v1 编排文档，并支持双向无损导出；编译阶段不执行任何文档代码，安全可控。</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="dsl-tools">
+        <div class="tabs" role="tablist" aria-label="Authoring format">
+          <button type="button" role="tab" aria-selected="true" tabindex="0" data-dsl-choice="graphdown">
+            <span>Graphdown</span>
+            <code>.gd.md</code>
+          </button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-dsl-choice="python">
+            <span>Python DSL</span>
+            <code>.py</code>
+          </button>
+          <button type="button" role="tab" aria-selected="false" tabindex="-1" data-dsl-choice="pack">
+            <span>Skill Pack</span>
+            <code>canvas.json</code>
+          </button>
+        </div>
+
+        <button class="copy" type="button" data-copy-for="dsl" data-copy="sample-graphdown">
+          <span class="copy-idle" data-en>Copy snippet</span>
+          <span class="copy-idle" data-zh>复制代码</span>
+          <span class="copy-done" data-en>Copied</span>
+          <span class="copy-done" data-zh>已复制</span>
+          <span class="copy-fail" data-en>Failed</span>
+          <span class="copy-fail" data-zh>复制失败</span>
+        </button>
+      </div>
+
+      <div class="dsl-layout">
+        <div>
+          <div class="dsl-panel" data-panel="graphdown">
+            <pre class="code-block" id="sample-graphdown">---
+canvas: Feature Delivery
+packs: [coding-workflow]
+loop: 2
+auto_run: false
+---
+
+## graph
+brief:record "Task Brief"
+brief -> architect:code-architect "Architect" => spec:spec-doc "Implementation Spec"
+spec --implements--> builder:developer "Builder" => impl:code-change "Code Change"
+impl --verifies--> checks:check-suite "Check Suite"
+[spec, impl, checks] --audits--> auditor:code-auditor "Auditor" => report:review-report "Review Report"
+report -.feedback.-> builder</pre>
+          </div>
+
+          <div class="dsl-panel" data-panel="python">
+            <pre class="code-block" id="sample-python">with canvas("Feature Delivery", packs=["coding-workflow"], auto_run=False):
+    brief = input_node("Task Brief", id="brief", frozen=True, body="Ship the requested change.")
+    with loop(max_rounds=2):
+        spec = planner(
+            "Architect",
+            id="architect",
+            role="code-architect",
+            inputs=[brief],
+            output=artifact("Implementation Spec", id="spec", type="spec-doc"),
+        )
+        impl = developer(
+            "Builder",
+            id="builder",
+            inputs=[typed(spec, "implements"), feedback("report")],
+            output=artifact("Code Change", id="impl", type="code-change"),
+        )
+        checks = artifact(
+            "Check Suite",
+            id="checks",
+            type="check-suite",
+            inputs=[typed(impl, "verifies")],
+        )
+        reviewer(
+            "Auditor",
+            id="auditor",
+            role="code-auditor",
+            inputs=[typed(spec, "audits"), typed(impl, "audits"), typed(checks, "audits")],
+            output=artifact("Review Report", id="report", type="review-report"),
+        )</pre>
+          </div>
+
+          <div class="dsl-panel" data-panel="pack">
+            <pre class="code-block" id="sample-pack">{
+  "kind": "theater-skill-pack",
+  "version": 1,
+  "id": "coding-workflow",
+  "nodeTypes": [
+    { "id": "spec-doc", "group": "text" },
+    { "id": "code-change", "group": "text" },
+    { "id": "check-suite", "executor": "skill-script", "script": "run_checks.mjs" },
+    { "id": "review-report", "group": "text" }
+  ],
+  "edgeTypes": [
+    { "id": "implements", "role": "source" },
+    { "id": "verifies", "role": "source" },
+    { "id": "audits", "role": "source" }
+  ],
+  "agentRoles": [
+    { "id": "code-architect", "base": "planner" },
+    { "id": "code-auditor", "base": "reviewer" }
+  ],
+  "templates": ["templates/feature-delivery.gd.md"]
+}</pre>
+          </div>
+        </div>
+
+        <aside class="notes">
+          <h3>
+            <span data-en>Design invariants</span>
+            <span data-zh>编排约束与不变量</span>
+          </h3>
+          <ul class="takeaways">
+            <li>
+              <span data-en>Static AST compilation: compileGraphdownToOrchestration and compilePythonToOrchestration never execute user code.</span>
+              <span data-zh>纯静态 AST 编译：Graphdown 与 Python DSL 均在编译期完成校验，绝不执行文档中的脚本代码。</span>
+            </li>
+            <li>
+              <span data-en>Explicit loop cap: loop accepts integers 1–99 and is required before any feedback edge is allowed.</span>
+              <span data-zh>显式轮次上限：loop 支持 1–99 整数，未启用有限循环时拒绝任意 feedback 回边。</span>
+            </li>
+            <li>
+              <span data-en>Exact round-trip: both examples above compile to the identical 8-node, 10-edge orchestration graph.</span>
+              <span data-zh>双向等价：上方 Graphdown 与 Python 示例编译为完全相同的 8 节点、10 条边编排图。</span>
+            </li>
+            <li>
+              <span data-en>Safe skill-script execution: scripts resolve inside the pack's scripts/ directory with non-symlink checks and process-group timeouts.</span>
+              <span data-zh>受控脚本执行：仅允许执行技能包 scripts/ 下的真实文件，强制非符号链接检查与超时清理。</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="packs">
+      <div class="section-head">
+        <p class="section-index">03</p>
+        <div>
+          <h2>
+            <span data-en>Two bundled reference skill packs</span>
+            <span data-zh>内置两个参考级技能包</span>
+          </h2>
+          <p>
+            <span data-en>Bring your own engineering, research, or media pipelines by dropping a canvas.json pack into your workspace — zero kernel forks required.</span>
+            <span data-zh>只需在工作区放入包含 canvas.json 的目录，即可按需扩展研发、调研或媒体流水线，无需修改或分叉画布内核。</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="pack-grid">
+        <article class="pack-card">
+          <span class="mono-id">packs/coding-workflow</span>
+          <h3><span data-en>Engineering Delivery Pack</span><span data-zh>软件工程交付技能包</span></h3>
+          <p>
+            <span data-en>Structured spec-implement-verify-audit loop with isolated developer and read-only auditor roles plus deterministic script checks.</span>
+            <span data-zh>覆盖设计文档、代码改动、脚本自检与独立审查的工程闭环，开发者与审查者权限严格隔离。</span>
+          </p>
+          <ul class="stats">
+            <li><strong>4</strong><span data-en>Node types</span><span data-zh>节点类型</span></li>
+            <li><strong>3</strong><span data-en>Edge types</span><span data-zh>连线类型</span></li>
+            <li><strong>2</strong><span data-en>Agent roles</span><span data-zh>智能体角色</span></li>
+          </ul>
+          <ul>
+            <li><span data-en>Cards: spec-doc, code-change, check-suite, review-report</span><span data-zh>卡片：spec-doc、code-change、check-suite、review-report</span></li>
+            <li><span data-en>Bundled script: scripts/run_checks.mjs via executor: "skill-script"</span><span data-zh>内置脚本：通过 skill-script 运行 scripts/run_checks.mjs</span></li>
+            <li><span data-en>Template: feature-delivery.gd.md with loop: 2 feedback cycle</span><span data-zh>模板：内置 loop: 2 反馈闭环的 feature-delivery.gd.md</span></li>
+          </ul>
+        </article>
+
+        <article class="pack-card">
+          <span class="mono-id">packs/media-studio</span>
+          <h3><span data-en>Multi-Scene Media Production Pack</span><span data-zh>多场次媒体制作技能包</span></h3>
+          <p>
+            <span data-en>Full screenplay-to-master production graph with native storyboard expansion, continuation frame anchoring, visual QA, and 512 MB media publishing.</span>
+            <span data-zh>覆盖剧本、分镜展开、长镜头尾帧续接、视觉质检与 1080p 成片合成的完整生产管线，全部声明于技能包内。</span>
+          </p>
+          <ul class="stats">
+            <li><strong>13</strong><span data-en>Node types</span><span data-zh>节点类型</span></li>
+            <li><strong>9</strong><span data-en>Pack scripts</span><span data-zh>技能脚本</span></li>
+            <li><strong>6</strong><span data-en>Nested skills</span><span data-zh>子技能</span></li>
+          </ul>
+          <ul>
+            <li><span data-en>5 edge types, 5 agent roles, and 4 Graphdown templates</span><span data-zh>5 种连线类型、5 个专职角色与 4 套 Graphdown 模板</span></li>
+            <li><span data-en>Native storyboard expansion via expand_storyboard.mjs</span><span data-zh>通过 expand_storyboard.mjs 自动展开分镜到生产镜头</span></li>
+            <li><span data-en>Workspace media published at /ai-theater/media/&lt;id&gt; (512 MB cap)</span><span data-zh>工作区媒体经嗅探发布至 /ai-theater/media/&lt;id&gt;（上限 512 MB）</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="callout">
+        <h3>
+          <span data-en>Discovery order &amp; skill-script contract</span>
+          <span data-zh>技能包发现顺序与 skill-script 协议</span>
+        </h3>
+        <p>
+          <span data-en>discoverSkillPacks in src/canvas/skill-packs.js loads up to 40 packs (256 KB manifest cap each); first matching id wins.</span>
+          <span data-zh>src/canvas/skill-packs.js 按以下优先级最多加载 40 个技能包（单个清单上限 256 KB），同名 id 以先发现者为准。</span>
+        </p>
+        <dl class="protocol">
+          <div>
+            <dt><span data-en>Lookup order</span><span data-zh>发现顺序</span></dt>
+            <dd>&lt;workspace&gt;/.agents/skills/*/canvas.json → &lt;workspace&gt;/packs/*/canvas.json → packs/*/canvas.json</dd>
+          </div>
+          <div>
+            <dt><span data-en>Script stdin</span><span data-zh>标准输入</span></dt>
+            <dd>JSON { cwd, node, inputs } (pack node configuration lives on node.data)</dd>
+          </div>
+          <div>
+            <dt><span data-en>Script stdout</span><span data-zh>标准输出</span></dt>
+            <dd>JSON { ok, body, data, output, media } · stdout cap 1 MB · stderr cap 32 KB</dd>
+          </div>
+          <div>
+            <dt><span data-en>Timeout cap</span><span data-zh>超时限制</span></dt>
+            <dd>timeoutSec clamped to 5–1800 seconds (default 90s); kills process group on timeout</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="security">
+      <div class="section-head">
+        <p class="section-index">04</p>
+        <div>
+          <h2>
+            <span data-en>Security boundaries &amp; bounded formal verification</span>
+            <span data-zh>安全边界与有界形式化验证</span>
+          </h2>
+          <p>
+            <span data-en>Controls documented in SECURITY.md reflect the exact checks enforced in source code, backed by finite-state model checking and 8 automated quality gates.</span>
+            <span data-zh>SECURITY.md 中的每项安全承诺都对应源码里的真实校验，并由有限状态模型检验与 8 项自动化质量门禁持续守护。</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="pillar-grid">
+        <article class="pillar">
+          <span class="mono-id">src/runtime/worker-tools.js</span>
+          <h3><span data-en>Workspace Path Jail</span><span data-zh>工作区路径隔离</span></h3>
+          <p>
+            <span data-en>resolveWorkspacePath rejects symlinks, parent escapes, and protected paths (.ai-theater, .git, node_modules) on reads, writes, and media publishing.</span>
+            <span data-zh>resolveWorkspacePath 拒绝符号链接、目录逃逸与受保护目录（.ai-theater / .git / node_modules）读写。</span>
+          </p>
+        </article>
+
+        <article class="pillar">
+          <span class="mono-id">src/runtime/lead-tools.js</span>
+          <h3><span data-en>Lead / Child Isolation</span><span data-zh>主从会话权限隔离</span></h3>
+          <p>
+            <span data-en>The lead session stays restricted to planning and theater_canvas; child sessions are rejected on lead control RPCs and pack roles can only narrow base tools.</span>
+            <span data-zh>主会话仅保留规划与画布编排工具；子会话无法越权调用主控 RPC，技能包角色也只能收窄基础权限。</span>
+          </p>
+        </article>
+
+        <article class="pillar">
+          <span class="mono-id">verification/check-canvas.mjs</span>
+          <h3><span data-en>Finite Model Checking</span><span data-zh>有界形式化检验</span></h3>
+          <p>
+            <span data-en>npm run verify checks 29 graph models across 317,373 state transitions and kills declared scheduler mutations (PASS_WITHIN_BOUNDS).</span>
+            <span data-zh>npm run verify 在 29 个图模型上穷举检验 317,373 条状态用例，并验证全部调度变异体均被击杀。</span>
+          </p>
+        </article>
+
+        <article class="pillar">
+          <span class="mono-id">npm run check:quality</span>
+          <h3><span data-en>8-Gate CI Pipeline</span><span data-zh>8 项 CI 质量门禁</span></h3>
+          <p>
+            <span data-en>Enforces ESLint, zero source comments, unused locals, zero import cycles &amp; layer violations, repo hygiene, skill mirrors, doc links, and leak scans.</span>
+            <span data-zh>自动强制校验 ESLint、零源码注释、未用变量、零循环依赖与分层越界、仓库卫生、技能一致性、断链与隐私泄露扫描。</span>
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="install">
+      <div class="section-head">
+        <p class="section-index">05</p>
+        <div>
+          <h2>
+            <span data-en>Install in DSH or run standalone</span>
+            <span data-zh>装进 DSH 或独立运行验证</span>
+          </h2>
+          <p>
+            <span data-en>Install directly into any DeepSeek Harness web profile via GitHub, or run all quality gates, formal checks, and standalone tests locally with Node.js 22+.</span>
+            <span data-zh>可直接通过 GitHub 一键安装到 DeepSeek Harness，或在仅安装 Node.js 22+ 的独立环境中运行完整门禁、形式化验证与测试套件。</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="install-grid">
+        <article class="install-card">
+          <div class="card-head">
+            <h3><span data-en>Install as a DSH Plugin</span><span data-zh>作为 DSH 插件安装</span></h3>
+            <button class="copy" type="button" data-copy="cmd-dsh-install">
+              <span class="copy-idle" data-en>Copy</span>
+              <span class="copy-idle" data-zh>复制</span>
+              <span class="copy-done" data-en>Copied</span>
+              <span class="copy-done" data-zh>已复制</span>
+              <span class="copy-fail" data-en>Failed</span>
+              <span class="copy-fail" data-zh>复制失败</span>
+            </button>
+          </div>
+          <pre class="code-block" id="cmd-dsh-install">dsh plugin --profile web add github:Xunflash/dsh-workflow-canvas
+dsh --profile web --dump-config</pre>
+          <p class="fine">
+            <span data-en>Host compatibility identifiers stay @local/ai-theater-canvas, theater_canvas, .ai-theater, and /ai-theater/media/&lt;id&gt;.</span>
+            <span data-zh>底层 DSH 宿主兼容标识保持为 @local/ai-theater-canvas、theater_canvas、.ai-theater 与 /ai-theater/media/&lt;id&gt;。</span>
+          </p>
+        </article>
+
+        <article class="install-card">
+          <div class="card-head">
+            <h3><span data-en>Standalone Development &amp; Verification</span><span data-zh>独立开发与全量验证</span></h3>
+            <button class="copy" type="button" data-copy="cmd-standalone">
+              <span class="copy-idle" data-en>Copy</span>
+              <span class="copy-idle" data-zh>复制</span>
+              <span class="copy-done" data-en>Copied</span>
+              <span class="copy-done" data-zh>已复制</span>
+              <span class="copy-fail" data-en>Failed</span>
+              <span class="copy-fail" data-zh>复制失败</span>
+            </button>
+          </div>
+          <pre class="code-block" id="cmd-standalone">git clone https://github.com/Xunflash/dsh-workflow-canvas.git
+cd dsh-workflow-canvas
+npm ci
+npm run check:quality
+npm run verify
+npm run smoke:canvas</pre>
+          <p class="fine">
+            <span data-en>Requires Node.js 22 or newer. No DSH host installation is required for standalone verification and portable tests.</span>
+            <span data-zh>需要 Node.js 22 及以上版本；独立门禁、形式化检验与 128 个可移植测试文件均无需安装 DSH 宿主。</span>
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <p>
+        <span data-en>DSH Workflow Canvas (dsh-workflow-canvas) — MIT License. Built for DeepSeek Harness visual multi-agent orchestration.</span>
+        <span data-zh>DSH Workflow Canvas（dsh-workflow-canvas）· MIT 开源协议 · 面向 DeepSeek Harness 的可视化多智能体编排内核。</span>
+      </p>
+      <nav aria-label="Footer">
+        <a href="https://github.com/Xunflash/dsh-workflow-canvas" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/Xunflash/dsh-workflow-canvas/releases" target="_blank" rel="noopener noreferrer"><span data-en>Releases</span><span data-zh>发行版本</span></a>
+        <a href="https://github.com/Xunflash/dsh-workflow-canvas/blob/main/README.md" target="_blank" rel="noopener noreferrer">README (EN)</a>
+        <a href="https://github.com/Xunflash/dsh-workflow-canvas/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer">README (中文)</a>
+        <a href="https://github.com/Xunflash/dsh-workflow-canvas/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer"><span data-en>Contributing</span><span data-zh>参与贡献</span></a>
+        <a href="https://github.com/Xunflash/dsh-workflow-canvas/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer"><span data-en>Security</span><span data-zh>安全策略</span></a>
+        <a href="https://github.com/Xunflash/dsh-workflow-canvas/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

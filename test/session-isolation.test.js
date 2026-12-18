@@ -3,10 +3,10 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
-import { createExtensions } from '../extensions.js'
-import { createStore } from '../store.js'
-import { createTheater } from '../service.js'
-import { loadCanvas } from '../workspace.js'
+import { createExtensions } from '../src/extensions.js'
+import { createStore } from '../src/store.js'
+import { createTheater } from '../src/service.js'
+import { loadCanvas } from '../src/workspace.js'
 
 async function fixture() {
   const root = await mkdtemp(path.join(tmpdir(), 'canvas-session-scope-'))

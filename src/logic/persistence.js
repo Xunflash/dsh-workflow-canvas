@@ -1,4 +1,4 @@
-import { resolveNodeType } from '../../node-types.js'
+import { resolveNodeType } from '../node-types.js'
 import { cleanDiagnostics, cleanEvents, cleanWorkflow } from '../workflow/model.js'
 import { cleanSchedulerRetry, nextAttempt, retryDeadline } from '../runtime/retry-policy.js'
 import { blankNode, cleanBlockingAlert, cleanSkillAssignments, cleanSkillFiles, mergeNodeData } from './normalize.js'

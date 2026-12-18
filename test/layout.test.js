@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { layoutNodes, normalizeProject, placeAt, placeGeneratedNode } from '../logic.js'
+import { layoutNodes, normalizeProject, placeAt, placeGeneratedNode } from '../src/logic.js'
 
 test('new nodes land to the right of their source and move down when that spot is taken', () => {
   const source = { id: 'source', type: 'record', x: 80, y: 80 }

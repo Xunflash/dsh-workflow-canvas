@@ -43,7 +43,7 @@ function clientHarness(fetchResult) {
       parts[chunk.split('.')[1]] = factory((id) => id === 'react' ? React : id === '@deepseek-ai/dsh-client-ui-primitives' ? primitives : {})
     } } },
   })
-  for (const chunk of ['assets', 'canvas', 'ui', 'widgets', 'workflow', 'page', 'session', 'settings']) vm.runInContext(readFileSync(new URL(`../client.${chunk}.js`, import.meta.url), 'utf8'), sandbox)
+  for (const chunk of ['assets', 'canvas', 'ui', 'widgets', 'workflow', 'page', 'session', 'settings']) vm.runInContext(readFileSync(new URL(`../src/client/client.${chunk}.js`, import.meta.url), 'utf8'), sandbox)
   function mount(component, props) {
     const owner = { hooks: [], effects: new Map(), cursor: 0, pending: [] }
     return { render() {
@@ -143,7 +143,7 @@ test('a full-page canvas opens a child through host navigation without a mounted
   const sandbox = vm.createContext({ __aiTheaterParts: parts, window: { __ModuleLoader__: { load({ factory }) {
     boot = factory(() => ({ createElement: (type, props) => ({ type, props }) }))
   } } } })
-  vm.runInContext(readFileSync(new URL('../client.boot.js', import.meta.url), 'utf8'), sandbox)
+  vm.runInContext(readFileSync(new URL('../src/client/client.boot.js', import.meta.url), 'utf8'), sandbox)
   boot.applyLoaded({
     effect() {}, locale: { bind: () => (key) => key },
     slots: { inject(_name, apply) { apply() }, register(definition, render) { slots.set(definition.name, render) } },

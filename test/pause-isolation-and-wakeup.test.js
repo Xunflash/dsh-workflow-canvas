@@ -3,11 +3,11 @@ import { mkdir, mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
-import { createExtensions } from '../extensions.js'
-import { shouldReport } from '../logic.js'
-import { createTheater } from '../service.js'
-import { createStore } from '../store.js'
-import { loadCanvas, saveCanvas } from '../workspace.js'
+import { createExtensions } from '../src/extensions.js'
+import { shouldReport } from '../src/logic.js'
+import { createTheater } from '../src/service.js'
+import { createStore } from '../src/store.js'
+import { loadCanvas, saveCanvas } from '../src/workspace.js'
 
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms))

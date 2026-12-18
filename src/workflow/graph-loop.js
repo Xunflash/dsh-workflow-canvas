@@ -1,4 +1,4 @@
-import { resolveNodeType } from '../../node-types.js'
+import { resolveNodeType } from '../node-types.js'
 
 export function needsGraphValue(project, node) {
   const definition = resolveNodeType(node.type, project)

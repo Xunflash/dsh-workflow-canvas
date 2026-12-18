@@ -4,9 +4,9 @@ import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 import * as espree from 'espree'
-import { createExtensions } from '../extensions.js'
-import { EDGE_ROLES } from '../logic.js'
-import { NODE_TYPES } from '../node-types.js'
+import { createExtensions } from '../src/extensions.js'
+import { EDGE_ROLES } from '../src/logic.js'
+import { NODE_TYPES } from '../src/node-types.js'
 import { LEAD_TOOL_ALLOW } from '../src/runtime/lead-tools.js'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
@@ -44,8 +44,8 @@ test('public host, plugin, service, and store modules preserve required exports'
     assert.equal(indexExports.has(name), true, `index.js missing export ${name}`)
   }
   assert.equal(typeof createExtensions, 'function')
-  assert.equal(staticNamedExports('service.js').has('createTheater'), true)
-  assert.equal(staticNamedExports('store.js').has('createStore'), true)
+  assert.equal(staticNamedExports('src/service.js').has('createTheater'), true)
+  assert.equal(staticNamedExports('src/store.js').has('createStore'), true)
 })
 
 test('minimal kernel preserves exact 6 built-in node primitives and 4 canonical edge roles', () => {

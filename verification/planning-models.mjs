@@ -1,4 +1,4 @@
-import { autoReadyIds, nodeInputHash, normalizeProject } from '../logic.js'
+import { autoReadyIds, nodeInputHash, normalizeProject } from '../src/logic.js'
 import { selectScopedSkills } from '../src/canvas/type-skills.js'
 import { createDiscussionOrchestration } from '../src/workflow/discussion.js'
 import { compare, property, tuples } from './finite-state.mjs'

@@ -3,7 +3,7 @@ import { mkdtemp, mkdir, readFile, readdir, rm, stat, symlink, writeFile } from 
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
-import { readSkillBody, readSkills, readSkillsSync, syncLeadSkills } from '../workspace.js'
+import { readSkillBody, readSkills, readSkillsSync, syncLeadSkills } from '../src/workspace.js'
 
 const body = (name, description = 'Test skill', content = 'Skill instructions.') => `---\nname: ${name}\ndescription: ${description}\n---\n\n${content}\n`
 

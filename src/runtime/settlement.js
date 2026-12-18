@@ -1,5 +1,5 @@
-import { collectUpstream, finishedOutput, nodeInputHash, writerAgent } from '../../logic.js'
-import { getAgentRole, resolveNodeType } from '../../node-types.js'
+import { collectUpstream, finishedOutput, nodeInputHash, writerAgent } from '../logic.js'
+import { getAgentRole, resolveNodeType } from '../node-types.js'
 import { feedbackAllowed } from '../workflow/round-feedback.js'
 
 export function settledReportCandidate(project, node) {

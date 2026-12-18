@@ -5,11 +5,11 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
-import { createExtensions } from '../extensions.js'
+import { createExtensions } from '../src/extensions.js'
 import { toolDefinition } from '../index.js'
-import { normalizeProject } from '../logic.js'
-import { createTheater } from '../service.js'
-import { createStore } from '../store.js'
+import { normalizeProject } from '../src/logic.js'
+import { createTheater } from '../src/service.js'
+import { createStore } from '../src/store.js'
 import { PYTHON_DSL_GUIDE, compilePythonToOrchestration, decompileOrchestrationToPython } from '../src/canvas/python-dsl.js'
 import { validateGraphTopology } from '../src/workflow/graph-admission.js'
 import { readOrchestration } from '../src/workflow/orchestration.js'
@@ -580,7 +580,7 @@ test('compile_python connects lead to entry task node, honors auto_run=False, ho
   }
   const theater = createTheater({ get: (name) => name === 'agents' ? { get: (id) => id === parent.id ? parent : null } : undefined }, createStore(), createExtensions())
   const tool = toolDefinition(theater)
-  const { autoReadyIds } = await import('../logic.js')
+  const { autoReadyIds } = await import('../src/logic.js')
   try {
     const source = `
 with canvas("Build Only Scaffold", auto_run=False):

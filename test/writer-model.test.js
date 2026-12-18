@@ -3,9 +3,9 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
-import { createExtensions } from '../extensions.js'
-import { createStore } from '../store.js'
-import { createTheater } from '../service.js'
+import { createExtensions } from '../src/extensions.js'
+import { createStore } from '../src/store.js'
+import { createTheater } from '../src/service.js'
 
 const SENTENCE = '模型写下了这一句。'
 

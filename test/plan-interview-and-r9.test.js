@@ -6,9 +6,9 @@ import os from 'node:os'
 import path from 'node:path'
 import vm from 'node:vm'
 import { apply } from '../index.js'
-import { createStore } from '../store.js'
-import { createTheater } from '../service.js'
-import { createExtensions } from '../extensions.js'
+import { createStore } from '../src/store.js'
+import { createTheater } from '../src/service.js'
+import { createExtensions } from '../src/extensions.js'
 import { LEAD_TOOL_ALLOW } from '../src/runtime/lead-tools.js'
 
 function mockHost(cwd) {
@@ -128,7 +128,7 @@ test('CanvasSettings renders planInterview switch and saves toggled value', () =
     },
   })
   for (const chunk of ['assets', 'canvas', 'settings']) {
-    vm.runInContext(readFileSync(new URL(`../client.${chunk}.js`, import.meta.url), 'utf8'), sandbox)
+    vm.runInContext(readFileSync(new URL(`../src/client/client.${chunk}.js`, import.meta.url), 'utf8'), sandbox)
   }
   const outer = parts.settings.CanvasSettings({
     t: (key) => parts.assets.ZH[key] || key,
@@ -178,7 +178,7 @@ test('BE-R9-3 and BE-R9-1: viewer session shares same-cwd live lookup and missin
       assert.equal(probe.ok, false)
       assert.equal(probe.error, 'bad-path')
       assert.match(probe.detail, /does not exist in the workspace/i)
-      const sourceText = readFileSync(new URL('../service.js', import.meta.url), 'utf8')
+      const sourceText = readFileSync(new URL('../src/service.js', import.meta.url), 'utf8')
       assert.match(sourceText, /handle\?\.ownerSessionId === sessionId \|\| \(cwd && handle\?\.cwd === cwd\)/)
       assert.match(sourceText, /name === 'glob' && result\?\.error === 'bad-path' && \/does not exist in the workspace\/i/)
       assert.match(sourceText, /planInterview:\s*cached\.settings\?\.planInterview !== false/)

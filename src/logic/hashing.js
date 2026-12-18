@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { agentRole, cleanNodeData, getAgentRole, resolveNodeType } from '../../node-types.js'
+import { agentRole, cleanNodeData, getAgentRole, resolveNodeType } from '../node-types.js'
 import { declarativeExecutionHash, declarativeExecutionInputs } from '../canvas/declarative-node.js'
 import { cleanContextPolicy, compileAgentContext } from '../runtime/context.js'
 import { conditionRefs } from '../workflow/condition.js'

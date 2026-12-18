@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { agentTimeoutMs } from '../logic.js'
+import { agentTimeoutMs } from '../src/logic.js'
 import { createExecutionDeadline } from '../src/runtime/execution-deadline.js'
 
 test('execution time limits are opt-in and preserve sixty minutes and longer values', () => {

@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import test from 'node:test'
-import { createExtensions } from '../extensions.js'
-import { autoReadyIds, blankProject, normalizeProject } from '../logic.js'
-import { getAgentRole } from '../node-types.js'
+import { createExtensions } from '../src/extensions.js'
+import { autoReadyIds, blankProject, normalizeProject } from '../src/logic.js'
+import { getAgentRole } from '../src/node-types.js'
 import { exportOrchestration, nodesWithLead, readOrchestration } from '../src/workflow/orchestration.js'
 import { createTemplateController, validateProjectConfig } from '../src/workflow/templates.js'
 
@@ -32,7 +32,7 @@ test('exported custom roles fail admission in a fresh registry without losing th
     const exported = exportOrchestration(normalizeProject(workerGraph('portable-auditor')))
     const result = JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', `
       import { readFileSync } from 'node:fs';
-      import { normalizeProject } from './logic.js';
+      import { normalizeProject } from './src/logic.js';
       import { readOrchestration } from './src/workflow/orchestration.js';
       import { validateProjectConfig } from './src/workflow/templates.js';
       const parsed = readOrchestration(JSON.parse(readFileSync(0, 'utf8')));

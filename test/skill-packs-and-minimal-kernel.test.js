@@ -7,14 +7,14 @@ import os from 'node:os'
 import path from 'node:path'
 import vm from 'node:vm'
 import test from 'node:test'
-import { createExtensions } from '../extensions.js'
-import { EDGE_ROLES, listNodeTypes } from '../logic.js'
+import { createExtensions } from '../src/extensions.js'
+import { EDGE_ROLES, listNodeTypes } from '../src/logic.js'
 import { STRUCTURAL_CONFIG_KEYS } from '../src/canvas/declarative-node.js'
 import { compileGraphdownToOrchestration, decompileOrchestrationToGraphdown } from '../src/canvas/graphdown.js'
 import { compilePythonToOrchestration, decompileOrchestrationToPython } from '../src/canvas/python-dsl.js'
 import { discoverSkillPacks } from '../src/canvas/skill-packs.js'
-import { createTheater } from '../service.js'
-import { createStore } from '../store.js'
+import { createTheater } from '../src/service.js'
+import { createStore } from '../src/store.js'
 
 async function makeTempEnv() {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'ait-minimal-kernel-'))
@@ -84,7 +84,7 @@ function loadWidgets() {
   })
   return (async () => {
     for (const chunk of ['assets', 'canvas', 'ui', 'widgets']) {
-      const src = await readFile(new URL(`../client.${chunk}.js`, import.meta.url), 'utf8')
+      const src = await readFile(new URL(`../src/client/client.${chunk}.js`, import.meta.url), 'utf8')
       vm.runInContext(src, sandbox)
     }
     return parts.widgets
@@ -604,7 +604,7 @@ test('skill packs expose modular sub-skills, preflight gate blocks bad director 
     assert.equal(pre.data.verdict, 'pass')
     assert.equal(pre.data.errorCount, 0)
 
-    const { autoReadyIds, evaluateConditionalSkips } = await import('../logic.js')
+    const { autoReadyIds, evaluateConditionalSkips } = await import('../src/logic.js')
     const beforeGate = structuredClone(st.project)
     evaluateConditionalSkips(beforeGate)
     assert.equal(beforeGate.nodes.find((n) => n.id === 'asset_a').status, 'skipped')
@@ -646,8 +646,8 @@ test('skill packs expose modular sub-skills, preflight gate blocks bad director 
 
 test('multi-stage graph loop reopens cleanly on approval-gate patch and only resets unsatisfied feedback stages', async () => {
   const { advanceGraphLoop } = await import('../src/workflow/graph-loop-runtime.js')
-  const { autoReadyIds, evaluateConditionalSkips, nodeInputHash } = await import('../logic.js')
-  const { loadCanvas, saveCanvas } = await import('../workspace.js')
+  const { autoReadyIds, evaluateConditionalSkips, nodeInputHash } = await import('../src/logic.js')
+  const { loadCanvas, saveCanvas } = await import('../src/workspace.js')
   const env = await makeTempEnv()
   try {
     const gd = [

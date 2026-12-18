@@ -1,5 +1,5 @@
 import path from 'node:path'
-import { cleanNodeData } from '../../node-types.js'
+import { cleanNodeData } from '../node-types.js'
 
 export const NODE_WIDTH = 280
 

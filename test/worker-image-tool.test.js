@@ -5,7 +5,7 @@ import path from 'node:path'
 import test from 'node:test'
 import { readImageTool } from '../src/runtime/worker-image-tool.js'
 import { prepareImageFile } from '../src/runtime/host-imports.js'
-import { getAgentRole, registerAgentRoleScoped } from '../node-types.js'
+import { getAgentRole, registerAgentRoleScoped } from '../src/node-types.js'
 
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/iZk9HQAAAABJRU5ErkJggg==', 'base64')
 const LIMITS = { maxImageBytes: 1024, maxMessageImageBytes: 2048, maxImagesPerMessage: 2, maxImagePixels: 1000000, maxImageDimension: 1024, mediaTypes: ['image/png'] }

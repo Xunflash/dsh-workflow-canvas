@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { attemptsStillOpen, autoReadyIds, nodeInputHash, normalizeProject, settleWriteBack, splitAgentNodes } from '../logic.js'
-import { registerNodeTypeScoped } from '../node-types.js'
+import { attemptsStillOpen, autoReadyIds, nodeInputHash, normalizeProject, settleWriteBack, splitAgentNodes } from '../src/logic.js'
+import { registerNodeTypeScoped } from '../src/node-types.js'
 
 const READ = 'readhash1'
 

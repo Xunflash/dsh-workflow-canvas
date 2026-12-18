@@ -8,7 +8,7 @@ Participation follows [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 - Node.js 22 or newer. The CI workflow also runs the same checks on Node.js 24.
 - npm, and a clean install from `package-lock.json` (`npm ci`).
-- The DSH host only if you load the plugin or run the two tests CI skips without it (`test/lead-boundary.test.js` loads the plugin entry; `test/worker-image-tool.test.js` calls the host image helper). `index.js` and `service.js` resolve host modules lazily through `src/runtime/host-imports.js`. The static gates, `npm run verify`, and the standalone test subset do not need that host.
+- The DSH host only if you load the plugin or run the two tests CI skips without it (`test/lead-boundary.test.js` loads the plugin entry; `test/worker-image-tool.test.js` calls the host image helper). `index.js` and `src/service.js` resolve host modules lazily through `src/runtime/host-imports.js`. The static gates, `npm run verify`, and the standalone test subset do not need that host.
 
 ## Workflow
 
@@ -43,14 +43,14 @@ Do not silence a finding by adding a comment. The comment check will fail, and a
 
 | Area | Keep it here |
 | --- | --- |
-| Built-in node types | `record`, `agent`, `lead`, `team`, `skill`, `folder` in `node-types.js` |
-| Edge roles | `source`, `feedback`, `skill`, `target` in `logic.js` |
+| Built-in node types | `record`, `agent`, `lead`, `team`, `skill`, `folder` in `src/node-types.js` |
+| Edge roles | `source`, `feedback`, `skill`, `target` in `src/logic.js` |
 | Domain node types, edge types, roles, cards, templates | `packs/<id>/canvas.json` with `"kind": "theater-skill-pack"` and `"version": 1` |
 | Pack scripts and skills | `packs/<id>/scripts/` and `packs/<id>/skills/<name>/SKILL.md` |
 | Pack discovery | `src/canvas/skill-packs.js` |
 | Script execution | `executor: "skill-script"` via `src/runtime/skill-script-executor.js` |
 | Authoring languages | `src/canvas/graphdown.js` and `src/canvas/python-dsl.js` |
-| Scheduling, loops, recovery | `logic.js` and `src/workflow/` |
+| Scheduling, loops, recovery | `src/logic.js` and `src/workflow/` |
 
 A new video, coding, or research concept should be a pack declaration. Do not add it as a seventh built-in node type or a fifth edge role. Pack role tools cannot exceed the base role's tool list (`src/canvas/graph-types.js`).
 

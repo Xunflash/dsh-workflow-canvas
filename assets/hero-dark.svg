@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif">
+  <title>DSH Workflow Canvas</title>
+  <defs>
+    <pattern id="paper-dots" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="0.8" cy="0.8" r="0.8" fill="#e7d7c3"/>
+    </pattern>
+    <pattern id="canvas-dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="0.7" cy="0.7" r="0.7" fill="#e7d7c3"/>
+    </pattern>
+    <clipPath id="banner-clip">
+      <rect x="1" y="1" width="1198" height="358" rx="17"/>
+    </clipPath>
+    <clipPath id="frame-clip">
+      <rect x="569.5" y="29.5" width="585" height="301" rx="13"/>
+    </clipPath>
+    <marker id="arrow-muted" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0.6 1.1 L11 6 L0.6 10.9 Z" fill="#cbbba8"/>
+    </marker>
+    <marker id="arrow-hot" viewBox="0 0 12 12" refX="10.2" refY="6" markerWidth="9" markerHeight="9" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0.4 0.7 L11.2 6 L0.4 11.3 Z" fill="#e0a15a"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="18" fill="#16120f"/>
+  <g clip-path="url(#banner-clip)">
+    <rect width="1200" height="360" fill="url(#paper-dots)" opacity="0.26"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="18" fill="none" stroke="#342921" stroke-width="1"/>
+  <g transform="translate(48 32) scale(0.875)">
+    <rect width="64" height="64" rx="14" fill="#241c16"/>
+    <g fill="none" stroke="#e7d7c3" stroke-width="1.4" opacity="0.45">
+      <path d="M10 22h44M10 32h44M10 42h44M22 12v40M32 12v40M42 12v40"/>
+    </g>
+    <rect x="12" y="16" width="16" height="12" rx="3" fill="#3c2e24" stroke="#e0a15a" stroke-width="1.6"/>
+    <rect x="34" y="26" width="16" height="12" rx="3" fill="#3c2e24" stroke="#efe7dc" stroke-width="1.6"/>
+    <path d="M28 22c6 0 6 10 12 10" fill="none" stroke="#e0a15a" stroke-width="1.8" stroke-linecap="round"/>
+    <circle cx="28" cy="22" r="2" fill="#e0a15a"/>
+    <circle cx="40" cy="32" r="2" fill="#efe7dc"/>
+  </g>
+  <rect x="116" y="47" width="248" height="26" rx="13" fill="#3c2e24" stroke="#e0a15a" stroke-width="1"/>
+  <text x="240" y="60" text-anchor="middle" dominant-baseline="central" fill="#e0a15a" font-size="10" font-weight="600" letter-spacing="0.12em">DEEPSEEK HARNESS · DSH PLUGIN</text>
+  <text x="48" y="142" fill="#f7f1e8" font-size="36" font-weight="700" letter-spacing="-0.03em">DSH Workflow Canvas</text>
+  <text x="48" y="176" fill="#c9bcac" font-size="15">Minimal infinite-canvas kernel for visual multi-agent</text>
+  <text x="48" y="198" fill="#c9bcac" font-size="15">workflows &amp; extensible skill packs.</text>
+  <g fill="#241c16" stroke="#3c3027" stroke-width="1">
+    <rect x="48" y="306" width="86" height="26" rx="13"/>
+    <rect x="142" y="306" width="94" height="26" rx="13"/>
+    <rect x="244" y="306" width="164" height="26" rx="13"/>
+    <rect x="416" y="306" width="132" height="26" rx="13"/>
+  </g>
+  <g fill="#e7d7c3" font-size="11" font-weight="500" text-anchor="middle" dominant-baseline="central">
+    <text x="91" y="319">6 Primitives</text>
+    <text x="189" y="319">4 Edge Roles</text>
+    <text x="326" y="319">Graphdown &amp; Python DSL</text>
+    <text x="482" y="319">317K Verified States</text>
+  </g>
+  <rect x="568" y="28" width="588" height="304" rx="14" fill="#1f1915"/>
+  <g clip-path="url(#frame-clip)">
+    <rect x="568" y="28" width="588" height="304" fill="url(#canvas-dots)" opacity="0.18"/>
+  </g>
+  <rect x="568" y="28" width="588" height="304" rx="14" fill="none" stroke="#3c3027" stroke-width="1.25"/>
+  <g fill="none" stroke-linecap="butt">
+    <path d="M706 85 H725" stroke="#cbbba8" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+    <path d="M828 85 H847" stroke="#e0a15a" stroke-width="2.15" marker-end="url(#arrow-hot)"/>
+    <path d="M950 85 H969" stroke="#cbbba8" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+    <path d="M1020 116 V169" stroke="#e0a15a" stroke-width="2.15" marker-end="url(#arrow-hot)"/>
+    <path d="M968 199 H949" stroke="#cbbba8" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+    <path d="M846 199 H827" stroke="#cbbba8" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+    <path d="M724 199 H705" stroke="#e0a15a" stroke-width="2.15" marker-end="url(#arrow-hot)"/>
+    <path d="M654 232 C654 308 1132 308 1132 200 C1132 120 1116 85 1072 85" stroke="#e0a15a" stroke-width="1.8" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#arrow-hot)"/>
+  </g>
+  <g stroke-width="1">
+    <rect x="604" y="56" width="100" height="58" rx="8" fill="#3c2e24" stroke="#5c4a3c"/>
+    <rect x="726" y="56" width="100" height="58" rx="8" fill="#3c2e24" stroke="#5c4a3c"/>
+    <rect x="848" y="56" width="100" height="58" rx="8" fill="#3c2e24" stroke="#5c4a3c"/>
+    <rect x="970" y="56" width="100" height="58" rx="8" fill="#3c2e24" stroke="#5c4a3c"/>
+    <rect x="970" y="170" width="100" height="58" rx="8" fill="#3c2e24" stroke="#5c4a3c"/>
+    <rect x="848" y="170" width="100" height="58" rx="8" fill="#3c2e24" stroke="#5c4a3c"/>
+    <rect x="726" y="170" width="100" height="58" rx="8" fill="#3c2e24" stroke="#5c4a3c"/>
+    <rect x="604" y="170" width="100" height="58" rx="8" fill="#3c2e24" stroke="#5c4a3c"/>
+  </g>
+  <g>
+    <rect x="608" y="70" width="3" height="30" rx="1.5" fill="#cbbba8"/>
+    <rect x="730" y="70" width="3" height="30" rx="1.5" fill="#e0a15a"/>
+    <rect x="852" y="70" width="3" height="30" rx="1.5" fill="#cbbba8"/>
+    <rect x="974" y="70" width="3" height="30" rx="1.5" fill="#e0a15a"/>
+    <rect x="974" y="184" width="3" height="30" rx="1.5" fill="#cbbba8"/>
+    <rect x="852" y="184" width="3" height="30" rx="1.5" fill="#e7d7c3"/>
+    <rect x="730" y="184" width="3" height="30" rx="1.5" fill="#e0a15a"/>
+    <rect x="608" y="184" width="3" height="30" rx="1.5" fill="#e0a15a"/>
+  </g>
+  <g text-anchor="middle" dominant-baseline="central" font-weight="650">
+    <text x="654" y="78" fill="#f7f1e8" font-size="13">brief</text>
+    <text x="776" y="78" fill="#f7f1e8" font-size="13">architect</text>
+    <text x="898" y="78" fill="#f7f1e8" font-size="13">spec</text>
+    <text x="1020" y="78" fill="#f7f1e8" font-size="13">builder</text>
+    <text x="1020" y="192" fill="#f7f1e8" font-size="13">impl</text>
+    <text x="898" y="192" fill="#f7f1e8" font-size="13">checks</text>
+    <text x="776" y="192" fill="#f7f1e8" font-size="13">auditor</text>
+    <text x="654" y="192" fill="#f7f1e8" font-size="13">report</text>
+  </g>
+  <g text-anchor="middle" dominant-baseline="central" font-size="10" fill="#c9bcac">
+    <text x="654" y="96">record</text>
+    <text x="776" y="96">planner</text>
+    <text x="898" y="96">spec-doc</text>
+    <text x="1020" y="96">developer</text>
+    <text x="1020" y="210">code-change</text>
+    <text x="898" y="210">skill-script</text>
+    <text x="776" y="210">reviewer</text>
+    <text x="654" y="210">review-report</text>
+  </g>
+  <rect x="792" y="274" width="144" height="22" rx="11" fill="#1f1915" stroke="#e0a15a" stroke-opacity="0.7" stroke-width="1"/>
+  <text x="864" y="285" text-anchor="middle" dominant-baseline="central" fill="#e0a15a" font-size="11" font-weight="600">feedback (loop: 2)</text>
+</svg>

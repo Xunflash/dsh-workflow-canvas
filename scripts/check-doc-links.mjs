@@ -2,10 +2,11 @@ import { access, readdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-const ROOT_MARKDOWN = ['AGENTS.md', 'README.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CHANGELOG.md', 'CODE_OF_CONDUCT.md']
+const ROOT_MARKDOWN = ['AGENTS.md', 'README.md', 'README.zh-CN.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CHANGELOG.md', 'CODE_OF_CONDUCT.md']
 const LEAK_FILES = [
   'AGENTS.md',
   'README.md',
+  'README.zh-CN.md',
   'CONTRIBUTING.md',
   'SECURITY.md',
   'CHANGELOG.md',
@@ -16,6 +17,8 @@ const LEAK_FILES = [
   'package.json',
   '.github/ISSUE_TEMPLATE/config.yml',
   '.github/PULL_REQUEST_TEMPLATE.md',
+  'website/index.html',
+  'website/app.js',
 ]
 const PRIVATE_LEAK = /(?<!\d)192\.168\.\d+\.\d+|https?:\/\/(?:10|172\.(?:1[6-9]|2\d|3[01])|192\.168)\.|\/home\/[A-Za-z0-9._-]+\/|\/Users\/[A-Za-z0-9._-]+\/|C:\\Users\\[A-Za-z0-9._-]+\\|sk-[A-Za-z0-9_-]{20,}|gh[po]_[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|[A-Za-z0-9._%+-]+@(?:gmail|qq|163|126|outlook|hotmail)\.com/i
 

@@ -1,8 +1,8 @@
 import { existsSync } from 'node:fs'
 import path from 'node:path'
-import { autoReadyIds } from '../../logic.js'
+import { autoReadyIds } from '../logic.js'
 import { resolveWorkspacePath } from '../runtime/worker-tools.js'
-import { cwdFromAgent } from '../../workspace.js'
+import { cwdFromAgent } from '../workspace.js'
 
 export function orchestrationFile(cwd, file, ext = '.json') {
   const exts = Array.isArray(ext) ? ext : [ext]

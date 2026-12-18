@@ -1,4 +1,4 @@
-import { getAgentRole } from '../../node-types.js'
+import { getAgentRole } from '../node-types.js'
 import { STRUCTURAL_CONFIG_KEYS } from './declarative-node.js'
 import { validSkillSelector } from './type-skills.js'
 import {

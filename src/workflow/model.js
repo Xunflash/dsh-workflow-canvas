@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { getAgentRole, hasOutputValue, resolveNodeType } from '../../node-types.js'
+import { getAgentRole, hasOutputValue, resolveNodeType } from '../node-types.js'
 import { retryBlocked, retryPending } from '../runtime/retry-policy.js'
 import { graphLoopNodes } from './graph-loop.js'
 import { feedbackAllowed } from './round-feedback.js'

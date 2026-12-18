@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { getNodeType, listNodeTypes } from '../node-types.js'
+import { getNodeType, listNodeTypes } from '../src/node-types.js'
 import { applyOrchestrationNodeTypes } from '../src/workflow/node-type-template.js'
 import { readOrchestration } from '../src/workflow/orchestration.js'
 

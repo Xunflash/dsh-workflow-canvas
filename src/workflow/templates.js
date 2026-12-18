@@ -1,4 +1,4 @@
-import { layoutNodes, withMainAgent } from '../../logic.js'
+import { layoutNodes, withMainAgent } from '../logic.js'
 import { prepareWorkflow } from './controller.js'
 import { admitWorkflowImport } from './model.js'
 import { applyOrchestrationNodeTypes } from './node-type-template.js'

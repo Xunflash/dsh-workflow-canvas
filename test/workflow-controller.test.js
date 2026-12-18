@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { normalizeProject } from '../logic.js'
+import { normalizeProject } from '../src/logic.js'
 import { createSerialQueue } from '../src/runtime/serial-queue.js'
 import { createWorkflowController, prepareWorkflow } from '../src/workflow/controller.js'
 import { advanceWorkflow } from '../src/workflow/model.js'

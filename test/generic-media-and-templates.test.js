@@ -10,9 +10,9 @@ import { compilePythonToOrchestration, decompileOrchestrationToPython } from '..
 import { runSkillScriptTool } from '../src/runtime/worker-tools.js'
 import { MAX_UPLOAD_BYTES, sniffMedia, uploadedMediaType } from '../src/runtime/upload.js'
 import { discoverWorkspaceTemplates, loadWorkspaceTemplate } from '../src/workflow/workspace-templates.js'
-import { createExtensions } from '../extensions.js'
-import { createStore } from '../store.js'
-import { createTheater } from '../service.js'
+import { createExtensions } from '../src/extensions.js'
+import { createStore } from '../src/store.js'
+import { createTheater } from '../src/service.js'
 import { toolDefinition } from '../index.js'
 
 function loadClient() {
@@ -39,7 +39,7 @@ function loadClient() {
     },
   })
   for (const chunk of ['assets', 'canvas', 'ui', 'widgets', 'workflow']) {
-    vm.runInContext(readFileSync(new URL(`../client.${chunk}.js`, import.meta.url), 'utf8'), sandbox)
+    vm.runInContext(readFileSync(new URL(`../src/client/client.${chunk}.js`, import.meta.url), 'utf8'), sandbox)
   }
   return parts
 }

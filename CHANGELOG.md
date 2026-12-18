@@ -25,8 +25,8 @@ Initial public release of the minimal canvas kernel. Domain workflows live in sk
 
 ### Changed
 
-- `service.js` is the theater facade. Media publishing, the skill catalog, project helpers, node execution, graph and project mutations, worker-tool bridging, and import/export live in `src/service/`.
-- `logic.js` re-exports normalize, graph operations, hashing, persistence, query, and scheduling from `src/logic/`.
+- `src/service.js` is the theater facade. Media publishing, the skill catalog, project helpers, node execution, graph and project mutations, worker-tool bridging, and import/export live in `src/service/`.
+- `src/logic.js` re-exports normalize, graph operations, hashing, persistence, query, and scheduling from `src/logic/`.
 - Graphdown and the Python DSL are split into parser, compiler, decompiler, and shared modules, including pack expansion and `when`, `until`, `lane`, and feedback edges.
 - Domain node types stay in skill packs. The kernel does not ship a seventh built-in node type.
 - Bundled skills have a single source under `agent/`. Repo hygiene rejects a tracked duplicate skill mirror.
@@ -36,8 +36,8 @@ Initial public release of the minimal canvas kernel. Domain workflows live in sk
 - Import acyclicity and layer-boundary checks (`scripts/check-import-cycles.mjs`) fail the quality gate on a cycle or a forbidden cross-layer import.
 - Repo hygiene and the `AGENTS.md` prose budget (`scripts/check-repo-hygiene.mjs`) reject tracked runtime stores, secret files, and an instructions file over 2,048 bytes.
 - Child sessions are rejected on lead-control RPCs with `canvas-lead-required`, including graph mutation, import and export, generation, `claimProject`, and lead messaging.
-- Invalidating a reader also clears a non-frozen `skipped` target (`stopReaders` in `service.js`). `patchNodes` and `saveProject` re-evaluate skips and can resume a completed loop when a skipped node becomes idle.
-- `dispose` awaits `drainLeadSkillSyncs` in `workspace.js`, so an in-flight lead-skill copy, including one queued during cleanup, finishes before the service drops its writers.
+- Invalidating a reader also clears a non-frozen `skipped` target (`stopReaders` in `src/service.js`). `patchNodes` and `saveProject` re-evaluate skips and can resume a completed loop when a skipped node becomes idle.
+- `dispose` awaits `drainLeadSkillSyncs` in `src/workspace.js`, so an in-flight lead-skill copy, including one queued during cleanup, finishes before the service drops its writers.
 - `packs/coding-workflow/scripts/run_checks.mjs` syntax-checks declared JavaScript files and, in verify mode, runs declared `*.test.js` files.
 - A `skill-script` node no longer retriggers itself. `claimProject` is exposed over RPC. Host module lookup goes through `src/runtime/host-imports.js`.
 - Workspace media publishing sniffs artifacts up to 512 MB (`ARTIFACT_MEDIA_BYTES` in `src/service/media-publisher.js`).

@@ -5,10 +5,10 @@ import path from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 import test from 'node:test'
 import { toolDefinition } from '../index.js'
-import { nodeInputHash, REWRITE_CONFIRM_AT } from '../logic.js'
-import { createExtensions } from '../extensions.js'
-import { createStore } from '../store.js'
-import { createTheater } from '../service.js'
+import { nodeInputHash, REWRITE_CONFIRM_AT } from '../src/logic.js'
+import { createExtensions } from '../src/extensions.js'
+import { createStore } from '../src/store.js'
+import { createTheater } from '../src/service.js'
 
 async function setup(userQuestions, { lead = false } = {}) {
   const dir = await mkdtemp(path.join(tmpdir(), 'rewrite-without-question-'))

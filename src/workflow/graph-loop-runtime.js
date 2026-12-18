@@ -1,4 +1,4 @@
-import { finishedOutput, nodeInputHash, untilSatisfied } from '../../logic.js'
+import { finishedOutput, nodeInputHash, untilSatisfied } from '../logic.js'
 import { graphLoopNodes, needsGraphValue } from './graph-loop.js'
 import { captureRoundFeedback } from './round-feedback.js'
 import { appendEvent, resetWorkflowNodes } from './model.js'

@@ -1,5 +1,5 @@
 import { readFile, stat } from 'node:fs/promises'
-import { agentTimeoutMs, leadProductionWrite } from '../../logic.js'
+import { agentTimeoutMs, leadProductionWrite } from '../logic.js'
 import { sniffMedia } from '../runtime/upload.js'
 import { resolveWorkspacePath } from '../runtime/worker-tools.js'
 

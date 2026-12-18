@@ -23,7 +23,7 @@ function loadClient() {
     },
     window: { __ModuleLoader__: { load: ({ factory, chunk }) => { parts[chunk.split('.')[1]] = factory((id) => id === 'react' ? React : id === '@deepseek-ai/dsh-client-ui-primitives' ? primitives : {}) } } },
   })
-  for (const chunk of ['assets', 'canvas', 'ui', 'workflow']) vm.runInContext(readFileSync(new URL(`../client.${chunk}.js`, import.meta.url), 'utf8'), sandbox)
+  for (const chunk of ['assets', 'canvas', 'ui', 'workflow']) vm.runInContext(readFileSync(new URL(`../src/client/client.${chunk}.js`, import.meta.url), 'utf8'), sandbox)
   return { ...parts, calls }
 }
 
@@ -140,7 +140,7 @@ test('generic canvas material upload sends bytes with project attachment metadat
 })
 
 test('page exposes canvas materials and capability-neutral progress, not a domain-specific mode or setup form', () => {
-  const page = readFileSync(new URL('../client.page.js', import.meta.url), 'utf8')
+  const page = readFileSync(new URL('../src/client/client.page.js', import.meta.url), 'utf8')
   assert.match(page, /addMaterials/)
   assert.match(page, /RunDialog/)
   assert.doesNotMatch(page, /EvolutionDialog|openEvolution|技能优化|evolutionTitle/)

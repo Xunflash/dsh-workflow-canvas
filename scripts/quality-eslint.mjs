@@ -22,11 +22,15 @@ export default [
   },
   {
     files: ['**/*.{js,mjs,cjs}'],
-    ignores: ['client.js', 'client.*.js'],
+    ignores: ['src/client/**/*.js', 'website/**/*.js'],
     languageOptions: { globals: globals.node },
   },
   {
-    files: ['client.js', 'client.*.js'],
+    files: ['src/client/**/*.js'],
     languageOptions: { sourceType: 'script', globals: globals.browser },
+  },
+  {
+    files: ['website/**/*.js'],
+    languageOptions: { sourceType: 'module', globals: globals.browser },
   },
 ]

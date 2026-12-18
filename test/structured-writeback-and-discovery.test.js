@@ -6,12 +6,12 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import { promisify } from 'node:util'
-import { createExtensions } from '../extensions.js'
-import { autoReadyIds, finishedOutput } from '../logic.js'
-import { createTheater } from '../service.js'
-import { createStore } from '../store.js'
+import { createExtensions } from '../src/extensions.js'
+import { autoReadyIds, finishedOutput } from '../src/logic.js'
+import { createTheater } from '../src/service.js'
+import { createStore } from '../src/store.js'
 import { matchTaskSkills } from '../src/canvas/type-skills.js'
-import { readSkills, readSkillsSync } from '../workspace.js'
+import { readSkills, readSkillsSync } from '../src/workspace.js'
 
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64')
 const MEDIA_URL = /^\/ai-theater\/media\/[A-Za-z0-9._-]+(?:#(?:video|audio))?$/

@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
-import * as logic from '../logic.js'
+import * as logic from '../src/logic.js'
 import { nodeInputHash as nodeInputHashDirect } from '../src/logic/hashing.js'
 import { normalizeProject as normalizeProjectDirect } from '../src/logic/normalize.js'
 import { autoReadyIds as autoReadyIdsDirect } from '../src/logic/scheduler.js'
@@ -331,7 +331,8 @@ function buildSample(api) {
 }
 
 test('logic.js re-exports the original surface', () => {
-  const facade = readFileSync(resolve(root, 'logic.js'), 'utf8')
+  const facadeFile = resolve(root, 'src/logic.js')
+  const facade = readFileSync(facadeFile, 'utf8')
   const facadeLines = facade.endsWith('\n') ? facade.split('\n').length - 1 : facade.split('\n').length
   assert.ok(facadeLines <= 150, String(facadeLines))
   assert.equal(/(^|\n)const /.test(facade), false)
@@ -359,7 +360,7 @@ test('logic.js re-exports the original surface', () => {
   }, expected.constants)
   for (const name of ['record', 'agent', 'lead', 'team', 'skill', 'folder']) assert.ok(logic.NODE_TYPES.includes(name), name)
   for (const specifier of facade.match(/from '\.[^']+'/g)) {
-    assert.equal(existsSync(resolve(root, specifier.slice(6, -1))), true, specifier)
+    assert.equal(existsSync(resolve(dirname(facadeFile), specifier.slice(6, -1))), true, specifier)
   }
 })
 

@@ -1,4 +1,4 @@
-import { resolveNodeType } from '../../node-types.js'
+import { resolveNodeType } from '../node-types.js'
 import { edgeRole } from '../canvas/graph-types.js'
 import { conditionRefs, validateCondition } from './condition.js'
 

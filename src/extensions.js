@@ -1,6 +1,6 @@
 import { resolveNodeType, listAgentRoles, listNodeTypes, registerAgentRoleScoped, registerNodeTypeScoped, retireNodeType as hideNodeType, validNodeType } from './node-types.js'
-import { executeDeclarativeBehavior } from './src/canvas/declarative-node.js'
-import { executeSkillScriptNode } from './src/runtime/skill-script-executor.js'
+import { executeDeclarativeBehavior } from './canvas/declarative-node.js'
+import { executeSkillScriptNode } from './runtime/skill-script-executor.js'
 
 export function createExtensions() {
   const executors = new Map()

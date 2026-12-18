@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { blankNode, blankProject, normalizeNode, recordSkillTrace } from '../logic.js'
+import { blankNode, blankProject, normalizeNode, recordSkillTrace } from '../src/logic.js'
 
 test('recordSkillTrace lists each skill once in source order and drops a bad source', () => {
   const project = blankProject('skill trace')

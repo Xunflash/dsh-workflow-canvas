@@ -1,4 +1,4 @@
-import { resolveNodeType } from '../../node-types.js'
+import { resolveNodeType } from '../node-types.js'
 
 export function validSkillSelector(value) {
   return typeof value === 'string' && (/^[a-z][a-z0-9-]{0,30}$/.test(value)

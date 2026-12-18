@@ -1,6 +1,6 @@
 import { spawn } from 'node:child_process'
 import path from 'node:path'
-import { resolveSkillScript } from '../../workspace.js'
+import { resolveSkillScript } from '../workspace.js'
 import { resolvePackScript } from '../canvas/skill-packs.js'
 import { normalizeDeclarativeSpec, validateDeclarativeConfig } from '../canvas/declarative-node.js'
 import { currentInputEdge } from '../workflow/round-feedback.js'

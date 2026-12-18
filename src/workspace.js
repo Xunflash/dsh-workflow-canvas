@@ -233,14 +233,14 @@ function skillDirectories(cwd) {
   const root = theaterRoot(cwd)
   const packRoots = [
     ...(root ? [path.join(cwd, '.agents', 'skills'), path.join(cwd, 'packs')] : []),
-    path.join(import.meta.dirname, 'packs'),
+    path.join(import.meta.dirname, '..', 'packs'),
   ]
   const subSkillDirs = packRoots.flatMap((dir) => packSubSkillDirs(dir))
   return [
     ...(root ? [path.join(cwd, '.agents', 'skills'), path.join(cwd, 'packs'), path.join(root, 'skills')] : []),
-    path.join(import.meta.dirname, 'packs'),
+    path.join(import.meta.dirname, '..', 'packs'),
     ...subSkillDirs,
-    path.join(import.meta.dirname, 'agent'),
+    path.join(import.meta.dirname, '..', 'agent'),
   ]
 }
 

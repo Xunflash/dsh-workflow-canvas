@@ -1,5 +1,5 @@
-import { mergeNodeData } from '../../logic.js'
-import { agentRole, getAgentRole, resolveNodeType } from '../../node-types.js'
+import { mergeNodeData } from '../logic.js'
+import { agentRole, getAgentRole, resolveNodeType } from '../node-types.js'
 import { normalizeDeclarativeSpec, validateDeclarativeConfig } from '../canvas/declarative-node.js'
 import { validateGraphTypes } from '../canvas/graph-types.js'
 import { validateChecks } from '../runtime/check-commands.js'

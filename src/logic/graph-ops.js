@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
-import { TEXT_TYPES, resolveNodeType } from '../../node-types.js'
+import { TEXT_TYPES, resolveNodeType } from '../node-types.js'
 import { compileAgentContext } from '../runtime/context.js'
 import { currentInputEdge, feedbackAllowed } from '../workflow/round-feedback.js'
 import { SKILL_TRACE_SOURCES, blankNode, cleanSkillTrace, mainAgentNode, normalizeEdge, normalizeProject, reaches } from './normalize.js'

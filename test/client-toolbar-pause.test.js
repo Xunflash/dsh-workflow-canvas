@@ -44,7 +44,7 @@ function clientHarness(fetchResult) {
       parts[chunk.split('.')[1]] = factory((id) => id === 'react' ? React : id === '@deepseek-ai/dsh-client-ui-primitives' ? primitives : {})
     } } },
   })
-  for (const chunk of ['assets', 'canvas', 'ui', 'widgets', 'workflow', 'page', 'session', 'settings']) vm.runInContext(readFileSync(new URL(`../client.${chunk}.js`, import.meta.url), 'utf8'), sandbox)
+  for (const chunk of ['assets', 'canvas', 'ui', 'widgets', 'workflow', 'page', 'session', 'settings']) vm.runInContext(readFileSync(new URL(`../src/client/client.${chunk}.js`, import.meta.url), 'utf8'), sandbox)
   function mount(component, props) {
     const owner = { hooks: [], effects: new Map(), cursor: 0, pending: [] }
     return { render() {
@@ -337,7 +337,7 @@ function assetCss() {
   const sandbox = vm.createContext({ __aiTheaterParts: parts, window: { __ModuleLoader__: { load: ({ factory, chunk }) => {
     parts[chunk.split('.')[1]] = factory(() => React)
   } } } })
-  vm.runInContext(readFileSync(new URL('../client.assets.js', import.meta.url), 'utf8'), sandbox)
+  vm.runInContext(readFileSync(new URL('../src/client/client.assets.js', import.meta.url), 'utf8'), sandbox)
   return parts.assets.CSS
 }
 

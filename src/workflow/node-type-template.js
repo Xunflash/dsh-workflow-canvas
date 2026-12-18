@@ -1,4 +1,4 @@
-import { getDeclaredNodeRuntime, getNodeType, getNodeTypeReference, readNodeTypeReference, registerNodeType, resolveNodeType } from '../../node-types.js'
+import { getDeclaredNodeRuntime, getNodeType, getNodeTypeReference, readNodeTypeReference, registerNodeType, resolveNodeType } from '../node-types.js'
 import { normalizeDeclarativeSpec } from '../canvas/declarative-node.js'
 
 export const MAX_AUTHORED_NODE_TYPES = 40

@@ -4,9 +4,9 @@ import { readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
-import { createExtensions } from '../extensions.js'
-import { createTheater } from '../service.js'
-import { createStore } from '../store.js'
+import { createExtensions } from '../src/extensions.js'
+import { createTheater } from '../src/service.js'
+import { createStore } from '../src/store.js'
 
 const BODY = '这一页已经写好。'
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { registerAgentRoleScoped } from '../node-types.js'
+import { registerAgentRoleScoped } from '../src/node-types.js'
 import { advanceWorkflow, cleanWorkflow, reportDiagnostic, resetWorkflowNodes, reviewVerdict, validateWorkflow, workflowSummary } from '../src/workflow/model.js'
 import { exportOrchestration, readOrchestration } from '../src/workflow/orchestration.js'
 import { prepareWorkflow } from '../src/workflow/controller.js'

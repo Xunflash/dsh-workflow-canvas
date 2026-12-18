@@ -1,17 +1,74 @@
+<div align="center">
+
 # DSH Workflow Canvas
 
-[![CI](https://github.com/Xunflash/dsh-workflow-canvas/actions/workflows/ci.yml/badge.svg)](https://github.com/Xunflash/dsh-workflow-canvas/actions/workflows/ci.yml)
-[![DSH](https://img.shields.io/badge/DeepSeek%20Harness-DSH-111827)](https://github.com/Xunflash/dsh-workflow-canvas)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Node.js >=22](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)](package.json)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg" />
+  <img src="assets/hero-light.svg" alt="DSH Workflow Canvas" width="100%" />
+</picture>
 
-DSH Workflow Canvas (`dsh-workflow-canvas`) is a small infinite-canvas kernel for DeepSeek Harness (DSH) visual multi-agent work. The kernel stays domain-neutral. Programming pipelines, media production, and anything else you want to orchestrate arrive as skill packs, not as new built-in node types.
+**A domain-neutral infinite canvas for visual multi-agent work on DeepSeek Harness.**
 
-The public release milestone is `v0.1.0`. [`package.json`](package.json) keeps the DSH host plugin version at `1.0.0`.
+**English** &nbsp;|&nbsp; [简体中文](README.zh-CN.md)
 
-The built-in graph has six primitives:
+[Website](https://xunflash.github.io/dsh-workflow-canvas/) · [Install in DSH](#install-in-dsh) · [Core Model](#core-model) · [Authoring](#authoring-workflows) · [Skill Packs](#skill-packs) · [Verification](#standalone-verification-and-development)
 
-| Primitive | Role |
+[![CI](https://img.shields.io/github/actions/workflow/status/Xunflash/dsh-workflow-canvas/ci.yml?branch=main&style=flat-square&logo=githubactions&logoColor=white&label=CI)](https://github.com/Xunflash/dsh-workflow-canvas/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/Xunflash/dsh-workflow-canvas?style=flat-square&logo=github&label=Release&color=d97706)](https://github.com/Xunflash/dsh-workflow-canvas/releases)
+[![DSH Plugin](https://img.shields.io/badge/DeepSeek%20Harness-DSH%20Plugin-d97706?style=flat-square&labelColor=241c16)](https://github.com/topics/dsh-plugin)
+[![Awesome DSH](https://img.shields.io/badge/Awesome-DSH%20Plugin-10b981?style=flat-square&labelColor=241c16)](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin)
+[![Website](https://img.shields.io/badge/Website-Live-2563eb?style=flat-square&logo=githubpages&logoColor=white)](https://xunflash.github.io/dsh-workflow-canvas/)
+
+<br>
+
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22-339933?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
+[![Tests](https://img.shields.io/badge/Tests-869%20passing-16a34a?style=flat-square)](https://github.com/Xunflash/dsh-workflow-canvas/actions/workflows/ci.yml)
+[![Formal Verify](https://img.shields.io/badge/Formal%20Verify-317K%20states-0284c7?style=flat-square)](verification/check-canvas.mjs)
+[![License](https://img.shields.io/github/license/Xunflash/dsh-workflow-canvas?style=flat-square&color=64748b)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/Xunflash/dsh-workflow-canvas?style=flat-square&logo=github&color=eab308)](https://github.com/Xunflash/dsh-workflow-canvas/stargazers)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-10b981?style=flat-square)](CONTRIBUTING.md)
+
+</div>
+
+DSH Workflow Canvas (`dsh-workflow-canvas`) is a small infinite-canvas kernel for DeepSeek Harness. The kernel stays domain-neutral. Programming pipelines, media production, and any other workflow arrive as skill packs, not as new built-in node types.
+
+The lead plans, selects packs and skills, and builds the graph. Connected children do the production and the discussion. Pack scripts declared as `executor: "skill-script"` run inside the workspace with a path check and a timeout. Graphdown and the Python DSL both compile to the same orchestration document, and that compile step does not execute the document.
+
+## Highlights
+
+- **Minimal kernel.** Six primitives and four edge roles. Domain cards, edges, roles, and templates stay in skill packs.
+- **Two static DSLs.** Graphdown and the Python DSL both compile to `theater-orchestration` version 1. Neither compiler runs the source.
+- **Skill packs.** A `canvas.json` manifest adds node types, edge types, roles, templates, scripts, and nested skills without changing the kernel.
+- **Bounded, ordered execution.** The scheduler follows source order, holds a dependent until its producer has a real output, and repeats a graph only up to the declared loop cap.
+- **Finite checks and a path jail.** Verification covers 29 graphs and 317,373 cases. Workspace tools reject paths outside the project. A pack script is still an ordinary child process, not an OS sandbox.
+
+## Install in DSH
+
+Install the published plugin:
+
+```sh
+dsh plugin --profile web add github:Xunflash/dsh-workflow-canvas
+```
+
+Install a local checkout while developing:
+
+```sh
+dsh plugin --profile web add /path/to/dsh-workflow-canvas
+```
+
+Confirm the host loaded it:
+
+```sh
+dsh --profile web --dump-config
+```
+
+The plugin entry is `id: ai-theater-canvas`. [`cordis.patch.yml`](cordis.patch.yml) registers that id.
+
+Host compatibility identifiers stay unchanged. The package name is `@local/ai-theater-canvas`, the tool name is `theater_canvas`, the workspace store is `.ai-theater`, and published media is served at `/ai-theater/media/<id>`. [`package.json`](package.json) keeps the DSH host plugin version at `1.0.0`; the public release milestone is `v0.1.0`. After a host restart, the lead rebinds a project with the `claimProject` RPC (`index.js` dispatches it; `src/service/project-mutations.js` implements it). Host modules resolve lazily through `src/runtime/host-imports.js`: `DSH_ROOT`, standard Node resolution, then global host paths, with standalone fallbacks when the host is absent.
+
+## Core Model
+
+| Primitive | What it is |
 | --- | --- |
 | `record` | A text artifact. Agents and scripts write it. |
 | `agent` | A connected child that produces or reviews work. |
@@ -20,15 +77,14 @@ The built-in graph has six primitives:
 | `skill` | A mounted skill the lead or a child can read. |
 | `folder` | A container. It can pass `when`, `lane`, and `light` to agents inside it. |
 
-Edges use four roles: `source` (this round's input), `feedback` (the previous round of a bounded loop), `skill` (a skill mount), and `target` (the artifact an agent writes). A domain name such as `implements` or `style-ref` is a pack edge type that still uses one of those four roles.
+| Edge role | What it means |
+| --- | --- |
+| `source` | This round's input. Downstream waits for the producer. |
+| `feedback` | The previous round of a bounded loop. Legal only when that loop is enabled. |
+| `skill` | A skill mount. |
+| `target` | The artifact an agent writes. |
 
-The lead plans, selects packs and skills, and builds the graph. Connected children do the production and the discussion. Pack scripts declared as `executor: "skill-script"` run inside the workspace with a path check and a timeout. Graphdown and the Python DSL both compile to the same orchestration document, and that compile step does not execute the document.
-
-## 概述
-
-DSH Workflow Canvas（`dsh-workflow-canvas`）是一个尽量小的无限画布内核，用来把多个智能体的分工画成一张可执行的图。内核只内置六种与具体行业无关的节点：`record`、`agent`、`lead`、`team`、`skill`、`folder`。连线只有四种角色：`source`、`feedback`、`skill`、`target`。编程、媒体制作等领域里的节点、边、角色和模板，都放在技能包里声明，不写进内核。
-
-主智能体负责读材料、选择技能包、建图和连线。真正写结果的是连上的子智能体，以及技能包里的 `skill-script`。Graphdown 和 Python DSL 都会静态编译成同一份编排；编译本身不会执行文档里的代码。循环有明确的轮数上限，下游会等待上游的真实输出。
+A domain name such as `implements` or `style-ref` is a pack edge type. It still uses one of these four roles.
 
 ## Architecture
 
@@ -44,48 +100,13 @@ flowchart LR
   Script --> Publish["Workspace media publishing"]
 ```
 
-`compileGraphdownToOrchestration` and `compilePythonToOrchestration` produce a version-1 orchestration. The scheduler in `logic.js` and `src/workflow/` respects source order, holds a dependent until its producer has a real output, and repeats a graph only up to the declared loop cap. `feedback` edges are legal only when that loop is enabled.
+`compileGraphdownToOrchestration` (`src/canvas/graphdown-parser.js`) and `compilePythonToOrchestration` (`src/canvas/python-dsl-compiler.js`) produce a version-1 orchestration. They do not execute the source. The scheduler in `src/logic.js` and `src/workflow/` respects source order, holds a dependent until its producer has a real output, and repeats a graph only up to the declared loop cap. `feedback` edges are legal only when that loop is enabled.
 
-Two reference packs ship in `packs/`:
+`coding-workflow` stops at its `skill-script` checks. Only `media-studio` continues into workspace media publishing. Published media is sniffed and stored under `/ai-theater/media/<id>`. The sniff limit is 512 MB (`ARTIFACT_MEDIA_BYTES` in `src/service/media-publisher.js`).
 
-- `coding-workflow` declares 4 node types (spec, change, check, and review), 3 edge types, 2 roles, 1 Graphdown template, and `scripts/run_checks.mjs`.
-- `media-studio` declares 13 node types, 5 edge types, 5 agent roles, and 4 Graphdown templates in `packs/media-studio/canvas.json`, plus 9 pack scripts and 6 nested skills. Those node types are pack declarations. They are not kernel builtins.
+## Authoring Workflows
 
-Published media is sniffed and stored under `/ai-theater/media/<id>`. The sniff limit is 512 MB (`ARTIFACT_MEDIA_BYTES` in `src/service/media-publisher.js`).
-
-## Quickstart
-
-### Standalone verification and development
-
-You need Node.js 22 or newer. These commands do not need a DSH host. `npm ci` installs dev dependencies from the lockfile.
-
-```sh
-npm ci
-npm run check:quality
-npm run verify
-npm run smoke:canvas
-```
-
-`npm run check:quality` runs eight gates, in order:
-
-1. ESLint (`node scripts/quality-lint.mjs`)
-2. Source-comment ban for JavaScript, CSS, and HTML (`node scripts/quality-comments.mjs`)
-3. Unused locals (`node scripts/quality-lint.mjs --unused-locals`)
-4. Import cycles and layer boundaries (`node scripts/check-import-cycles.mjs`)
-5. Repo hygiene, including the `AGENTS.md` size budget (`node scripts/check-repo-hygiene.mjs`)
-6. Skill-mirror parity (`node scripts/check-skill-mirrors.mjs`)
-7. Quality-tool tests (`node --test scripts/quality.test.mjs`)
-8. Relative doc links and the private-path leak scan (`node scripts/check-doc-links.mjs`)
-
-`npm run verify` is `node verification/check-canvas.mjs --strict --mutations`. A `PASS_WITHIN_BOUNDS` result covers the finite models only. `npm run smoke:canvas` is `node verification/canvas-service-smoke.mjs`.
-
-The standalone suite is every `test/*.test.js` file except the two CI skips when `@deepseek-ai/dsh` is absent: `test/lead-boundary.test.js` loads the plugin entry, and `test/worker-image-tool.test.js` calls the host image helper. With that host installed, CI runs `npm test` instead.
-
-### DSH host integration
-
-The package ships as `@local/ai-theater-canvas` for a DeepSeek Harness (DSH) host (`@deepseek-ai/dsh`). Host compatibility identifiers stay unchanged: the package name `@local/ai-theater-canvas`, the tool name `theater_canvas`, the workspace store `.ai-theater`, and the media route `/ai-theater/media/<id>`. [`cordis.patch.yml`](cordis.patch.yml) registers the plugin. Host modules resolve lazily through `src/runtime/host-imports.js`: `DSH_ROOT`, standard Node resolution, then global host paths, with standalone fallbacks when the host is absent. After a host restart, the lead rebinds a project with the `claimProject` RPC (`index.js` dispatches it; `src/service/project-mutations.js` implements it).
-
-### A Graphdown workflow
+### Graphdown
 
 This uses the bundled coding pack. `loop: 2` is what makes the `feedback` edge legal. `check-suite` runs `run_checks.mjs` because the pack declares `executor: "skill-script"`.
 
@@ -106,9 +127,9 @@ impl --verifies--> checks:check-suite "Check Suite"
 report -.feedback.-> builder
 ```
 
-Frontmatter `packs` is a list of pack ids. Custom type, edge, and role ids are lowercase kebab-case. `loop` is an integer from 1 to 99, and it cannot be combined with `review_loop`.
+Frontmatter `packs` is a list of up to 16 pack ids. Custom type, edge, and role ids are lowercase kebab-case. `loop` is an integer from 1 to 99, and it cannot be combined with `review_loop`.
 
-### A Python DSL workflow
+### Python DSL
 
 The same graph compiles through `compilePythonToOrchestration` (`compile_python` / `export_python`). The compiler does not execute the script. Pack type ids are not callable: pass them as `type=` on `artifact` or `input_node`. `feedback()` is legal only inside `with loop(...)`.
 
@@ -144,19 +165,20 @@ with canvas("Feature Delivery", packs=["coding-workflow"], auto_run=False):
         )
 ```
 
-## Bundled agent skills
+## Skill Packs
 
-Five skills ship under `agent/*/SKILL.md`. The lead loads one with `get_skill` when the task needs it.
+Two reference packs ship in `packs/`:
 
-| Skill | Role |
+| Pack | What it declares |
 | --- | --- |
-| `theater-canvas` | Orchestrate the canvas with `theater_canvas`. The root plans and builds; connected children produce. |
-| `workflow-builder` | Design a reusable workflow in Graphdown, the Python DSL, or theater-orchestration v1 JSON. |
-| `graph-loop` | Build and supervise a bounded loop for code, HTML, analysis, and other iterative work. |
-| `plan-interview` | Run a short pre-build interview with `ask_user_question` when a real design fork is still open. |
-| `clear-expression` | Write requirements, progress, and results in plain concrete language. |
+| `coding-workflow` | 4 node types, 3 edge types, 2 roles, 1 Graphdown template, and `scripts/run_checks.mjs` |
+| `media-studio` | 13 node types, 5 edge types, 5 agent roles, 4 Graphdown templates, 9 scripts, and 6 nested skills |
 
-## Skill packs
+Those node types are pack declarations. They are not kernel builtins.
+
+`coding-workflow` node types are `spec-doc`, `code-change`, `check-suite`, and `review-report`. Its edges are `implements`, `verifies`, and `audits`, all with role `source`. Its roles are `code-architect` (`planner`) and `code-auditor` (`reviewer`). The template is `templates/feature-delivery.gd.md`. `check-suite` runs `scripts/run_checks.mjs`.
+
+`media-studio` node types are `story-brief`, `series-bible`, `episode-plan`, `script-draft`, `director-pack`, `story-audit`, `approval-gate`, `preflight-check`, `style-guide`, `asset-frame`, `media-shot`, `media-audit`, and `episode-master`. Its edges are `story-bible-ref`, `identity-ref`, `style-ref`, `prev-frame`, and `long-take-continue`. Its roles are `showrunner`, `story-critic`, `script-writer`, `media-director`, and `media-auditor`. Templates are `video-storyboard`, `series-episode-pipeline`, `full-episode-multiscene`, and `image-benchmark-20`. Four node types bind a script: `preflight-check`, `asset-frame`, `media-shot`, and `episode-master`. The pack directory contains nine script files and six nested skills.
 
 A pack is a directory with `canvas.json`:
 
@@ -183,16 +205,55 @@ A pack is a directory with `canvas.json`:
 
 `scripts/` is not a manifest array. The loader lists non-symlink files there, and a `skill-script` node can name only one of those files. `skills/<name>/SKILL.md` becomes a nested skill id the lead can read with `get_skill`. A pack-level `SKILL.md` is optional.
 
-Script stdin is JSON `{ node, inputs, data, cwd }`. Stdout may be a final JSON object `{ ok, body, data, output, media }`. `timeoutSec` must be an integer from 5 to 1800; the default is 90.
+Script stdin is one JSON object `{ cwd, node, inputs }`. `node` carries `id`, `type`, `title`, `body`, `prompt`, `data`, and `media`. Stdout may end in a JSON object `{ ok, body, data, output, media }`. `timeoutSec` must be an integer from 5 to 1800; the default is 90 (`src/runtime/skill-script-executor.js`).
 
-## Repository layout
+### Bundled agent skills
+
+Five skills ship under `agent/*/SKILL.md`. The lead loads one with `get_skill` when the task needs it.
+
+| Skill | Role |
+| --- | --- |
+| `theater-canvas` | Orchestrate the canvas with `theater_canvas`. The root plans and builds; connected children produce. |
+| `workflow-builder` | Design a reusable workflow in Graphdown, the Python DSL, or theater-orchestration v1 JSON. |
+| `graph-loop` | Build and supervise a bounded loop for code, HTML, analysis, and other iterative work. |
+| `plan-interview` | Run a short pre-build interview with `ask_user_question` when a real design fork is still open. |
+| `clear-expression` | Write requirements, progress, and results in plain concrete language. |
+
+## Standalone Verification and Development
+
+You need Node.js 22 or newer. These commands do not need a DSH host. `npm ci` installs dev dependencies from the lockfile.
+
+```sh
+npm ci
+npm run check:quality
+npm run verify
+npm run smoke:canvas
+```
+
+`npm run check:quality` runs eight gates, in order:
+
+1. ESLint (`node scripts/quality-lint.mjs`)
+2. Source-comment ban for JavaScript, CSS, and HTML (`node scripts/quality-comments.mjs`)
+3. Unused locals (`node scripts/quality-lint.mjs --unused-locals`)
+4. Import cycles and layer boundaries (`node scripts/check-import-cycles.mjs`)
+5. Repo hygiene, including the 2,048-byte `AGENTS.md` budget (`node scripts/check-repo-hygiene.mjs`)
+6. Skill-mirror parity (`node scripts/check-skill-mirrors.mjs`)
+7. Quality-tool tests (`node --test scripts/quality.test.mjs`)
+8. Relative doc links and the private-path leak scan (`node scripts/check-doc-links.mjs`)
+
+`npm run verify` is `node verification/check-canvas.mjs --strict --mutations`. A `PASS_WITHIN_BOUNDS` result covers 29 graphs and 317,373 cases in the finite models only. It is not a whole-system proof. `npm run smoke:canvas` is `node verification/canvas-service-smoke.mjs`.
+
+The standalone suite is every `test/*.test.js` file except the two CI skips when `@deepseek-ai/dsh` is absent: `test/lead-boundary.test.js` loads the plugin entry, and `test/worker-image-tool.test.js` calls the host image helper. With that host installed, CI runs `npm test` instead.
+
+## Repository Layout
 
 | Path | What it holds |
 | --- | --- |
 | `index.js` | DSH plugin entry and RPC dispatch, including `claimProject`. |
-| `service.js` | Theater service facade. Publishing, mutations, import/export, and the node runner live in `src/service/`. |
-| `logic.js` | Re-exports graph, scheduling, and node-type helpers from `node-types.js` and `src/logic/`. |
-| `node-types.js` | The six built-in node types and the five base agent roles. |
+| `src/service.js` | Theater service facade. Publishing, mutations, import/export, and the node runner live in `src/service/`. |
+| `src/logic.js` | Re-exports graph, scheduling, and node-type helpers from `src/node-types.js` and `src/logic/`. |
+| `src/node-types.js` | The six built-in node types and the five base agent roles. |
+| `src/client/` | Browser client chunks. The loader still resolves `client.*.js` next to `src/client/index.js`. |
 | `src/` | Canvas DSLs, logic, runtime, service modules, and workflow control. |
 | `packs/` | Bundled skill packs (`coding-workflow`, `media-studio`). |
 | `agent/` | The five bundled agent skills. |
@@ -204,6 +265,7 @@ Script stdin is JSON `{ node, inputs, data, cwd }`. Stdout may be a final JSON o
 
 | Document | Read it for |
 | --- | --- |
+| [Simplified Chinese](README.zh-CN.md) | This page in Simplified Chinese |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Gates, module boundaries, and the pull-request checklist |
 | [SECURITY.md](SECURITY.md) | Workspace jail, session isolation, scripts, and secrets |
 | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) | Expected behavior for people working on this project |

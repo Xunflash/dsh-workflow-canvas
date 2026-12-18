@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import vm from 'node:vm'
-import { resolveNodeType } from '../node-types.js'
+import { resolveNodeType } from '../src/node-types.js'
 
 const template = JSON.parse(readFileSync(new URL('../templates/portable-text.orchestration.json', import.meta.url), 'utf8'))
 
@@ -24,7 +24,7 @@ function client() {
       parts[chunk.split('.')[1]] = factory((id) => id === 'react' ? React : id === '@deepseek-ai/dsh-client-ui-primitives' ? primitives : {})
     } } },
   })
-  for (const chunk of ['assets', 'canvas', 'ui', 'widgets']) vm.runInContext(readFileSync(new URL('../client.' + chunk + '.js', import.meta.url), 'utf8'), sandbox)
+  for (const chunk of ['assets', 'canvas', 'ui', 'widgets']) vm.runInContext(readFileSync(new URL('../src/client/client.' + chunk + '.js', import.meta.url), 'utf8'), sandbox)
   return parts
 }
 

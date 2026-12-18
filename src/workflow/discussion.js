@@ -1,4 +1,4 @@
-import { collectUpstream, skillNamesOn, teamsFor } from '../../logic.js'
+import { collectUpstream, skillNamesOn, teamsFor } from '../logic.js'
 import { artifactSlots } from './round-feedback.js'
 
 export function discussionParticipants(project, nodeIds) {

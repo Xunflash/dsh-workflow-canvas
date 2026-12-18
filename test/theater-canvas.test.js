@@ -5,12 +5,12 @@ import { tmpdir } from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 import { promisify } from 'node:util'
-import { nodeInputHash } from '../logic.js'
+import { nodeInputHash } from '../src/logic.js'
 import { toolDefinition } from '../index.js'
-import { createExtensions } from '../extensions.js'
-import { createStore } from '../store.js'
-import { createTheater } from '../service.js'
-import { loadCanvas } from '../workspace.js'
+import { createExtensions } from '../src/extensions.js'
+import { createStore } from '../src/store.js'
+import { createTheater } from '../src/service.js'
+import { loadCanvas } from '../src/workspace.js'
 
 const execFileAsync = promisify(execFile)
 

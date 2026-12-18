@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import path from 'node:path'
-import { hasOutputValue, agentRole, getAgentRole, resolveNodeType } from '../../node-types.js'
-import { contentStamp, scriptSlots, teamDeliveryPlan, teamPostDecision } from '../../logic.js'
+import { hasOutputValue, agentRole, getAgentRole, resolveNodeType } from '../node-types.js'
+import { contentStamp, scriptSlots, teamDeliveryPlan, teamPostDecision } from '../logic.js'
 import { FORBIDDEN_MCP_TOOLS } from '../canvas/graph-types.js'
 import { validateDeclarativeConfig } from '../canvas/declarative-node.js'
 import { CHECK_CAPABILITIES, checkCovers } from '../runtime/check-commands.js'
@@ -10,7 +10,7 @@ import { assistantText, conversationOf, sessionToolFailures, turnFailure } from 
 import { updateStreamPreview } from '../runtime/stream-preview.js'
 import { readImageTool } from '../runtime/worker-image-tool.js'
 import { gitReadTool, globTool, readFileTool, runCheckTool, runSkillScriptTool, writeFileTool } from '../runtime/worker-tools.js'
-import { resolveSkillScript } from '../../workspace.js'
+import { resolveSkillScript } from '../workspace.js'
 import { appendEvent } from '../workflow/model.js'
 import { hasGitRepository } from './project-helpers.js'
 import {

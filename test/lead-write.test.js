@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { leadProductionWrite } from '../logic.js'
+import { leadProductionWrite } from '../src/logic.js'
 
 function project() {
   return {
