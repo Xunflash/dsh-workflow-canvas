@@ -1,6 +1,6 @@
 - insert:
-    - id: ai-theater-canvas
-      name: '@local/ai-theater-canvas'
+    - id: dsh-workflow-canvas
+      name: dsh-workflow-canvas
 
 - insert:
     - id: preset-theater

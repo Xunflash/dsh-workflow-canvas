@@ -5,7 +5,7 @@ description: Modular Skill Pack for multi-agent full-season comic-drama and shor
 
 # Media Studio Skill Pack
 
-This Skill Pack extends the minimal `ai-theater-canvas` kernel with domain node types, semantic edges, scoped agent roles, deterministic validation & media scripts, and reusable Graphdown templates — with zero domain logic hardcoded into the kernel.
+This Skill Pack extends the minimal `dsh-workflow-canvas` kernel with domain node types, semantic edges, scoped agent roles, deterministic validation & media scripts, and reusable Graphdown templates — with zero domain logic hardcoded into the kernel.
 
 ## 1. Six Modular Atomic Sub-Skills (`packs/media-studio/skills/*`)
 

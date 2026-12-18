@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/ai-theater-canvas',
+  id: 'dsh-workflow-canvas',
   chunk: 'client.settings.js',
   factory(require) {
     const React = require('react');

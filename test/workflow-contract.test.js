@@ -187,7 +187,7 @@ test('legacy prompt attachment failures are reported without mutating host-owned
   process.env.DSH_PROFILE_DIR = profile
   const effects = []
   const warnings = []
-  const oldSection = { name: 'ai-theater-canvas', text: 'legacy prompt' }
+  const oldSection = { name: 'dsh-workflow-canvas', text: 'legacy prompt' }
   const sections = new Map([[oldSection.name, oldSection]])
   const restrictions = [['theater_canvas', 'read']]
   const lead = { id: 'session-legacy', session: { id: 'session-legacy', header: { agentPreset: 'theater' } },

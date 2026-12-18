@@ -620,7 +620,7 @@ test('a tool-backed draft is told to write the node, not to return JSON', async 
     assert.equal(harness.calls.length, 0)
     assert.match(seen[0], /使用 edit_node 写回当前节点/)
     assert.equal(seen[0].includes('没有工具'), false)
-    assert.deepEqual(child.session.appended[0], { type: 'subagent/descriptor', data: { version: 3, mode: 'continuable', provider: 'ai-theater-canvas', label: '短稿', agentProvider: 'mock', agentModel: 'mock-text', agentReasoningEffort: 'low' } })
+    assert.deepEqual(child.session.appended[0], { type: 'subagent/descriptor', data: { version: 3, mode: 'continuable', provider: 'dsh-workflow-canvas', label: '短稿', agentProvider: 'mock', agentModel: 'mock-text', agentReasoningEffort: 'low' } })
     assert.equal(parent.session.appended[0].type, 'subagent/catalog')
     assert.equal(parent.session.appended[0].data.childId, 'session-child-tool')
     assert.equal(parent.session.appended[0].data.mode, 'continuable')

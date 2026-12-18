@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@local/ai-theater-canvas',
+  id: 'dsh-workflow-canvas',
   chunk: 'client.boot.js',
   factory(require) {
     const React = require('react');
@@ -70,7 +70,7 @@ window.__ModuleLoader__.load({
         });
         ctx.slots.inject('conversation.input.dock', () => ctx.slots.register({
           name: 'conversation.input.dock',
-          id: 'ai-theater-canvas',
+          id: 'dsh-workflow-canvas',
           order: -100,
           priority: -10,
         }, (props) => h(TheaterOverlay, pageProps(props))));

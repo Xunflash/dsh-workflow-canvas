@@ -517,7 +517,7 @@ export function createWorkerToolsBridge(deps) {
             session?.append?.('subagent/descriptor', {
               version: 3,
               mode: 'continuable',
-              provider: 'ai-theater-canvas',
+              provider: 'dsh-workflow-canvas',
               label: String(target?.node?.title || '剧场节点').slice(0, 80),
               ...(route?.provider ? { agentProvider: String(route.provider) } : {}),
               ...(route?.model ? { agentModel: String(route.model) } : {}),
@@ -662,7 +662,7 @@ export function createWorkerToolsBridge(deps) {
     const descriptor = {
       version: 3,
       mode: 'continuable',
-      provider: 'ai-theater-canvas',
+      provider: 'dsh-workflow-canvas',
       label,
       ...(route?.provider ? { agentProvider: String(route.provider) } : {}),
       ...(route?.model ? { agentModel: String(route.model) } : {}),

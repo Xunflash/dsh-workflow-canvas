@@ -71,7 +71,7 @@ export function apply(ctx, config) {
     const warnAttachment = (agent, error) => {
       if (!agent || attachmentWarnings.has(agent)) return
       attachmentWarnings.add(agent)
-      const message = `[ai-theater-canvas] 无法挂载会话 ${ownSessionId(agent) || 'unknown'} 的画布提示词或工具权限：${String(error?.message || error).slice(0, 800)}。旧版会话遗留的提示词和工具限制不能通过宿主公开 API 移除；请新建剧场会话或重新创建该会话的运行时，热重载不代表迁移成功。`
+      const message = `[dsh-workflow-canvas] 无法挂载会话 ${ownSessionId(agent) || 'unknown'} 的画布提示词或工具权限：${String(error?.message || error).slice(0, 800)}。旧版会话遗留的提示词和工具限制不能通过宿主公开 API 移除；请新建剧场会话或重新创建该会话的运行时，热重载不代表迁移成功。`
       if (typeof ctx.logger?.warn === 'function') ctx.logger.warn(message)
       else console.warn(message)
     }
@@ -109,7 +109,7 @@ export function apply(ctx, config) {
         if (!prompts || typeof prompts.section !== 'function') return false
 
         attachment.prompt = prompts.section({
-          name: 'ai-theater-canvas',
+          name: 'dsh-workflow-canvas',
           order: 30,
           interpolate: false,
           text: () => {

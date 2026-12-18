@@ -1,5 +1,5 @@
 {
-  "name": "@local/ai-theater-canvas",
+  "name": "dsh-workflow-canvas",
   "version": "1.0.0",
   "type": "module",
   "description": "Minimal extensible infinite canvas kernel for DeepSeek Harness (DSH) visual multi-agent workflows and skill packs.",

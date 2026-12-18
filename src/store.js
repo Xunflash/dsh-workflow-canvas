@@ -8,7 +8,7 @@ import { createSerialQueue } from './runtime/serial-queue.js'
 
 function dataDir() {
   const base = process.env.DSH_PROFILE_DIR || process.env.DSH_HOME || path.join(os.homedir(), '.dsh')
-  return path.join(base, 'ai-theater-canvas')
+  return path.join(base, 'dsh-workflow-canvas')
 }
 
 function defaultSettings(config = {}) {
