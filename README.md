@@ -14,7 +14,7 @@
     <a href="https://xunflash.github.io/dsh-workflow-canvas/">Website</a> &nbsp;·&nbsp;
     <a href="#install">Install</a> &nbsp;·&nbsp;
     <a href="#how-it-works">How It Works</a> &nbsp;·&nbsp;
-    <a href="#write-workflows-as-code">Graphdown &amp; Python</a> &nbsp;·&nbsp;
+    <a href="#write-workflows-as-code">Python DSL</a> &nbsp;·&nbsp;
     <a href="#skill-packs">Skill Packs</a>
   </p>
 
@@ -36,7 +36,7 @@ You describe a goal, the **lead** agent lays out the graph, and connected **chil
 
 - **Visual multi-agent orchestration** — see every agent, artifact, team channel, and dependency at a glance on an infinite canvas.
 - **Automatic dependency & review loops** — downstream nodes wait for real upstream outputs; review failures loop back automatically up to your declared round limit.
-- **Workflows as code** — author or export any canvas in **Graphdown** (Markdown-like) or **Python DSL**. Both compile statically without executing untrusted code.
+- **Workflows as code** — author or export any canvas with a clean **Python DSL** (`with canvas(...)`, `with loop(...)`), plus optional **Graphdown** notation for ultra-compact graph definitions. Both compile statically without executing untrusted code.
 - **Plug-in Skill Packs** — keep the canvas clean and add domain workflows (coding pipelines, video production, research, etc.) via simple `canvas.json` packs.
 
 ## Install
@@ -81,27 +81,7 @@ The canvas kernel stays minimal with **6 node primitives** and **4 wire roles**:
 
 ## Write Workflows as Code
 
-Any canvas graph can be written in **Graphdown** and compiled directly onto the canvas:
-
-```text
----
-canvas: Feature Delivery
-packs: [coding-workflow]
-loop: 2
-auto_run: false
----
-
-## graph
-brief:record "Task Brief"
-brief -> architect:code-architect "Architect" => spec:spec-doc "Implementation Spec"
-spec --implements--> builder:developer "Builder" => impl:code-change "Code Change"
-impl --verifies--> checks:check-suite "Check Suite"
-[spec, impl, checks] --audits--> auditor:code-auditor "Auditor" => report:review-report "Review Report"
-report -.feedback.-> builder
-```
-
-<details>
-<summary>Equivalent Python DSL</summary>
+Any canvas graph can be written in a familiar **Python DSL** and compiled statically onto the canvas (no code execution during compilation):
 
 ```python
 with canvas("Feature Delivery", packs=["coding-workflow"], auto_run=False):
@@ -133,6 +113,28 @@ with canvas("Feature Delivery", packs=["coding-workflow"], auto_run=False):
             inputs=[typed(spec, "audits"), typed(impl, "audits"), typed(checks, "audits")],
             output=artifact("Review Report", id="report", type="review-report"),
         )
+```
+
+<details>
+<summary>Optional extension: Graphdown (minimalist graph notation)</summary>
+
+Prefer an ultra-compact text shorthand? Graphdown compiles to the exact same orchestration graph:
+
+```text
+---
+canvas: Feature Delivery
+packs: [coding-workflow]
+loop: 2
+auto_run: false
+---
+
+## graph
+brief:record "Task Brief"
+brief -> architect:code-architect "Architect" => spec:spec-doc "Implementation Spec"
+spec --implements--> builder:developer "Builder" => impl:code-change "Code Change"
+impl --verifies--> checks:check-suite "Check Suite"
+[spec, impl, checks] --audits--> auditor:code-auditor "Auditor" => report:review-report "Review Report"
+report -.feedback.-> builder
 ```
 
 </details>

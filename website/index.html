@@ -32,7 +32,7 @@
       <nav class="nav-links" aria-label="Main">
         <a href="#demo"><span data-en>Interactive Canvas</span><span data-zh>交互演示</span></a>
         <a href="#features"><span data-en>Features</span><span data-zh>核心能力</span></a>
-        <a href="#code"><span data-en>Code DSL</span><span data-zh>代码编排</span></a>
+        <a href="#code"><span data-en>Python DSL</span><span data-zh>Python 编排</span></a>
         <a href="#packs"><span data-en>Skill Packs</span><span data-zh>技能包</span></a>
       </nav>
 
@@ -385,22 +385,22 @@
         <span class="section-label" data-en>Workflows as Code</span>
         <span class="section-label" data-zh>代码定义画布</span>
         <h2>
-          <span data-en>Author visually or write in Graphdown &amp; Python</span>
-          <span data-zh>画布与代码双向互通</span>
+          <span data-en>Author visually or write with a clean Python DSL</span>
+          <span data-zh>用直观的 Python DSL 定义画布</span>
         </h2>
         <p>
-          <span data-en>Describe complex multi-agent graphs in clean Markdown-like Graphdown or Python DSL. Both compile statically into the exact same canvas graph.</span>
-          <span data-zh>既可以在界面拖拽查看，也能用极简的 Graphdown 或 Python DSL 编写、复用与版本管理工作流，纯静态编译更安全。</span>
+          <span data-en>Describe multi-agent graphs in familiar Python syntax with static AST compilation, or optionally switch to Graphdown as a minimalist graph notation extension.</span>
+          <span data-zh>直接用大家熟悉的 Python 语法编写、复用和版本管理多智能体工作流（纯静态 AST 编译）；也可按需选用极简图设计语言 Graphdown 作为轻量扩展。</span>
         </p>
       </div>
 
-      <div class="code-showcase" data-dsl-box data-dsl="graphdown">
+      <div class="code-showcase" data-dsl-box data-dsl="python">
         <div class="code-bar">
           <div class="code-tabs" role="tablist">
-            <button type="button" role="tab" aria-selected="true" data-dsl-tab="graphdown">feature-delivery.gd.md</button>
-            <button type="button" role="tab" aria-selected="false" data-dsl-tab="python">feature_delivery.py</button>
+            <button type="button" role="tab" aria-selected="true" data-dsl-tab="python">feature_delivery.py</button>
+            <button type="button" role="tab" aria-selected="false" data-dsl-tab="graphdown">feature-delivery.gd.md (Graphdown)</button>
           </div>
-          <button class="copy-btn code-copy" type="button" data-dsl-copy data-copy="code-graphdown">
+          <button class="copy-btn code-copy" type="button" data-dsl-copy data-copy="code-python">
             <span class="copy-idle" data-en>Copy</span>
             <span class="copy-idle" data-zh>复制</span>
             <span class="copy-done" data-en>Copied</span>

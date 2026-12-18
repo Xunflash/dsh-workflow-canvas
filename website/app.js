@@ -481,7 +481,7 @@ const startTheme = getStorage('dsh-canvas-theme') || 'light'
 applyTheme(startTheme)
 applyLang(startLang)
 selectPreset('coding')
-selectDsl('graphdown')
+selectDsl('python')
 if (simBtn) {
   setTimeout(() => runSimulation(), 900)
 }

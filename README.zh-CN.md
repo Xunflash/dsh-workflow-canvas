@@ -14,7 +14,7 @@
     <a href="https://xunflash.github.io/dsh-workflow-canvas/">项目官网</a> &nbsp;·&nbsp;
     <a href="#安装">快速安装</a> &nbsp;·&nbsp;
     <a href="#工作原理">工作原理</a> &nbsp;·&nbsp;
-    <a href="#用代码编写工作流">Graphdown 与 Python</a> &nbsp;·&nbsp;
+    <a href="#用代码编写工作流">Python DSL</a> &nbsp;·&nbsp;
     <a href="#技能包扩展">技能包</a>
   </p>
 
@@ -36,7 +36,7 @@
 
 - **可视化多智能体编排** — 在无限画布上一目了然地查看每个智能体、产出卡片、团队频道与上下游依赖。
 - **自动依赖调度与循环返修** — 下游严格等待上游真实产出；审查不通过时沿反馈线自动触发下一轮修改，并受限于你声明的轮数上限。
-- **支持代码定义画布** — 可用类 Markdown 的 **Graphdown** 或 **Python DSL** 编写与导出工作流，纯静态编译、不执行不可信代码。
+- **支持代码定义画布** — 首选更易读的 **Python DSL**（`with canvas(...)`、`with loop(...)`）编写与导出工作流，也可选用自创的极简图设计语言 **Graphdown** 作为紧凑扩展；两者均纯静态编译，不执行不可信代码。
 - **插件式技能包扩展** — 画布内核始终保持精简，编程流水线、视频/短剧制作、调研分析等行业场景都通过 `canvas.json` 技能包按需接入。
 
 ## 安装
@@ -81,27 +81,7 @@ dsh plugin --profile web add /path/to/dsh-workflow-canvas
 
 ## 用代码编写工作流
 
-任何画布都可以直接用简洁的 **Graphdown** 编写并编译成可执行流程图：
-
-```text
----
-canvas: Feature Delivery
-packs: [coding-workflow]
-loop: 2
-auto_run: false
----
-
-## graph
-brief:record "Task Brief"
-brief -> architect:code-architect "Architect" => spec:spec-doc "Implementation Spec"
-spec --implements--> builder:developer "Builder" => impl:code-change "Code Change"
-impl --verifies--> checks:check-suite "Check Suite"
-[spec, impl, checks] --audits--> auditor:code-auditor "Auditor" => report:review-report "Review Report"
-report -.feedback.-> builder
-```
-
-<details>
-<summary>等价的 Python DSL 写法</summary>
+任何画布都可以直接用直观的 **Python DSL** 编写并纯静态编译成可执行流程图（编译阶段不执行脚本代码）：
 
 ```python
 with canvas("Feature Delivery", packs=["coding-workflow"], auto_run=False):
@@ -133,6 +113,28 @@ with canvas("Feature Delivery", packs=["coding-workflow"], auto_run=False):
             inputs=[typed(spec, "audits"), typed(impl, "audits"), typed(checks, "audits")],
             output=artifact("Review Report", id="report", type="review-report"),
         )
+```
+
+<details>
+<summary>可选扩展：Graphdown（极简图设计语言）</summary>
+
+如果你偏好更紧凑的纯文本图描述语法，也可以选用可选扩展 **Graphdown**，它会静态编译为完全一致的编排图：
+
+```text
+---
+canvas: Feature Delivery
+packs: [coding-workflow]
+loop: 2
+auto_run: false
+---
+
+## graph
+brief:record "Task Brief"
+brief -> architect:code-architect "Architect" => spec:spec-doc "Implementation Spec"
+spec --implements--> builder:developer "Builder" => impl:code-change "Code Change"
+impl --verifies--> checks:check-suite "Check Suite"
+[spec, impl, checks] --audits--> auditor:code-auditor "Auditor" => report:review-report "Review Report"
+report -.feedback.-> builder
 ```
 
 </details>
